@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sulekha · Live Malayalam Font Guide &amp; Verifier</title>
+  <meta name="description" content="Dynamic OpenType guide and live verifier for the Sulekha Malayalam typeface: Unicode 17.0 coverage, Lipi 22 conjuncts, 4-way RA shaping, Mozhi 2 joiner extensions, and complete glyph atlas.">
+  <meta name="author" content="Cibu C J <cibucj@gmail.com>">
+  <link rel="icon" type="image/svg+xml" href="web/favicon.svg">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('sulekha_theme');
+        if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (_e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+  <div class="saffron-rule" aria-hidden="true"></div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div>
+        <div class="brand">
+          <h1 class="brand-title">Sulekha</h1>
+          <span class="brand-ml" lang="ml">സുലേഖ</span>
+        </div>
+        <p class="brand-sub">Live OpenType specimen guide &amp; verifier rendered directly from the published font binary</p>
+      </div>
+      <div class="masthead-actions">
+        <button id="btn-load-local" type="button" class="btn" title="Drop or pick a local .ttf file to test before pushing">Test local .ttf</button>
+        <input id="file-font-input" type="file" accept=".ttf,.otf,.woff2" hidden>
+        <button id="btn-reload-font" type="button" class="btn" title="Bypass browser cache and re-fetch fonts/Sulekha.ttf">Reload font</button>
+        <a class="btn btn-subtle" href="fonts/Sulekha.woff2" download>WOFF2</a>
+        <a class="btn btn-subtle" href="fonts/Sulekha.ttf" download>TTF</a>
+        <a class="btn btn-subtle" href="https://github.com/cibu/sulekha" target="_blank" rel="noopener">GitHub</a>
+        <button id="btn-theme" type="button" class="btn" aria-label="Toggle Light and Dark theme">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="health-strip" aria-label="Live font binary verification status">
+    <div class="health-inner">
+      <div id="health-metrics" class="health-metrics">
+        <span class="health-pill">Loading fonts/Sulekha.ttf…</span>
+      </div>
+      <div id="health-meta" class="health-meta"></div>
+    </div>
+  </section>
+
+  <div id="notice-banner" class="notice-banner" hidden></div>
+
+  <nav class="sticky-bar" aria-label="Specimen sections and view controls">
+    <div class="sticky-inner">
+      <div class="nav-tabs" role="tablist">
+        <button class="nav-tab" role="tab" data-tab="characters" aria-selected="true">Characters <span class="tab-count" data-count="characters"></span></button>
+        <button class="nav-tab" role="tab" data-tab="conjuncts" aria-selected="false">Conjuncts &amp; Ligatures <span class="tab-count" data-count="conjuncts"></span></button>
+        <button class="nav-tab" role="tab" data-tab="fourway" aria-selected="false">4-Way ര &amp; Mozhi 2 <span class="tab-count" data-count="fourway"></span></button>
+        <button class="nav-tab" role="tab" data-tab="glyphs" aria-selected="false">All Glyphs <span class="tab-count" data-count="glyphs"></span></button>
+        <button class="nav-tab" role="tab" data-tab="sandbox" aria-selected="false">Sandbox &amp; Waterfall</button>
+      </div>
+
+      <div class="controls-group">
+        <div class="search-wrap">
+          <input id="search-input" class="search-input" type="search" placeholder="Search glyph, 0D15, KA, #gid…" aria-label="Filter glyphs, code points, or short names">
+          <button id="search-clear" type="button" class="search-clear" aria-label="Clear search">&times;</button>
+        </div>
+        <label class="size-ctrl" title="Adjust specimen font size">
+          <span>Size</span>
+          <input id="size-slider" type="range" min="22" max="88" step="2" value="40">
+          <span id="size-val" class="size-val">40px</span>
+        </label>
+        <button id="btn-metrics" type="button" class="btn btn-toggle" aria-pressed="false" title="Show ascender, baseline, and descender guides">Metrics</button>
+        <button id="btn-compare" type="button" class="btn btn-toggle" aria-pressed="false" title="Show side-by-side comparison against system Malayalam font">Compare</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-content" id="main-content">
+    <section id="panel-characters" class="tab-panel" role="tabpanel"></section>
+    <section id="panel-conjuncts" class="tab-panel" role="tabpanel" hidden></section>
+    <section id="panel-fourway" class="tab-panel" role="tabpanel" hidden></section>
+    <section id="panel-glyphs" class="tab-panel" role="tabpanel" hidden></section>
+    <section id="panel-sandbox" class="tab-panel" role="tabpanel" hidden></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Sulekha Malayalam Typeface · SIL Open Font License 1.1 · Derived from RIT-Lekha</span>
+      <span>Cibu C J · <a href="mailto:cibucj@gmail.com">cibucj@gmail.com</a> · <a href="https://github.com/cibu/sulekha" target="_blank" rel="noopener">github.com/cibu/sulekha</a></span>
+    </div>
+  </footer>
+
+  <!-- Singleton Inspector Popover Portal (outside content-visibility subtrees) -->
+  <div id="inspector-popover" class="inspector-popover" role="dialog" aria-modal="false" aria-label="Character and glyph inspector"></div>
+
+  <!-- Drag-and-drop overlay for instant pre-push .ttf verification -->
+  <div id="drop-overlay" class="drop-overlay" aria-hidden="true">
+    <div class="drop-card">
+      <strong>Drop a Sulekha .ttf file to inspect &amp; verify live</strong>
+      <p class="section-sub">Runs full binary OpenType parsing, shaping checks, and glyph atlas locally in your browser.</p>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script defer src="web/unicode_ml.js"></script>
+  <script defer src="web/sfnt.js"></script>
+  <script defer src="web/specimens.js"></script>
+  <script defer src="web/app.js"></script>
+</body>
+</html>

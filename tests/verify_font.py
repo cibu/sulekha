@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""Comprehensive Sulekha font binary, shaping, parity, and hygiene verifier."""
+
+import os
+import re
+import subprocess
+import sys
+import unicodedata
+from fontTools.ttLib import TTFont
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TTF = os.path.join(ROOT, "fonts", "Sulekha.ttf")
+WOFF2 = os.path.join(ROOT, "fonts", "Sulekha.woff2")
+ZWJ = "\u200d"
+ZWNJ = "\u200c"
+V = "\u0d4d"
+RA = "\u0d30"
+
+
+def shape_batch(strings, with_pos=False):
+    cmd = ["hb-shape", "--no-clusters"]
+    if not with_pos:
+        cmd.append("--no-positions")
+    cmd.append(TTF)
+    res = subprocess.run(
+        cmd, input="\n".join(strings) + "\n", text=True, capture_output=True, check=True
+    )
+    lines = [l.strip() for l in res.stdout.splitlines()]
+    if with_pos:
+        return lines
+    return [[t for t in l[1:-1].split("|") if t] for l in lines]
+
+
+def main():
+    tt = TTFont(TTF)
+    wf = TTFont(WOFF2)
+
+    # 1. TTF <-> WOFF2 parity
+    assert tt.getGlyphOrder() == wf.getGlyphOrder(), "TTF and WOFF2 glyph order diverged!"
+    assert tt.getBestCmap() == wf.getBestCmap(), "TTF and WOFF2 cmap diverged!"
+    print(f"[PASS] TTF/WOFF2 parity: {len(tt.getGlyphOrder())} glyphs, {len(tt.getBestCmap())} cmap entries")
+
+    # 2. Unicode 17.0 Malayalam coverage (118/118)
+    cmap = tt.getBestCmap()
+    assigned = [cp for cp in range(0x0D00, 0x0D80) if unicodedata.category(chr(cp)) != "Cn"]
+    missing = [f"U+{cp:04X}" for cp in assigned if cp not in cmap]
+    assert not missing, f"Missing Malayalam code points: {missing}"
+    print(f"[PASS] Unicode 17.0 Malayalam coverage: {len(assigned)}/{len(assigned)}")
+
+    # 3. Descender bounds check
+    os2 = tt["OS/2"]
+    glyf = tt["glyf"]
+    for g in tt.getGlyphOrder():
+        if g == ".notdef":
+            continue
+        gl = glyf[g]
+        if gl.numberOfContours != 0:
+            assert gl.yMin >= -os2.usWinDescent, f"{g} yMin={gl.yMin} < -winDescent={-os2.usWinDescent}"
+    print(f"[PASS] Descender bounds within winDescent={os2.usWinDescent}")
+
+    # 4. 4-Way Consonant + RA (38/38 wrapped in Way 1)
+    consonants = [chr(cp) for cp in range(0x0D15, 0x0D3B) if unicodedata.category(chr(cp)) == "Lo"]
+    cq = [x for c in consonants for x in (c + V + RA, c + ZWJ + V + RA, c + ZWNJ + V + RA, c + V + ZWNJ + RA)]
+    cpos = shape_batch(cq, with_pos=True)
+    cgl = shape_batch(cq, with_pos=False)
+    for i, c in enumerate(consonants):
+        assert len(set(cpos[4 * i : 4 * i + 4])) == 4, f"4-way RA collapsed for {c}"
+        assert len(cgl[4 * i]) == 1 and cgl[4 * i][0].endswith("r3"), f"Way 1 not wrapped for {c}: {cgl[4*i]}"
+        assert "r3.sub" in cgl[4 * i + 1], f"Way 2 missing r3.sub for {c}"
+        assert "r4.disc" in cgl[4 * i + 2], f"Way 3 missing r4.disc for {c}"
+    print(f"[PASS] 4-way Consonant + RA: {len(consonants)}/{len(consonants)} wrapped & distinct")
+
+    # 5. Ligated conjuncts intact on +RA and 4-way distinct
+    pairs = [a + V + b for a in consonants for b in consonants if b != RA]
+    pgl = shape_batch(pairs)
+    ligs = [(seq, gl[0]) for seq, gl in zip(pairs, pgl) if len(gl) == 1 and gl[0] != ".notdef"]
+    for cand in ["ഗ്ദ്ധ", "ൻ്റ", "മ്പ്ല"]:
+        g = shape_batch([cand])[0]
+        if len(g) == 1 and g[0] != ".notdef":
+            ligs.append((cand, g[0]))
+    lq = [x for seq, _ in ligs for x in (seq + V + RA, seq + ZWJ + V + RA, seq + ZWNJ + V + RA, seq + V + ZWNJ + RA)]
+    lpos = shape_batch(lq, with_pos=True)
+    lgl = shape_batch(lq, with_pos=False)
+    for i, (seq, base_g) in enumerate(ligs):
+        g1, g2, g3, g4 = lgl[4 * i : 4 * i + 4]
+        assert len(set(lpos[4 * i : 4 * i + 4])) == 4, f"4-way RA collapsed for {seq}"
+        assert (len(g1) == 1 and g1[0].endswith("r3")) or g1 == ["r4", base_g], f"Conjunct split on +RA: {seq} -> {g1}"
+        assert "r3.sub" in g2 and base_g in g2, f"Way 2 failed for {seq}: {g2}"
+        assert "r4.disc" in g3 and base_g in g3, f"Way 3 failed for {seq}: {g3}"
+    print(f"[PASS] 4-way Ligated Conjunct + RA: {len(ligs)}/{len(ligs)} intact & distinct")
+
+    # 6. Public-repo hygiene check (zero external CDN URLs or internal terms)
+    bad_re = re.compile(
+        r"fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|unpkg\.com|"
+        r"glinux|citc|piper|critique|cl/[0-9]|experimental/users|corp\.google|antigravity|jetski",
+        re.I,
+    )
+    checked = 0
+    for dirpath, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in (".git", "__pycache__")]
+        for fn in filenames:
+            if fn.endswith((".ttf", ".woff2", ".png")):
+                continue
+            full = os.path.join(dirpath, fn)
+            rel = os.path.relpath(full, ROOT)
+            if rel == os.path.join("tests", "verify_font.py"):
+                continue
+            checked += 1
+            with open(full, "r", encoding="utf-8", errors="replace") as f:
+                for ln, line in enumerate(f, 1):
+                    m = bad_re.search(line)
+                    assert not m, f"Hygiene violation in {rel}:{ln}: {m.group(0)!r}"
+    print(f"[PASS] Public hygiene & zero-CDN gate across {checked} text files")
+
+
+if __name__ == "__main__":
+    main()

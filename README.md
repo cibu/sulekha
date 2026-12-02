@@ -17,6 +17,8 @@ no external Python patches or network fetches are required.
 
 | Path                  | Description                                         |
 | :-------------------- | :-------------------------------------------------- |
+| `index.html` + `web/` | Live dynamic OpenType font guide & verifier web app |
+:                       : (GitHub Pages: https://cibu.github.io/sulekha/)     :
 | `Sulekha.sfd`         | Self-contained FontForge spline-font source (`812`  |
 :                       : glyphs, `44` GSUB and `8` GPOS lookups, OFL 1.1)    :
 | `build.sh`            | Thin offline wrapper exporting `fonts/Sulekha.ttf`  |
@@ -26,7 +28,25 @@ no external Python patches or network fetches are required.
 | `fonts/Sulekha.ttf`   | Compiled OpenType TrueType font                     |
 | `fonts/Sulekha.woff2` | WOFF2 web font for browsers (used by Mozhi 2 /      |
 :                       : Varamozhi)                                          :
+| `tests/`              | Font shaping, `.ttf`/`.woff2` parity, & web parser  |
+:                       : verification suite                                  :
 | `LICENSE.txt`         | SIL Open Font License 1.1                           |
+
+## Live Font Guide & Verifier
+
+Open https://cibu.github.io/sulekha/ (or run `python3 -m http.server 8000` locally
+and visit `http://localhost:8000/`) to inspect everything in the currently
+published `fonts/Sulekha.ttf` directly in the browser:
+
+*   Fetches `fonts/Sulekha.ttf` with `cache: 'no-cache'`, parses its OpenType
+    tables (`cmap`, `GSUB`, `GPOS`, `GDEF`, `glyf`, `hmtx`, `head`, `name`) in
+    pure JavaScript, and renders that exact buffer through `FontFace`.
+*   Covers all `118/118` Unicode 17.0 Malayalam characters, non-Malayalam `cmap`
+    entries, every dynamically discovered conjunct and ligature, the complete
+    4-way Consonant / Cluster + `ര [U+0D30]` matrix, all Mozhi 2 joiner
+    extensions, `GPOS` positioning, a complete `0..812` `glyf` SVG glyph atlas,
+    and a live Sandbox & Waterfall.
+*   Supports drag-and-drop testing of local `.ttf` builds before pushing.
 
 ## Features Baked Into `Sulekha.sfd`
 
@@ -68,8 +88,9 @@ no external Python patches or network fetches are required.
     *   Vertical `ഴ്വ` (`zhv1`) vs. connected `ഴ‍്വ` (`ഴ + ZWJ + ◌് + വ`).
     *   All 8 `ല` vertical stacks (`ല്ക`, `ല്ഗ`, `ല്ച`, `ല്ത`, `ല്പ`, `ല്ഫ`,
         `ല്ബ`, `ല്മ`) vs. horizontal `ല്‌ക` / `ല്‌മ` (`ZWNJ [U+200C]`).
-    *   Below-base `◌്ല` sign (`l4.sub`) centered cleanly under the 24
-        non-default bases (`ള‍്ല`, `ര‍്ല`, `ണ‍്ല`, `ന‍്ല`).
+    *   Below-base `◌്ല` sign (`l4.sub`) centered cleanly under all 26
+        non-default bases (24 modern plus `ഩ [U+0D29]` and `ഺ [U+0D3A]`, e.g.,
+        `ള‍്ല`, `ര‍്ല`, `ണ‍്ല`, `ന‍്ല`).
     *   Full untransformed subscript stacking via `blwm` + `mkmk` for
         `A + ZWJ + ◌് + B` and `CHILLU + ZWJ + ◌് + B` (including `ത‍്ല`,
         `ത‍്പ`, `പ്പ‍്പ`, `ൽ‍്മ`, `ൻ‍്സ`, pre-base vowel hoisting for
