@@ -91,7 +91,6 @@ async function launchChrome(userDataDir) {
     });
   });
 
-  // Get first page target WS URL
   const portMatch = wsUrl.match(/:(\d+)\//);
   const listRes = await fetch(`http://127.0.0.1:${portMatch[1]}/json/list`);
   const targets = await listRes.json();
@@ -177,7 +176,6 @@ async function main() {
       width: 1360, height: 900, deviceScaleFactor: 2, mobile: false,
     });
 
-    // Inject CLS observer before document loads
     await cdp.send('Page.addScriptToEvaluateOnNewDocument', {
       source: `
         window.__clsTotal = 0;
@@ -187,10 +185,7 @@ async function main() {
             for (const entry of list.getEntries()) {
               if (!entry.hadRecentInput) {
                 window.__clsTotal += entry.value;
-                window.__clsLog.push({
-                  v: entry.value,
-                  nodes: (entry.sources || []).map(s => s.node ? (s.node.tagName + '#' + s.node.id + '.' + s.node.className) : '?')
-                });
+                window.__clsLog.push({ v: entry.value });
               }
             }
           }).observe({ type: 'layout-shift', buffered: true });
@@ -200,9 +195,8 @@ async function main() {
 
     await cdp.send('Page.navigate', { url });
 
-    // Wait for font load & health strip render
     for (let i = 0; i < 40; i++) {
-      const ready = await cdp.eval(`document.querySelector('#health-metrics')?.textContent.includes('118/118')`);
+      const ready = await cdp.eval(`document.querySelector('#font-identity')?.textContent.includes('5/5 checks')`);
       if (ready) break;
       await sleep(150);
     }
@@ -213,24 +207,45 @@ async function main() {
     );
     assert.equal(errors.length, 0, 'Unexpected console/runtime errors: ' + JSON.stringify(errors));
 
-    const health = await cdp.eval(`({
-      metrics: document.querySelector('#health-metrics').textContent,
-      meta: document.querySelector('#health-meta').textContent,
+    const boot = await cdp.eval(`({
+      identity: document.querySelector('#font-identity').textContent,
+      charTiles: document.querySelectorAll('#panel-characters .glyph-tile').length,
       missingTiles: document.querySelectorAll('.glyph-tile.is-missing').length,
+      truncatedChars: [...document.querySelectorAll('#panel-characters .tile-anchor')].filter(e => e.scrollWidth > e.clientWidth + 1).length,
       dottedSvgs: document.querySelectorAll('.svg-dotted-circle').length,
-      cls: window.__clsTotal,
-      clsLog: window.__clsLog
+      chromeH: Math.round(document.querySelector('.masthead').getBoundingClientRect().height + document.querySelector('.sticky-bar').getBoundingClientRect().height),
+      cls: window.__clsTotal
     })`);
-    console.log('[INFO] Health strip:', health.metrics);
-    console.log('[INFO] Binary meta:', health.meta);
-    if (health.cls > 0) console.log('[INFO] CLS log:', JSON.stringify(health.clsLog));
-    assert.ok(health.metrics.includes('118/118'), 'Expected 118/118 Malayalam');
-    assert.ok(health.metrics.includes('Live checks: 7/7'), `Expected 7/7 live checks, got: ${health.metrics}`);
-    assert.equal(health.missingTiles, 0, 'Expected 0 missing tiles');
-    assert.ok(health.dottedSvgs >= 16, `Expected dotted-circle SVGs for combining marks, got ${health.dottedSvgs}`);
-    assert.ok(health.cls < 0.01, `Expected near-zero CLS, got ${health.cls}`);
+    console.log('[INFO] Identity line:', boot.identity);
+    console.log('[INFO] Desktop chrome height:', boot.chromeH + 'px');
+    assert.ok(boot.identity.includes('5/5 checks'), `Expected 5/5 checks, got: ${boot.identity}`);
+    assert.ok(boot.identity.includes('sha256:'), 'Expected short SHA-256 in identity line');
+    assert.equal(boot.charTiles, 230, 'Characters tab must match its 230 count exactly');
+    assert.equal(boot.missingTiles, 0, 'Expected 0 missing tiles');
+    assert.equal(boot.truncatedChars, 0, 'Expected 0 truncated character anchors');
+    assert.ok(boot.dottedSvgs >= 16, `Expected dotted-circle SVGs for combining marks, got ${boot.dottedSvgs}`);
+    assert.ok(boot.chromeH <= 130, `Expected compact desktop chrome <= 130px, got ${boot.chromeH}`);
+    assert.ok(boot.cls < 0.01, `Expected near-zero CLS, got ${boot.cls}`);
 
-    // Click KA tile -> verify singleton popover + fixed-width Copy button + zero shift
+    // Click checks button -> verify full SHA-256 and 5 passing checks
+    const checksPop = await cdp.eval(`(() => {
+      document.querySelector('#btn-checks').click();
+      const p = document.querySelector('#inspector-popover');
+      const res = {
+        open: p.classList.contains('is-open'),
+        rows: p.querySelectorAll('.check-row').length,
+        fails: p.querySelectorAll('.check-dot.is-fail').length,
+        shaLen: (p.querySelector('.pop-sha code')?.textContent || '').trim().length
+      };
+      document.querySelector('#pop-close').click();
+      return res;
+    })()`);
+    assert.equal(checksPop.open, true);
+    assert.equal(checksPop.rows, 5);
+    assert.equal(checksPop.fails, 0);
+    assert.equal(checksPop.shaLen, 64);
+
+    // Click KA tile -> verify singleton popover, single Copy button, zero width shift
     const popCheck = await cdp.eval(`(async () => {
       const tiles = [...document.querySelectorAll('#panel-characters .glyph-tile')];
       const kaTile = tiles.find(t => t.textContent.includes('0D15'));
@@ -245,77 +260,84 @@ async function main() {
       return {
         open: pop.classList.contains('is-open'),
         cpText: pop.querySelector('.cp-grid')?.textContent.trim(),
+        actionBtns: pop.querySelectorAll('.pop-actions button').length,
         wDiff: Math.abs(wAfter - wBefore),
         btnText: copyBtn.textContent
       };
     })()`);
     assert.equal(popCheck.open, true);
     assert.equal(popCheck.cpText, '0D15');
+    assert.equal(popCheck.actionBtns, 1, 'Popover must expose a single Copy button');
     assert.ok(popCheck.wDiff < 0.5, `Copy button width shifted by ${popCheck.wDiff}px`);
     assert.equal(popCheck.btnText, 'Copied ✓');
     await cdp.screenshot('shot_1_characters_light.png');
 
-    // Switch to Conjuncts & Ligatures tab
-    const conjCount = await cdp.eval(`(() => {
+    // Switch to Ligatures tab -> verify 425 tiles and zero corner badges
+    const conjCheck = await cdp.eval(`(() => {
       document.querySelector('[data-tab="conjuncts"]').click();
-      return document.querySelectorAll('#panel-conjuncts .glyph-tile').length;
+      return {
+        tiles: document.querySelectorAll('#panel-conjuncts .glyph-tile').length,
+        badges: document.querySelectorAll('#panel-conjuncts .tile-badge-corner').length
+      };
     })()`);
-    console.log('[PASS] Conjuncts & Ligatures rendered:', conjCount);
-    assert.ok(conjCount >= 420);
+    console.log('[PASS] Ligatures rendered:', conjCheck.tiles);
+    assert.ok(conjCheck.tiles >= 420);
+    assert.equal(conjCheck.badges, 0);
 
-    // Switch to 4-Way RA tab + Dark theme + click a conjunct cell
-    await cdp.eval(`(() => {
-      document.querySelector('[data-tab="fourway"]').click();
-      document.querySelector('[data-fw-filter="conjuncts"]').click();
-      document.querySelector('#btn-theme').click();
-    })()`);
-    await sleep(120);
-    const fwRows = await cdp.eval(`(() => {
-      const rows = document.querySelectorAll('#panel-fourway .matrix-table tbody tr').length;
-      const cell = document.querySelector('#panel-fourway .matrix-cell');
-      if (cell) cell.click();
-      return rows;
-    })()`);
-    console.log('[PASS] 4-Way Ligated Conjuncts rows:', fwRows);
-    assert.ok(fwRows >= 76);
+    // Switch to Joiner forms -> verify default Subscripts/signs/marks view, then 4-Way RA matrix
+    await cdp.eval(`document.querySelector('[data-tab="fourway"]').click()`);
     await sleep(100);
-    await cdp.screenshot('shot_2_fourway_dark.png');
+    const joinerForms = await cdp.eval(`({
+      tiles: document.querySelectorAll('#panel-fourway .glyph-tile').length,
+      ffs: getComputedStyle(document.querySelector('#panel-fourway .specimen-text')).fontFeatureSettings
+    })`);
+    assert.ok(joinerForms.tiles >= 130, `Expected >= 130 joiner tiles, got ${joinerForms.tiles}`);
+    assert.equal(joinerForms.ffs, 'normal', `font-feature-settings must be normal, got ${joinerForms.ffs}`);
+    await cdp.screenshot('shot_2_joiners_light.png');
 
-    // Light theme + Mozhi 2 sub-view + Host x Subscript builder
+    // Switch to RA matrix + Dark theme + verify keyboard-accessible <button> cells
     await cdp.eval(`(() => {
+      document.querySelector('[data-joiner-view="ra"]').click();
       document.querySelector('#btn-theme').click();
-      document.querySelector('[data-fw-filter="mozhi2"]').click();
     })()`);
     await sleep(120);
-    const mozhiCheck = await cdp.eval(`({
-      l4Count: document.querySelectorAll('#panel-fourway .tile-badge-corner').length,
-      hasBuilder: !!document.querySelector('#builder-host'),
-      firstOpt: document.querySelector('#builder-host option')?.textContent || '',
-      ffs: getComputedStyle(document.querySelector('.specimen-text')).fontFeatureSettings
-    })`);
-    assert.equal(mozhiCheck.hasBuilder, true);
-    assert.ok(mozhiCheck.l4Count >= 38); // 26 l4.sub + 12 l3.sub
-    assert.ok(!mozhiCheck.firstOpt.includes('undefined'), `Broken dropdown label: ${mozhiCheck.firstOpt}`);
-    assert.equal(mozhiCheck.ffs, 'normal', `font-feature-settings must be normal for mlm2 Indic shaping, got ${mozhiCheck.ffs}`);
-    await cdp.screenshot('shot_3_mozhi2_light.png');
+    const matrixCheck = await cdp.eval(`(() => {
+      const rows = document.querySelectorAll('#panel-fourway .matrix-table tbody tr:not(.matrix-group-row)').length;
+      const btns = document.querySelectorAll('#panel-fourway .matrix-btn').length;
+      const btn = document.querySelector('#panel-fourway .matrix-btn');
+      if (btn) btn.click();
+      return { rows, btns };
+    })()`);
+    console.log('[PASS] 4-Way RA matrix rows:', matrixCheck.rows, 'buttons:', matrixCheck.btns);
+    assert.equal(matrixCheck.rows, 130);
+    assert.equal(matrixCheck.btns, 130 * 4 - 5, '5 chillu Way 4 cells are n/a');
+    await sleep(100);
+    await cdp.screenshot('shot_3_ra_matrix_dark.png');
 
-    // All Glyphs SVG Atlas + Metrics ON
+    // Light theme + Glyphs SVG Atlas + verify true computed guides in popover & zero truncations
     await cdp.eval(`(() => {
+      document.querySelector('#btn-theme').click();
       document.querySelector('[data-tab="glyphs"]').click();
-      document.querySelector('#btn-metrics').click();
     })()`);
     await sleep(150);
-    const glyphCount = await cdp.eval(`document.querySelectorAll('#panel-glyphs .glyph-tile').length`);
-    console.log('[PASS] All Glyphs SVG Atlas tiles:', glyphCount);
-    assert.equal(glyphCount, 813);
-    // Switch filter to Ligatures for the visual metrics screenshot of Malayalam composites
-    await cdp.eval(`document.querySelector('[data-glyph-filter="ligature"]').click()`);
-    await sleep(100);
-    await cdp.screenshot('shot_4_glyphs_metrics.png');
+    const glyphCheck = await cdp.eval(`(() => {
+      const tiles = document.querySelectorAll('#panel-glyphs .glyph-tile').length;
+      const badges = document.querySelectorAll('#panel-glyphs .tile-badge-corner').length;
+      const truncated = [...document.querySelectorAll('#panel-glyphs .tile-anchor')].filter(e => e.scrollWidth > e.clientWidth + 1).length;
+      document.querySelector('#panel-glyphs .glyph-tile[data-inspect-id]').click();
+      const pop = document.querySelector('#inspector-popover');
+      const hasGuides = pop.querySelectorAll('.svg-guides line').length >= 5;
+      return { tiles, badges, truncated, hasGuides };
+    })()`);
+    console.log('[PASS] Glyphs SVG Atlas tiles:', glyphCheck.tiles);
+    assert.equal(glyphCheck.tiles, 813);
+    assert.equal(glyphCheck.badges, 0);
+    assert.equal(glyphCheck.truncated, 0);
+    assert.equal(glyphCheck.hasGuides, true, 'Glyphs atlas popover must draw true computed SVG guides');
+    await cdp.screenshot('shot_4_glyphs_atlas.png');
 
-    // Turn off metrics, test Sandbox & Waterfall
+    // Text & Waterfall tab
     const sandboxOk = await cdp.eval(`(() => {
-      document.querySelector('#btn-metrics').click();
       document.querySelector('[data-tab="sandbox"]').click();
       const ta = document.querySelector('#sandbox-input');
       ta.value = 'ക്ഷ്ര ക‍്ര ക‌്ര ക്‌ര';
@@ -328,25 +350,38 @@ async function main() {
     assert.equal(sandboxOk.wfRows, 6);
     assert.equal(sandboxOk.wfText, 'ക്ഷ്ര ക‍്ര ക‌്ര ക്‌ര');
 
-    // Mobile 390x844 bottom-sheet verification
+    // Mobile 390x844: single-row sticky bar <= 50px + bottom-sheet popover
     await cdp.send('Emulation.setDeviceMetricsOverride', {
       width: 390, height: 844, deviceScaleFactor: 2, mobile: true,
     });
     await cdp.eval(`(() => {
       document.querySelector('[data-tab="characters"]').click();
+    })()`);
+    await sleep(140);
+    const mobileChrome = await cdp.eval(`({
+      masthead: Math.round(document.querySelector('.masthead').getBoundingClientRect().height),
+      sticky: Math.round(document.querySelector('.sticky-bar').getBoundingClientRect().height),
+      truncatedChars: [...document.querySelectorAll('#panel-characters .tile-anchor')].filter(e => e.scrollWidth > e.clientWidth + 1).length
+    })`);
+    console.log('[PASS] Mobile chrome:', mobileChrome);
+    assert.ok(mobileChrome.sticky <= 50, `Mobile sticky bar must stay single-row <= 50px, got ${mobileChrome.sticky}`);
+    assert.ok(mobileChrome.masthead + mobileChrome.sticky <= 170, `Total mobile chrome too tall: ${mobileChrome.masthead + mobileChrome.sticky}`);
+    assert.equal(mobileChrome.truncatedChars, 0);
+
+    await cdp.eval(`(() => {
       const t = [...document.querySelectorAll('#panel-characters .glyph-tile')].find(x => x.textContent.includes('0D30'));
       if (t) t.click();
     })()`);
     await sleep(120);
     const mobileRect = await cdp.eval(`(() => {
       const r = document.querySelector('#inspector-popover').getBoundingClientRect();
-      return { left: Math.round(r.left), width: Math.round(r.width), bottom: Math.round(r.bottom) };
+      return { left: Math.round(r.left), width: Math.round(r.width) };
     })()`);
     assert.equal(mobileRect.left, 0);
     assert.equal(mobileRect.width, 390);
     await cdp.screenshot('shot_5_mobile_sheet.png');
 
-    // Verify graceful file:// banner (no uncaught JS exceptions)
+    // Graceful file:// banner (no uncaught JS exceptions)
     const preFileErrors = cdp.events.filter((e) => e.method === 'Runtime.exceptionThrown').length;
     await cdp.send('Emulation.setDeviceMetricsOverride', {
       width: 1280, height: 800, deviceScaleFactor: 1, mobile: false,
@@ -355,17 +390,15 @@ async function main() {
     await sleep(400);
     const fileState = await cdp.eval(`({
       bannerVisible: !document.querySelector('#notice-banner').hidden,
-      hasOpenBtn: !!document.querySelector('[data-action="pick-local"]'),
-      hasGhBtn: !!document.querySelector('[data-action="fetch-gh"]')
+      hasOpenBtn: !!document.querySelector('#notice-banner [data-action="pick-local"]')
     })`);
     const postFileErrors = cdp.events.filter((e) => e.method === 'Runtime.exceptionThrown').length;
     assert.equal(postFileErrors, preFileErrors, 'Uncaught exception on file:// load');
     assert.equal(fileState.bannerVisible, true);
     assert.equal(fileState.hasOpenBtn, true);
-    assert.equal(fileState.hasGhBtn, true);
     console.log('[PASS] Graceful file:// banner & zero uncaught exceptions');
 
-    console.log('[PASS] ALL BROWSER E2E & CLS CHECKS PASSED!');
+    console.log('[PASS] ALL BROWSER E2E, MOBILE & CLS CHECKS PASSED!');
   } finally {
     if (cdp) { try { cdp.close(); } catch (_e) {} }
     if (proc) { try { proc.kill('SIGKILL'); } catch (_e) {} }

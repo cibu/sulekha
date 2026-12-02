@@ -1,10 +1,10 @@
 /*
  * Sulekha Live Font Guide & Verifier: Application Controller
  *
- * Loads ./fonts/Sulekha.ttf once as an ArrayBuffer (cache: 'no-cache'),
- * parses it with SulekhaSFNT, registers that exact buffer as a unique FontFace
- * ('SulekhaLive_<n>') to prevent OS shadowing and TTF/WOFF2 split-brain,
- * runs live canvas/metric shaping probes, and drives the 5-tab minimalist UI.
+ * Fetches ./fonts/Sulekha.ttf with cache-busting so fresh pushes render
+ * immediately, parses OpenType tables in JavaScript, loads that exact buffer
+ * into a unique FontFace ('SulekhaLive_<n>') with zero OS Malayalam fallback,
+ * runs 5 fixed-denominator live checks, and drives the minimalist 5-tab UI.
  */
 (function () {
   'use strict';
@@ -14,23 +14,39 @@
   var Spec = window.SulekhaSpecimens;
 
   var DEFAULT_FONT_URL = 'fonts/Sulekha.ttf';
-  var GITHUB_PAGES_FONT_URL = 'https://cibu.github.io/sulekha/fonts/Sulekha.ttf';
 
   var OT_TIPS = {
-    cmap: 'Character-to-Glyph Map: links each Unicode code point (like U+0D15) to its base glyph in the font.',
-    akhn: 'Akhand Ligatures (akhn): combines consonant clusters into single conjunct glyphs, e.g. ക + ◌് + ഷ -> ക്ഷ.',
-    pref: 'Pre-Base Forms (pref): converts ◌് + ര into the pre-base ◌്ര sign and reorders it left of the consonant, e.g. ൻ്റ + ◌് + ര -> ൻ്റ്ര.',
-    pstf: 'Post-Base Forms (pstf): converts ◌് + യ into ◌്യ (ക്യ) and ◌് + വ into ◌്വ (ക്വ).',
-    psts: 'Post-Base Substitutions (psts): forms traditional vowel-sign ligatures like ഛ്രു, ന്രു, പ്ലു, and ക്ക്രു.',
-    calt: 'Contextual Alternates (calt): applies Mozhi 2 joiner rules such as ZWJ subscripts (ക‍്ര), ZWNJ disconnected signs (ക‌്ര), and റ‍റ്ര.',
-    abvm: 'Above-Base Marks (abvm): centers marks like dot reph (ഭാൎയ്യ) and candrabindu above consonants and conjuncts.',
-    blwm: 'Below-Base Marks (blwm): positions subscript consonants (ക‍്ര, ത‍്പ) and fallback ◌ു/◌ൂ marks cleanly beneath their host.',
-    mkmk: 'Mark-to-Mark Positioning (mkmk): stacks a second subscript beneath the first in 3-level clusters like ക‍്ര‍്യ and ക‍്പ‍്ര.',
+    akhn: 'Akhand ligatures (akhn): combines consonant clusters into single conjunct glyphs, e.g. ക + ◌് + ഷ -> ക്ഷ.',
+    pref: 'Pre-base forms (pref): turns ◌് + ര into the pre-base ◌്ര sign and reorders it left of the consonant, e.g. ൻ്റ + ◌് + ര -> ൻ്റ്ര.',
+    pstf: 'Post-base forms (pstf): turns ◌് + യ into ◌്യ (ക്യ) and ◌് + വ into ◌്വ (ക്വ).',
+    psts: 'Post-base substitutions (psts): forms traditional vowel-sign ligatures such as ഛ്രു, ന്രു, പ്ലു, and ക്ക്രു.',
+    calt: 'Contextual alternates (calt): applies joiner rules such as ZWJ subscripts (ക‍്ര), ZWNJ disconnected signs (ക‌്ര), and റ‍റ്ര.',
+    abvm: 'Above-base marks (abvm): centers marks like dot reph (ഭാൎയ്യ) and candrabindu above consonants and conjuncts.',
+    blwm: 'Below-base marks (blwm): positions subscript consonants (ക‍്ര, ത‍്പ) beneath their host glyph.',
+    mkmk: 'Mark-to-mark positioning (mkmk): stacks a second subscript beneath the first in 3-level clusters like ക‍്ര‍്യ.',
     dist: 'Distances (dist): mandatory spacing adjustments such as tightening ◌്ര next to vertically stacked conjuncts (ൻ്റ്ര).',
-    kern: 'Kerning (kern): optical pair spacing such as adding room after tall conjuncts before ◌്യ and ◌്വ.',
-    ZWJ: 'Zero Width Joiner (U+200D): invisible control requesting a joined or stacked form, e.g. ക + ZWJ + ◌് + ര -> ക‍്ര.',
-    ZWNJ: 'Zero Width Non-Joiner (U+200C): invisible control requesting a separated or disconnected form, e.g. ക + ZWNJ + ◌് + ര -> ക‌്ര.'
+    kern: 'Kerning (kern): optical pair spacing after tall conjuncts before ◌്യ and ◌്വ.',
+    ZWJ: 'Zero width joiner (U+200D): invisible control requesting a joined or stacked form, e.g. ക + ZWJ + ◌് + ര -> ക‍്ര.',
+    ZWNJ: 'Zero width non-joiner (U+200C): invisible control requesting a separated or disconnected form, e.g. ക + ZWNJ + ◌് + ര -> ക‌്ര.'
   };
+
+  var TAB_ALIASES = {
+    characters: 'characters',
+    conjuncts: 'conjuncts',
+    ligatures: 'conjuncts',
+    fourway: 'fourway',
+    joiners: 'fourway',
+    glyphs: 'glyphs',
+    sandbox: 'sandbox',
+    text: 'sandbox'
+  };
+
+  var SUN_SVG =
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
+  var MOON_SVG =
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
 
   var state = {
     font: null,
@@ -41,39 +57,26 @@
     liveFamily: 'SulekhaLive',
     activeTab: 'characters',
     searchQuery: '',
-    conjunctFilter: 'all',
-    fourWayFilter: 'consonants',
+    joinerView: 'forms',
     glyphFilter: 'all',
     mountedTabs: Object.create(null),
     inspectMap: new Map(),
+    activePopoverMode: null, // 'inspect' | 'checks' | null
     activeInspectKey: null,
     activeAnchorEl: null,
-    popoverShowSvg: false,
     sandboxText: '',
-    builderHost: '\u0D24', // ത
-    builderSub: '\u0D2A',  // പ
-    builderVowel: '',
-    probeSummary: null,
-    woff2Only: false
+    probeSummary: null
   };
 
-  // Cached DOM references
-  var elHealthMetrics = document.getElementById('health-metrics');
-  var elHealthMeta = document.getElementById('health-meta');
+  var elIdentity = document.getElementById('font-identity');
   var elNotice = document.getElementById('notice-banner');
+  var elSearchWrap = document.getElementById('search-wrap');
+  var elSearchToggle = document.getElementById('search-toggle');
   var elSearch = document.getElementById('search-input');
   var elSearchClear = document.getElementById('search-clear');
-  var elSizeSlider = document.getElementById('size-slider');
-  var elSizeVal = document.getElementById('size-val');
-  var elBtnMetrics = document.getElementById('btn-metrics');
-  var elBtnCompare = document.getElementById('btn-compare');
   var elBtnTheme = document.getElementById('btn-theme');
-  var elBtnReload = document.getElementById('btn-reload-font');
-  var elBtnLocal = document.getElementById('btn-load-local');
   var elFileInput = document.getElementById('file-font-input');
   var elPopover = document.getElementById('inspector-popover');
-  var elToast = document.getElementById('toast');
-  var elDropOverlay = document.getElementById('drop-overlay');
   var elMain = document.getElementById('main-content');
 
   var panels = {
@@ -83,17 +86,6 @@
     glyphs: document.getElementById('panel-glyphs'),
     sandbox: document.getElementById('panel-sandbox')
   };
-
-  var toastTimer = null;
-
-  function showToast(msg) {
-    elToast.textContent = msg;
-    elToast.classList.add('is-shown');
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () {
-      elToast.classList.remove('is-shown');
-    }, 1800);
-  }
 
   function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -124,9 +116,8 @@
   }
 
   function otTagHtml(tag) {
-    var key = tag.split(/[\s_+]/)[0];
-    var tip = OT_TIPS[tag] || OT_TIPS[key] || ('OpenType lookup: ' + tag);
-    return '<span class="ot-tag" tabindex="0" data-tip="' + U.escapeHtml(tip) + '">' + U.escapeHtml(tag) + '</span>';
+    if (!tag || !OT_TIPS[tag]) return '';
+    return '<span class="ot-tag" tabindex="0" data-tip="' + U.escapeHtml(OT_TIPS[tag]) + '">' + U.escapeHtml(tag) + '</span>';
   }
 
   function registerInspect(rec) {
@@ -135,22 +126,28 @@
     return key;
   }
 
+  function makeMarkMiniSvg(cp) {
+    if (!state.font || !state.data) return '';
+    var gid = state.font.cmap.cpToGid.get(cp);
+    if (gid === undefined) return '';
+    return state.data.makeSvgMarkup(gid, { dottedCircle: true, cp: cp, guides: false });
+  }
+
   // =========================================================================
-  // Live Browser Shaping & Metric Probes (runs right after FontFace loads)
+  // Fixed-Denominator Live Verification Checks (5 balanced probes)
   // =========================================================================
 
   function renderCanvasSig(ctx, text, family) {
-    ctx.clearRect(0, 0, 260, 120);
+    ctx.clearRect(0, 0, 260, 140);
     ctx.fillStyle = '#000';
     ctx.textBaseline = 'alphabetic';
     ctx.font = '64px "' + family + '"';
     var m = ctx.measureText(text);
     ctx.fillText(text, 24, 72);
-    var img = ctx.getImageData(0, 0, 260, 120).data;
-    // Compute lightweight visual hash + ink bounding box
+    var img = ctx.getImageData(0, 0, 260, 140).data;
     var hash = 2166136261 >>> 0;
-    var minY = 120, maxY = -1, inkCount = 0;
-    for (var y = 0; y < 120; y++) {
+    var minY = 140, maxY = -1, inkCount = 0;
+    for (var y = 0; y < 140; y++) {
       for (var x = 0; x < 260; x++) {
         var alpha = img[(y * 260 + x) * 4 + 3];
         if (alpha > 20) {
@@ -164,79 +161,104 @@
     return { width: m.width, hash: hash, inkCount: inkCount, minY: minY, maxY: maxY };
   }
 
-  function runLiveShapingProbes(font, family) {
-    var results = [];
-    var sum = state.data.summary;
-    results.push({
-      name: 'Unicode 17.0 Malayalam coverage',
-      ok: sum.mlPresent === sum.mlTotal,
-      detail: sum.mlPresent + '/' + sum.mlTotal
-    });
-    results.push({
-      name: 'Zero orphan glyphs',
-      ok: sum.orphanCount === 0,
-      detail: sum.orphanCount + ' orphans'
-    });
+  function runLiveShapingProbes(font, data, family) {
+    var sum = data.summary;
+    var results = [
+      {
+        name: 'Unicode 17.0 Malayalam coverage',
+        ok: sum.mlPresent === sum.mlTotal,
+        detail: sum.mlPresent + '/' + sum.mlTotal + ' mapped'
+      },
+      {
+        name: 'Unreferenced glyphs',
+        ok: sum.orphanCount === 0,
+        detail: sum.orphanCount + ' orphans'
+      }
+    ];
 
+    var ctx = null;
     try {
       var canvas = document.createElement('canvas');
       canvas.width = 260;
-      canvas.height = 120;
-      var ctx = canvas.getContext('2d', { willReadFrequently: true });
-      if (!ctx) return results;
+      canvas.height = 140;
+      ctx = canvas.getContext('2d', { willReadFrequently: true });
+    } catch (_e) {
+      ctx = null;
+    }
 
-      // 1. 4-Way KA + RA distinct rendering check
-      var ka4 = [
-        '\u0D15\u0D4D\u0D30',
-        '\u0D15\u200D\u0D4D\u0D30',
-        '\u0D15\u200C\u0D4D\u0D30',
-        '\u0D15\u0D4D\u200C\u0D30'
-      ].map(function (s) { return renderCanvasSig(ctx, s, family); });
-      var distinctKa = new Set(ka4.map(function (r) { return r.hash; })).size === 4;
-      results.push({ name: '4-way ക + ര distinct shaping', ok: distinctKa, detail: distinctKa ? '4/4 distinct' : 'collapsed' });
+    if (!ctx) {
+      results.push({ name: 'Advance-width parity (hmtx)', ok: false, detail: 'canvas unavailable' });
+      results.push({ name: '4-way ര [U+0D30] shaping', ok: false, detail: 'canvas unavailable' });
+      results.push({ name: 'Multi-level subscript depth', ok: false, detail: 'canvas unavailable' });
+      return results;
+    }
 
-      // 2. Conjunct + RA (ക്ഷ്ര 4-way & ക്ല്ര 4-way)
-      var ksha4 = [
-        '\u0D15\u0D4D\u0D37\u0D4D\u0D30',
-        '\u0D15\u0D4D\u0D37\u200D\u0D4D\u0D30',
-        '\u0D15\u0D4D\u0D37\u200C\u0D4D\u0D30',
-        '\u0D15\u0D4D\u0D37\u0D4D\u200C\u0D30'
-      ].map(function (s) { return renderCanvasSig(ctx, s, family); });
-      var distinctKsha = new Set(ksha4.map(function (r) { return r.hash; })).size === 4;
-      results.push({ name: '4-way ക്ഷ + ര conjunct intact', ok: distinctKsha, detail: distinctKsha ? '4/4 distinct' : 'collapsed' });
-
-      // 3. Post-base sign cluster (ക്വ‍്ര vs ക്വ‌്ര)
-      var kva2 = renderCanvasSig(ctx, '\u0D15\u0D4D\u0D35\u200D\u0D4D\u0D30', family);
-      var kva3 = renderCanvasSig(ctx, '\u0D15\u0D4D\u0D35\u200C\u0D4D\u0D30', family);
-      results.push({ name: 'Post-base ക്വ‍്ര vs ക്വ‌്ര', ok: kva2.hash !== kva3.hash, detail: kva2.hash !== kva3.hash ? 'distinct' : 'identical' });
-
-      // 4. Advance width parity against hmtx for KA (0x0D15)
-      var kaGid = font.cmap.cpToGid.get(0x0D15);
-      if (kaGid !== undefined) {
-        var expectedPx = (font.advanceWidths[kaGid] / font.head.unitsPerEm) * 64;
-        var actualPx = renderCanvasSig(ctx, '\u0D15', family).width;
-        var ratioErr = Math.abs(actualPx - expectedPx) / Math.max(1, expectedPx);
-        results.push({
-          name: 'FontFace hmtx metric parity',
-          ok: ratioErr < 0.04,
-          detail: actualPx.toFixed(1) + 'px vs ' + expectedPx.toFixed(1) + 'px'
-        });
+    // 3. Advance-width parity across 6 representative single-glyph forms
+    try {
+      var paritySamples = ['\u0D15', '\u0D05', '\u0D15\u0D4D\u0D37', '\u0D15\u0D4D\u0D30', '\u0D15\u0D41', '\u0D15\u0D4D\u0D15'];
+      var matched = 0;
+      var checked = 0;
+      var worstPct = 0;
+      for (var pi = 0; pi < paritySamples.length; pi++) {
+        var seq = paritySamples[pi];
+        var cps = U.toCodePoints(seq);
+        var gid = cps.length === 1
+          ? font.cmap.cpToGid.get(cps[0])
+          : (data.ligSeqToRec.get(seq) ? data.ligSeqToRec.get(seq).gid : undefined);
+        if (gid === undefined) continue;
+        checked++;
+        var expectedPx = (font.advanceWidths[gid] / font.head.unitsPerEm) * 64;
+        var actualPx = renderCanvasSig(ctx, seq, family).width;
+        var err = Math.abs(actualPx - expectedPx) / Math.max(1, expectedPx);
+        if (err > worstPct) worstPct = err;
+        if (err < 0.04) matched++;
       }
-
-      // 5. Sub-baseline stacking check (ക‍്ര‍്യ extends below baseline y=72)
-      var stack3 = renderCanvasSig(ctx, '\u0D15\u200D\u0D4D\u0D30\u200D\u0D4D\u0D2F', family);
       results.push({
-        name: '3-level mkmk subscript depth',
-        ok: stack3.maxY > 82,
-        detail: 'maxY=' + stack3.maxY
+        name: 'Advance-width parity (hmtx)',
+        ok: checked === paritySamples.length && matched === checked,
+        detail: matched + '/' + paritySamples.length + ' forms (max ' + (worstPct * 100).toFixed(1) + '% diff)'
       });
-    } catch (_e) {}
+    } catch (err1) {
+      results.push({ name: 'Advance-width parity (hmtx)', ok: false, detail: err1.message || 'error' });
+    }
+
+    // 4. Balanced 4-way RA check (1 of 5 checks): 4 distinct forms on ക and ക്ഷ
+    try {
+      var ka4 = ['\u0D15\u0D4D\u0D30', '\u0D15\u200D\u0D4D\u0D30', '\u0D15\u200C\u0D4D\u0D30', '\u0D15\u0D4D\u200C\u0D30']
+        .map(function (s) { return renderCanvasSig(ctx, s, family).hash; });
+      var ksha4 = ['\u0D15\u0D4D\u0D37\u0D4D\u0D30', '\u0D15\u0D4D\u0D37\u200D\u0D4D\u0D30', '\u0D15\u0D4D\u0D37\u200C\u0D4D\u0D30', '\u0D15\u0D4D\u0D37\u0D4D\u200C\u0D30']
+        .map(function (s) { return renderCanvasSig(ctx, s, family).hash; });
+      var nKa = new Set(ka4).size;
+      var nKsha = new Set(ksha4).size;
+      results.push({
+        name: '4-way ര [U+0D30] shaping',
+        ok: nKa === 4 && nKsha === 4,
+        detail: 'ക ' + nKa + '/4 distinct · ക്ഷ ' + nKsha + '/4 distinct'
+      });
+    } catch (err2) {
+      results.push({ name: '4-way ര [U+0D30] shaping', ok: false, detail: err2.message || 'error' });
+    }
+
+    // 5. Strict 3-level > 2-level > base subscript depth check
+    try {
+      var yBase = renderCanvasSig(ctx, '\u0D15', family).maxY;
+      var y2 = renderCanvasSig(ctx, '\u0D15\u200D\u0D4D\u0D30', family).maxY;
+      var y3 = renderCanvasSig(ctx, '\u0D15\u200D\u0D4D\u0D30\u200D\u0D4D\u0D2F', family).maxY;
+      var depthOk = y3 > y2 && y2 > yBase;
+      results.push({
+        name: 'Multi-level subscript depth',
+        ok: depthOk,
+        detail: 'base ' + yBase + 'px < 2-level ' + y2 + 'px < 3-level ' + y3 + 'px'
+      });
+    } catch (err3) {
+      results.push({ name: 'Multi-level subscript depth', ok: false, detail: err3.message || 'error' });
+    }
 
     return results;
   }
 
   // =========================================================================
-  // Font Loading Pipeline (Single ArrayBuffer -> Parser + FontFace)
+  // Font Loading Pipeline (Single ArrayBuffer -> Parser + Unique FontFace)
   // =========================================================================
 
   function setNotice(html, isError) {
@@ -250,14 +272,16 @@
   }
 
   async function applyFontBuffer(buf, sourceLabel) {
-    state.sourceLabel = sourceLabel;
+    var sig = buf.byteLength >= 4 ? new DataView(buf).getUint32(0, false) : 0;
+    if (sig === 0x774F4632) {
+      throw new Error('WOFF2 files are compressed; select an uncompressed .ttf or .otf binary for full OpenType inspection.');
+    }
+
+    var font = SFNT.parse(buf);
+    var data = Spec.build(font);
+
     state.fontGen += 1;
     var familyName = 'SulekhaLive_' + state.fontGen;
-
-    // Check for WOFF2 magic header before SFNT parsing
-    var sig = buf.byteLength >= 4 ? new DataView(buf).getUint32(0, false) : 0;
-    var isWoff2 = sig === 0x774F4632;
-
     var face = new FontFace(familyName, buf);
     await face.load();
     if (state.activeFontFace) {
@@ -269,99 +293,72 @@
     document.documentElement.style.setProperty('--sulekha-live', '"' + familyName + '"');
     document.body.classList.add('is-font-ready');
 
-    if (isWoff2) {
-      state.woff2Only = true;
-      setNotice(
-        '<span><strong>WOFF2 preview active (' + U.escapeHtml(sourceLabel) + '):</strong> live shaping updated in all text specimens. Drop a <code>.ttf</code> build for full binary OpenType table &amp; SVG glyph-outline introspection.</span>' +
-        '<div class="notice-actions"><button type="button" class="btn" data-action="reload-default">Return to published .ttf</button></div>',
-        false
-      );
-      showToast('Loaded WOFF2 preview: ' + sourceLabel);
-      return;
-    }
-
-    state.woff2Only = false;
-    setNotice('', false);
-
-    var font = SFNT.parse(buf);
-    var data = Spec.build(font);
+    state.sourceLabel = sourceLabel;
     state.font = font;
     state.data = data;
     state.mountedTabs = Object.create(null);
     state.inspectMap.clear();
     closePopover();
+    setNotice('', false);
 
-    if (!state.sandboxText && data.sandboxPresets.length > 0) {
-      state.sandboxText = data.sandboxPresets[0].text;
+    if (!state.sandboxText) {
+      state.sandboxText = data.defaultSampleText;
     }
 
-    state.probeSummary = runLiveShapingProbes(font, familyName);
-    renderHealthStrip();
+    state.probeSummary = runLiveShapingProbes(font, data, familyName);
+    renderIdentityLine();
     updateTabCounts();
     renderActiveTab();
   }
 
-  async function fetchAndLoadFont(url, cacheMode) {
+  async function fetchAndLoadFont(url) {
     try {
-      elHealthMetrics.innerHTML = '<span class="health-pill">Loading ' + U.escapeHtml(url) + '…</span>';
+      elIdentity.innerHTML = '<span>Loading ' + U.escapeHtml(url) + '…</span>';
       var fetchUrl = url;
-      if (cacheMode === 'reload') {
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
         fetchUrl += (url.indexOf('?') === -1 ? '?' : '&') + 't=' + Date.now();
       }
-      var resp = await fetch(fetchUrl, { cache: cacheMode || 'no-cache' });
+      var resp = await fetch(fetchUrl, { cache: 'reload' });
       if (!resp.ok) throw new Error('HTTP ' + resp.status);
       var buf = await resp.arrayBuffer();
       await applyFontBuffer(buf, url);
-      if (cacheMode === 'reload' && state.data) {
-        showToast('Reloaded ' + url + ' (' + state.data.summary.shortHash + ')');
-      }
     } catch (err) {
       var isFileProto = window.location.protocol === 'file:';
-      elHealthMetrics.innerHTML = '<span class="health-pill is-err">Could not fetch ' + U.escapeHtml(url) + '</span>';
+      elIdentity.innerHTML =
+        '<span class="id-err">Could not load ' + U.escapeHtml(url) + '</span>' +
+        '<button type="button" class="id-link" data-action="pick-local">Open local .ttf</button>';
       var msg = isFileProto
-        ? '<span><strong>Opened via <code>file://</code>:</strong> browsers block local <code>fetch()</code> requests. Open your local <code>fonts/Sulekha.ttf</code>, fetch the published font from GitHub Pages, or run <code>python3 -m http.server</code>.</span>'
-        : '<span><strong>Failed to load <code>' + U.escapeHtml(url) + '</code></strong> (' + U.escapeHtml(err.message || String(err)) + '). Drop a local <code>.ttf</code> file or fetch from GitHub Pages.</span>';
+        ? '<span>Opened via <code>file://</code>: browsers block local font fetches. Open your local <code>fonts/Sulekha.ttf</code> file or serve this folder over HTTP.</span>'
+        : '<span>Could not load <code>' + U.escapeHtml(url) + '</code> (' + U.escapeHtml(err.message || String(err)) + '). Open a local <code>.ttf</code> file instead.</span>';
       setNotice(
         msg +
-        '<div class="notice-actions">' +
-        '<button type="button" class="btn btn-primary" data-action="pick-local">Open local fonts/Sulekha.ttf</button>' +
-        '<button type="button" class="btn" data-action="fetch-gh">Fetch published GitHub Pages .ttf</button>' +
-        '</div>',
+        '<button type="button" class="btn btn-primary" data-action="pick-local">Open local .ttf</button>',
         true
       );
     }
   }
 
-  function renderHealthStrip() {
+  function renderIdentityLine() {
     var s = state.data.summary;
     var probes = state.probeSummary || [];
     var passCount = probes.filter(function (p) { return p.ok; }).length;
     var allPass = probes.length > 0 && passCount === probes.length;
-    var probeTitle = probes.map(function (p) {
-      return (p.ok ? 'PASS: ' : 'WARN: ') + p.name + ' (' + p.detail + ')';
-    }).join('\n');
-
-    elHealthMetrics.innerHTML =
-      '<button type="button" class="health-pill is-clickable ' + (s.mlPresent === s.mlTotal ? 'is-ok' : 'is-err') + '" data-jump-tab="characters">' +
-        'Unicode 17.0 Malayalam: <strong>' + s.mlPresent + '/' + s.mlTotal + '</strong></button>' +
-      '<button type="button" class="health-pill is-clickable" data-jump-tab="conjuncts">' +
-        'Ligatures: <strong>' + s.ligatureCount + '</strong></button>' +
-      '<button type="button" class="health-pill is-clickable" data-jump-tab="fourway">' +
-        'GSUB/GPOS: <strong>' + s.gsubLookups + ' / ' + s.gposLookups + '</strong></button>' +
-      '<button type="button" class="health-pill is-clickable ' + (s.orphanCount === 0 ? '' : 'is-warn') + '" data-jump-tab="glyphs">' +
-        'Glyphs: <strong>' + s.numGlyphs + '</strong>' + (s.orphanCount > 0 ? ' (' + s.orphanCount + ' orphan)' : '') + '</button>' +
-      '<span class="health-pill ' + (allPass ? 'is-ok' : 'is-warn') + '" title="' + U.escapeHtml(probeTitle) + '">' +
-        'Live checks: <strong>' + passCount + '/' + probes.length + '</strong></span>';
-
-    var kb = (s.byteLength / 1024).toFixed(1) + ' KB';
     var shortVer = (s.version || '').replace(/^Version\s+/i, 'v').split(';')[0];
     var shortDate = s.modified ? s.modified.slice(0, 10) : '';
-    elHealthMeta.innerHTML =
-      '<span title="' + U.escapeHtml(s.version) + '">' + U.escapeHtml(shortVer) + '</span>' +
-      (shortDate ? '<span title="SFNT head.modified: ' + U.escapeHtml(s.modified) + '">' + U.escapeHtml(shortDate) + '</span>' : '') +
-      '<span title="SHA-256 of loaded binary: ' + U.escapeHtml(s.sha256) + '">sha256:' + U.escapeHtml(s.shortHash) + '</span>' +
-      '<span>' + kb + '</span>' +
-      (state.sourceLabel !== DEFAULT_FONT_URL ? '<span>' + U.escapeHtml(state.sourceLabel) + '</span>' : '');
+
+    var parts = [
+      '<span>' + U.escapeHtml(state.sourceLabel) + '</span>',
+      '<span>' + U.escapeHtml(shortVer) + '</span>'
+    ];
+    if (shortDate) parts.push('<span>' + U.escapeHtml(shortDate) + '</span>');
+    parts.push('<span>sha256:' + U.escapeHtml(s.shortHash) + '</span>');
+    parts.push(
+      '<button type="button" id="btn-checks" class="id-link id-checks' + (allPass ? '' : ' is-fail') + '">' +
+      passCount + '/' + probes.length + ' checks</button>'
+    );
+    parts.push('<button type="button" id="btn-load-local" class="id-link" data-action="pick-local">Open local .ttf</button>');
+
+    elIdentity.innerHTML = parts.join('');
   }
 
   function updateTabCounts() {
@@ -369,7 +366,6 @@
     var map = {
       characters: s.cmapCount,
       conjuncts: s.ligatureCount,
-      fourway: state.data.fourWay.consonants.length + state.data.fourWay.conjuncts.length + state.data.fourWay.specials.length,
       glyphs: s.numGlyphs
     };
     Object.keys(map).forEach(function (k) {
@@ -387,23 +383,16 @@
     var ql = q.toLowerCase().trim();
     if (!ql) return true;
 
-    // Exact rendered substring match
     if (rec.seq && rec.seq.indexOf(q.trim()) !== -1) return true;
-
-    // GID match (#236 or 236)
     if (rec.gid !== null && rec.gid !== undefined) {
       if (ql === '#' + rec.gid || ql === String(rec.gid)) return true;
     }
-
-    // Glyph name match
     if (rec.glyphName && rec.glyphName.toLowerCase().indexOf(ql) !== -1) return true;
-
-    // Label / title / note match
     if (rec.label && rec.label.toLowerCase().indexOf(ql) !== -1) return true;
     if (rec.shortName && rec.shortName.toLowerCase().indexOf(ql) !== -1) return true;
     if (rec.fullName && rec.fullName.toLowerCase().indexOf(ql) !== -1) return true;
+    if (rec.note && rec.note.toLowerCase().indexOf(ql) !== -1) return true;
 
-    // Hex / U+XXXX / \uXXXX / multi-token short-name match on seq
     if (rec.seq) {
       var normHex = ql.replace(/u\+|\\u|0x/g, '').trim();
       var hexStr = U.formatHexSeq(rec.seq).toLowerCase();
@@ -420,7 +409,7 @@
   }
 
   // =========================================================================
-  // Rendering Helpers (Dense Tiles + Contrast Matrix Cells)
+  // Tile & Tab Renderers
   // =========================================================================
 
   function renderGlyphTileHtml(item, opts) {
@@ -428,33 +417,46 @@
     var key = registerInspect(item);
     var isMissing = item.present === false;
     var stageHtml = '';
-    var isTextStage = false;
 
     if (isMissing) {
-      stageHtml = state.data.makeSvgMarkup(0, { guides: true });
+      stageHtml = state.data.makeSvgMarkup(0, { guides: false });
+    } else if (opts.forceSvg) {
+      // Atlas mode: always render SVG outline frame (empty outline shows concise label)
+      if (item.svgPath) {
+        stageHtml = state.data.makeSvgMarkup(item.gid, { guides: false });
+      } else {
+        var emptyLabel = item.isInvisible && item.cp !== null ? U.shortName(item.cp) : 'empty';
+        stageHtml = '<span class="ctrl-badge">' + U.escapeHtml(emptyLabel) + '</span>';
+      }
     } else if (item.isInvisible) {
       stageHtml = '<span class="ctrl-badge">' + U.escapeHtml(item.shortName || U.shortName(item.cp)) + '</span>';
-    } else if (opts.forceSvg || item.isCombining) {
+    } else if (item.isCombining) {
       stageHtml = state.data.makeSvgMarkup(item.gid, {
-        dottedCircle: !!item.isCombining,
+        dottedCircle: true,
         cp: item.cp,
-        guides: true
+        guides: false
       });
     } else {
-      isTextStage = true;
-      stageHtml =
-        '<span class="specimen-text" lang="ml">' + U.escapeHtml(item.seq) + '</span>' +
-        '<span class="ref-specimen" lang="ml" aria-hidden="true">' + U.escapeHtml(item.seq) + '</span>';
+      stageHtml = '<span class="specimen-text" lang="ml">' + U.escapeHtml(item.seq) + '</span>';
     }
 
-    var anchorText = opts.anchorText || (item.hex ? (item.hex + ' · ' + item.shortName) : U.formatHexSeq(item.seq));
-    var cornerBadge = isMissing ? 'Missing' : (opts.cornerBadge || '');
+    var tileCls = 'glyph-tile';
+    if (isMissing) tileCls += ' is-missing';
+    if (opts.tallStack || item.tallStack) tileCls += ' is-tall';
+    if (!opts.anchorHtml && !opts.anchorText) tileCls += ' is-glyph-only';
+
+    var anchorHtml = '';
+    if (opts.anchorHtml) {
+      anchorHtml = opts.anchorHtml;
+    } else if (opts.anchorText) {
+      anchorHtml = '<span class="tile-anchor">' + U.escapeHtml(opts.anchorText) + '</span>';
+    }
 
     return (
-      '<button type="button" class="glyph-tile' + (isMissing ? ' is-missing' : '') + '" data-inspect-id="' + key + '">' +
-      (cornerBadge ? '<span class="tile-badge-corner">' + U.escapeHtml(cornerBadge) + '</span>' : '') +
-      '<span class="tile-stage' + (isTextStage ? ' is-text-stage' : '') + '">' + stageHtml + '</span>' +
-      '<span class="tile-anchor">' + U.escapeHtml(anchorText) + '</span>' +
+      '<button type="button" class="' + tileCls + '" data-inspect-id="' + key + '">' +
+      (isMissing ? '<span class="tile-badge-corner">Missing</span>' : '') +
+      '<span class="tile-stage">' + stageHtml + '</span>' +
+      anchorHtml +
       '</button>'
     );
   }
@@ -463,67 +465,57 @@
     var d = state.data;
     var q = state.searchQuery;
     var html = [];
-    html.push('<p class="interaction-hint">Click any character to inspect full Unicode sequence, short names, code points, glyph outline, and Copy actions. Hold <strong>Shift+Click</strong> to copy immediately.</p>');
+    var s = d.summary;
 
-    // 1. Unicode 17.0 Malayalam Block groups
+    var anyMlShown = false;
+    var mlParts = [];
     d.malayalamGroups.forEach(function (grp) {
       var filtered = grp.items.filter(function (it) { return matchesSearch(it, q); });
       if (q && filtered.length === 0) return;
-      html.push('<div class="section-block">');
-      html.push(
-        '<div class="section-head"><div><h2 class="section-title">' + U.escapeHtml(grp.title) + '</h2>' +
-        '<p class="section-sub">' + U.escapeHtml(grp.subtitle) + '</p></div>' +
-        '<span class="section-count">' + filtered.length + ' / ' + grp.totalCount + ' mapped</span></div>'
+      anyMlShown = true;
+      var grpPresent = filtered.filter(function (it) { return it.present; }).length;
+      var incomplete = grpPresent < filtered.length;
+      var countHtml = incomplete
+        ? '<span class="section-count is-err">' + grpPresent + ' / ' + filtered.length + '</span>'
+        : '<span class="section-count">' + filtered.length + '</span>';
+      mlParts.push('<div class="section-block">');
+      mlParts.push(
+        '<div class="section-head"><h2 class="section-title">' + U.escapeHtml(grp.title) + '</h2>' +
+        countHtml + '</div>'
       );
-      html.push('<div class="tile-grid">');
+      mlParts.push('<div class="tile-grid">');
       filtered.forEach(function (it) {
-        html.push(renderGlyphTileHtml(it, { anchorText: it.hex + ' · ' + it.shortName }));
+        mlParts.push(renderGlyphTileHtml(it, { anchorText: it.hex }));
       });
-      html.push('</div></div>');
+      mlParts.push('</div></div>');
     });
 
-    // 2. Legacy ZWJ Chillus discovered from akhn_cil
-    var filteredLegacy = d.legacyChillus.filter(function (it) { return matchesSearch(it, q); });
-    if (!q || filteredLegacy.length > 0) {
+    if (anyMlShown) {
+      var mlComplete = s.mlPresent === s.mlTotal;
+      html.push(
+        '<div class="block-banner">' +
+        '<span>Unicode 17.0 Malayalam</span>' +
+        '<span class="section-count' + (mlComplete ? '' : ' is-err') + '">' + s.mlPresent + ' / ' + s.mlTotal + '</span>' +
+        '</div>'
+      );
+      html.push(mlParts.join(''));
+    }
+
+    var filteredNonMl = d.nonMalayalamItems.filter(function (it) { return matchesSearch(it, q); });
+    if (!q || filteredNonMl.length > 0) {
       html.push('<div class="section-block">');
       html.push(
-        '<div class="section-head"><div><h2 class="section-title">Legacy ZWJ Chillus (' + otTagHtml('akhn') + ')</h2>' +
-        '<p class="section-sub">Unicode 5.0 consonant + ◌് + ZWJ sequences dynamically extracted from GSUB akhn</p></div>' +
-        '<span class="section-count">' + filteredLegacy.length + ' rules</span></div>'
+        '<div class="section-head"><h2 class="section-title">Latin, digits &amp; symbols</h2>' +
+        '<span class="section-count">' + filteredNonMl.length + '</span></div>'
       );
-      html.push('<div class="tile-grid is-wide">');
-      filteredLegacy.forEach(function (it) {
-        html.push(renderGlyphTileHtml({
-          seq: it.seq,
-          gid: it.gid,
-          glyphName: it.glyphName,
-          feature: it.feature,
-          lookupIndex: it.lookupIndex,
-          present: it.present,
-          note: 'Legacy ZWJ chillu sequence mapping to atomic ' + it.atomicSeq + ' [' + U.formatUPlusSeq(it.atomicSeq) + ']'
-        }, { anchorText: U.formatHexSeq(it.seq), cornerBadge: 'ZWJ' }));
+      html.push('<div class="tile-grid">');
+      filteredNonMl.forEach(function (it) {
+        html.push(renderGlyphTileHtml(it, { anchorText: it.hex }));
       });
       html.push('</div></div>');
     }
 
-    // 3. Non-Malayalam cmap entries
-    d.nonMalayalamGroups.forEach(function (grp) {
-      var filtered = grp.items.filter(function (it) { return matchesSearch(it, q); });
-      if (q && filtered.length === 0) return;
-      html.push('<div class="section-block">');
-      html.push(
-        '<div class="section-head"><div><h2 class="section-title">' + U.escapeHtml(grp.title) + '</h2>' +
-        '<p class="section-sub">Non-Malayalam characters mapped directly in the font cmap</p></div>' +
-        '<span class="section-count">' + filtered.length + ' chars</span></div>'
-      );
-      html.push('<div class="tile-grid">');
-      filtered.forEach(function (it) {
-        html.push(renderGlyphTileHtml(it, { anchorText: it.hex + ' · ' + it.shortName }));
-      });
-      html.push('</div></div>');
-    });
-
-    if (html.length <= 1) {
+    if (html.length === 0) {
       html.push('<div class="empty-state">No characters match "' + U.escapeHtml(q) + '".</div>');
     }
     panels.characters.innerHTML = html.join('');
@@ -534,100 +526,71 @@
     var q = state.searchQuery;
     var html = [];
 
-    html.push('<p class="interaction-hint">Every conjunct and ligature below is extracted live from the font\'s ' + otTagHtml('akhn') + ', ' + otTagHtml('pref') + ', ' + otTagHtml('pstf') + ', and ' + otTagHtml('psts') + ' OpenType lookups. Click any tile for its Unicode sequence, short names, and Copy actions; <strong>Shift+Click</strong> copies directly.</p>');
-
-    // Filter pills
-    var totalAll = d.conjunctSections.reduce(function (acc, s) { return acc + s.items.length; }, 0);
-    html.push('<div class="filter-bar">');
-    html.push(
-      '<button type="button" class="filter-pill' + (state.conjunctFilter === 'all' ? ' is-active' : '') + '" data-conj-filter="all">All <span class="pill-n">' + totalAll + '</span></button>'
-    );
     d.conjunctSections.forEach(function (sec) {
-      html.push(
-        '<button type="button" class="filter-pill' + (state.conjunctFilter === sec.id ? ' is-active' : '') + '" data-conj-filter="' + sec.id + '">' +
-        U.escapeHtml(sec.title.replace(/ \[U\+[^\]]+\]/g, '')) + ' <span class="pill-n">' + sec.items.length + '</span></button>'
-      );
-    });
-    html.push('</div>');
-
-    var shownCount = 0;
-    d.conjunctSections.forEach(function (sec) {
-      if (state.conjunctFilter !== 'all' && state.conjunctFilter !== sec.id) return;
       var filtered = sec.items.filter(function (it) { return matchesSearch(it, q); });
       if (q && filtered.length === 0) return;
-      shownCount += filtered.length;
       html.push('<div class="section-block">');
       html.push(
-        '<div class="section-head"><div><h2 class="section-title">' + U.escapeHtml(sec.title) + '</h2>' +
-        '<p class="section-sub">' + U.escapeHtml(sec.subtitle) + '</p></div>' +
-        '<span class="section-count">' + filtered.length + ' ligatures</span></div>'
+        '<div class="section-head"><h2 class="section-title">' + U.escapeHtml(sec.title) + '</h2>' +
+        '<span class="section-count">' + filtered.length + '</span></div>'
       );
-      html.push('<div class="tile-grid is-wide">');
+      html.push('<div class="tile-grid is-lig">');
       filtered.forEach(function (it) {
-        html.push(renderGlyphTileHtml(it, {
-          anchorText: U.formatHexSeq(it.seq),
-          cornerBadge: it.feature
-        }));
+        html.push(renderGlyphTileHtml(it));
       });
       html.push('</div></div>');
     });
 
-    if (shownCount === 0) {
-      html.push('<div class="empty-state">No conjuncts or ligatures match "' + U.escapeHtml(q) + '".</div>');
+    if (html.length === 0) {
+      html.push('<div class="empty-state">No ligatures match "' + U.escapeHtml(q) + '".</div>');
     }
     panels.conjuncts.innerHTML = html.join('');
   }
 
   function renderFourWayRowHtml(row) {
-    var badgeCls = row.w1Badge === 'tight r4' ? 'way-badge is-tight' : 'way-badge';
     var cellsHtml = row.cells.map(function (c) {
+      if (!c) {
+        return '<td class="matrix-cell is-empty" aria-label="Not applicable">·</td>';
+      }
       var key = registerInspect({
         seq: c.seq,
         gid: c.gid,
         glyphName: c.glyphName,
         feature: c.feature,
         present: c.present,
-        note: 'Way ' + c.way + ' (' + c.title + ') for ' + row.label
+        note: 'Way ' + c.way + ' · ' + c.note
       });
       return (
-        '<td class="matrix-cell" data-inspect-id="' + key + '">' +
-        '<div class="matrix-glyph-line">' +
-          '<span class="specimen-text" lang="ml">' + U.escapeHtml(c.seq) + '</span>' +
-          '<span class="ref-specimen" lang="ml" aria-hidden="true">' + U.escapeHtml(c.seq) + '</span>' +
-        '</div>' +
-        '<div class="matrix-seq-static">' + U.renderCompactSeqHtml(c.seq) + '</div>' +
+        '<td class="matrix-cell">' +
+        '<button type="button" class="matrix-btn" data-inspect-id="' + key + '">' +
+        '<span class="specimen-text" lang="ml">' + U.escapeHtml(c.seq) + '</span>' +
+        '</button>' +
         '</td>'
       );
     }).join('');
 
     return (
       '<tr>' +
-      '<td class="matrix-row-label">' +
-        '<span class="row-base-glyph" lang="ml">' + U.escapeHtml(row.baseSeq) + '</span>' +
-        '<span class="row-base-meta">' + U.escapeHtml(row.note || U.formatHexSeq(row.baseSeq)) + '</span>' +
-        '<span class="' + badgeCls + '">' + U.escapeHtml(row.w1Badge) + '</span>' +
-      '</td>' +
+      '<th scope="row" class="matrix-row-label"><span class="row-base-glyph" lang="ml">' + U.escapeHtml(row.baseSeq) + '</span></th>' +
       cellsHtml +
       '</tr>'
     );
   }
 
-  function renderFourWayTable(rows) {
-    if (rows.length === 0) {
-      return '<div class="empty-state">No rows match the current filter.</div>';
-    }
-    return (
-      '<div class="matrix-table-wrap"><table class="matrix-table">' +
-      '<thead><tr>' +
-        '<th style="width:138px">Base</th>' +
-        '<th>Way 1 · Connected / Wrapped <span class="th-sub">X + ◌് + ര (' + otTagHtml('akhn') + ' / ' + otTagHtml('pref') + ')</span></th>' +
-        '<th>Way 2 · Subscript ര <span class="th-sub">X + ' + otTagHtml('ZWJ') + ' + ◌് + ര (' + otTagHtml('calt') + ' + ' + otTagHtml('blwm') + ')</span></th>' +
-        '<th>Way 3 · Disconnected ◌്ര <span class="th-sub">X + ' + otTagHtml('ZWNJ') + ' + ◌് + ര (' + otTagHtml('calt') + ')</span></th>' +
-        '<th>Way 4 · Explicit ◌് + ര <span class="th-sub">X + ◌് + ' + otTagHtml('ZWNJ') + ' + ര</span></th>' +
-      '</tr></thead>' +
-      '<tbody>' + rows.map(renderFourWayRowHtml).join('') + '</tbody>' +
-      '</table></div>'
+  function renderJoinerSection(title, items, q, gridClass) {
+    var filtered = items.filter(function (it) { return matchesSearch(it, q); });
+    if (q && filtered.length === 0) return '';
+    var parts = ['<div class="section-block">'];
+    parts.push(
+      '<div class="section-head"><h2 class="section-title">' + U.escapeHtml(title) + '</h2>' +
+      '<span class="section-count">' + filtered.length + '</span></div>'
     );
+    parts.push('<div class="tile-grid ' + (gridClass || 'is-lig') + '">');
+    filtered.forEach(function (it) {
+      parts.push(renderGlyphTileHtml(it));
+    });
+    parts.push('</div></div>');
+    return parts.join('');
   }
 
   function renderFourWayTab() {
@@ -635,276 +598,67 @@
     var q = state.searchQuery;
     var html = [];
 
-    html.push('<p class="interaction-hint">Contrast matrices display static short-name sequences beneath paired glyphs for immediate diffing across joiners. Click any cell to inspect code points and copy; <strong>Shift+Click</strong> copies immediately.</p>');
+    html.push(
+      '<div class="filter-bar" role="tablist" aria-label="Joiner views">' +
+      '<button type="button" class="filter-pill' + (state.joinerView === 'forms' ? ' is-active' : '') + '" data-joiner-view="forms">Subscripts, signs &amp; marks</button>' +
+      '<button type="button" class="filter-pill' + (state.joinerView === 'ra' ? ' is-active' : '') + '" data-joiner-view="ra">ര in four forms</button>' +
+      '</div>'
+    );
 
-    var filters = [
-      { id: 'consonants', label: '38 Consonants + ര', n: d.fourWay.consonants.length },
-      { id: 'conjuncts', label: 'Ligated Conjuncts + ര', n: d.fourWay.conjuncts.length },
-      { id: 'specials', label: 'Clusters, Chillus & റ‍റ', n: d.fourWay.specials.length },
-      { id: 'mozhi2', label: 'Mozhi 2 Extensions', n: d.mozhi2.laStackPairs.length + d.mozhi2.l4SubBases.length + d.mozhi2.zwjSubscripts.length + d.mozhi2.disconnected.length },
-      { id: 'gpos', label: 'GPOS (abvm · blwm · dist · kern)', n: d.gposShowcase.abvmExamples.length + d.gposShowcase.pairs.length }
-    ];
+    if (state.joinerView === 'forms') {
+      var j = d.joiners;
+      var body = [
+        renderJoinerSection('Subscript consonants (ക + ZWJ + ◌് + C)', j.subscriptsAll, q, 'is-lig'),
+        renderJoinerSection('Below-base & subscript ല (X + ZWJ + ◌് + ല)', j.laSubAll, q, 'is-lig'),
+        renderJoinerSection('Subscripts, vowel hoisting & 3-level stacks', j.zwjCases, q, 'is-tall-grid'),
+        renderJoinerSection('Legacy ZWJ chillus', j.legacyChillus, q, 'is-lig'),
+        renderJoinerSection('Horizontal ല (ZWNJ)', j.laZwnj, q, 'is-lig'),
+        renderJoinerSection('റ‍റ്ര with vowel signs', j.rhrhVowels, q, 'is-lig'),
+        renderJoinerSection('ZWNJ disconnected & standalone signs', j.disconnectedAndStandalone, q, 'is-lig'),
+        renderJoinerSection('Above-base marks (sample hosts)', j.abvmSamples, q, 'is-lig')
+      ].join('');
+      if (!body) {
+        html.push('<div class="empty-state">No joiner forms match "' + U.escapeHtml(q) + '".</div>');
+      } else {
+        html.push(body);
+      }
+    } else {
+      function rowMatches(row) {
+        if (!q) return true;
+        if (matchesSearch({ seq: row.baseSeq, label: row.label }, q)) return true;
+        return row.cells.some(function (c) { return c && matchesSearch(c, q); });
+      }
+      var groups = [
+        { title: 'Consonants', rows: d.fourWay.consonants.filter(rowMatches) },
+        { title: 'Ligated conjuncts', rows: d.fourWay.conjuncts.filter(rowMatches) },
+        { title: 'Clusters, chillus & റ‍റ', rows: d.fourWay.specials.filter(rowMatches) }
+      ].filter(function (g) { return g.rows.length > 0; });
 
-    html.push('<div class="filter-bar">');
-    filters.forEach(function (f) {
-      html.push(
-        '<button type="button" class="filter-pill' + (state.fourWayFilter === f.id ? ' is-active' : '') + '" data-fw-filter="' + f.id + '">' +
-        U.escapeHtml(f.label) + ' <span class="pill-n">' + f.n + '</span></button>'
-      );
-    });
-    html.push('</div>');
-
-    function rowMatches(row) {
-      if (!q) return true;
-      if (matchesSearch({ seq: row.baseSeq, label: row.label, glyphName: row.note }, q)) return true;
-      return row.cells.some(function (c) { return matchesSearch(c, q); });
-    }
-
-    if (state.fourWayFilter === 'consonants') {
-      var rowsC = d.fourWay.consonants.filter(rowMatches);
-      html.push('<div class="section-block">');
-      html.push(
-        '<div class="section-head"><div><h2 class="section-title">All 38 Malayalam Consonants: 4-Way + ര [U+0D30]</h2>' +
-        '<p class="section-sub">Every consonant wrapped in Way 1, full subscript ര in Way 2, wide r4.disc in Way 3, explicit chandrakkala in Way 4</p></div>' +
-        '<span class="section-count">' + rowsC.length + ' consonants</span></div>'
-      );
-      html.push(renderFourWayTable(rowsC));
-      html.push('</div>');
-    } else if (state.fourWayFilter === 'conjuncts') {
-      var rowsJ = d.fourWay.conjuncts.filter(rowMatches);
-      html.push('<div class="section-block">');
-      html.push(
-        '<div class="section-head"><div><h2 class="section-title">All Dynamically Discovered Ligated Conjuncts: 4-Way + ര [U+0D30]</h2>' +
-        '<p class="section-sub">Horizontal conjuncts wrap in Way 1; vertically stacked &amp; C+◌്+ല conjuncts remain intact with tight dist r4 vs. wide r4.disc</p></div>' +
-        '<span class="section-count">' + rowsJ.length + ' conjuncts</span></div>'
-      );
-      html.push(renderFourWayTable(rowsJ));
-      html.push('</div>');
-    } else if (state.fourWayFilter === 'specials') {
-      var rowsS = d.fourWay.specials.filter(rowMatches);
-      html.push('<div class="section-block">');
-      html.push(
-        '<div class="section-head"><div><h2 class="section-title">Unligated Clusters, Post-Base ◌്യ/◌്വ, Chillus &amp; റ + ZWJ + റ</h2>' +
-        '<p class="section-sub">Verifies 4-way + ര distinction across unligated clusters, post-base signs, chillus, and horizontal double റ</p></div>' +
-        '<span class="section-count">' + rowsS.length + ' rows</span></div>'
-      );
-      html.push(renderFourWayTable(rowsS));
-      html.push('</div>');
-
-      // RRA + ZWJ + RRA vowel suite
-      var rhrhList = d.fourWay.rhrhVowels.filter(function (x) { return matchesSearch(x, q); });
-      html.push('<div class="section-block">');
-      html.push(
-        '<div class="section-head"><div><h2 class="section-title">Horizontal റ + ZWJ + റ + ◌്ര with Vowel Signs (' + otTagHtml('calt') + ')</h2>' +
-        '<p class="section-sub">Pre-base vowel hoisting (◌െ/◌േ/◌ൊ/◌ോ/◌ൈ), ◌ു/◌ൂ, and guarded ZWJ/ZWNJ + ◌െ contrasts</p></div>' +
-        '<span class="section-count">' + rhrhList.length + ' forms</span></div>'
-      );
-      html.push('<div class="tile-grid is-wide">');
-      rhrhList.forEach(function (it) {
-        html.push(renderGlyphTileHtml(it, { anchorText: it.label }));
-      });
-      html.push('</div></div>');
-    } else if (state.fourWayFilter === 'mozhi2') {
-      // Interactive Host x Subscript live builder
-      var builtSeq = state.builderHost + '\u200D\u0D4D' + state.builderSub + state.builderVowel;
-      var builtKey = registerInspect({
-        seq: builtSeq,
-        feature: 'calt + blwm / mkmk',
-        present: true,
-        note: 'Interactive ZWJ subscript builder sequence'
-      });
-      html.push('<div class="section-block">');
-      html.push(
-        '<div class="section-head"><div><h2 class="section-title">Interactive Host × Subscript Builder (' + otTagHtml('calt') + ' + ' + otTagHtml('blwm') + ')</h2>' +
-        '<p class="section-sub">Test any consonant, chillu, or conjunct host with any subscript consonant and optional vowel sign live</p></div></div>'
-      );
-      html.push('<div class="builder-bar">');
-      html.push('<label class="builder-field"><span>Host</span><select id="builder-host" class="builder-select">' +
-        d.mozhi2.hostChoices.map(function (c) {
-          return '<option value="' + U.escapeHtml(c.seq) + '"' + (c.seq === state.builderHost ? ' selected' : '') + '>' + U.escapeHtml(c.label) + '</option>';
-        }).join('') + '</select></label>');
-      html.push('<label class="builder-field"><span>Subscript (after ZWJ + ◌്)</span><select id="builder-sub" class="builder-select">' +
-        d.mozhi2.subChoices.map(function (c) {
-          return '<option value="' + U.escapeHtml(c.seq) + '"' + (c.seq === state.builderSub ? ' selected' : '') + '>' + U.escapeHtml(c.label) + '</option>';
-        }).join('') + '</select></label>');
-      html.push('<label class="builder-field"><span>Vowel Sign</span><select id="builder-vowel" class="builder-select">' +
-        [
-          ['', 'None'], ['\u0D3E', '◌ാ (AA)'], ['\u0D3F', '◌ി (I)'], ['\u0D40', '◌ീ (II)'],
-          ['\u0D41', '◌ു (U)'], ['\u0D42', '◌ൂ (UU)'], ['\u0D46', '◌െ (E · hoists)'],
-          ['\u0D47', '◌േ (EE · hoists)'], ['\u0D4A', '◌ൊ (O · hoists)'], ['\u0D4B', '◌ോ (OO · hoists)']
-        ].map(function (v) {
-          return '<option value="' + v[0] + '"' + (v[0] === state.builderVowel ? ' selected' : '') + '>' + v[1] + '</option>';
-        }).join('') + '</select></label>');
-      html.push(
-        '<div class="builder-result" data-inspect-id="' + builtKey + '">' +
-          '<span class="specimen-text" lang="ml">' + U.escapeHtml(builtSeq) + '</span>' +
-          '<div><div class="matrix-seq-static">' + U.renderCompactSeqHtml(builtSeq) + '</div>' +
-          '<div class="row-base-meta">' + U.escapeHtml(U.formatHexSeq(builtSeq)) + ' · Click to inspect/copy</div></div>' +
-        '</div>'
-      );
-      html.push('</div></div>');
-
-      // LA vertical vs ZWNJ horizontal stacks
-      var laFiltered = d.mozhi2.laStackPairs.filter(function (p) {
-        return !q || matchesSearch(p.vertical, q) || matchesSearch(p.horizontal, q);
-      });
-      html.push('<div class="section-block">');
-      html.push(
-        '<div class="section-head"><div><h2 class="section-title">ല Vertical Stacks vs. Horizontal ZWNJ (' + otTagHtml('akhn') + ' / ' + otTagHtml('ZWNJ') + ')</h2>' +
-        '<p class="section-sub">All ' + d.mozhi2.laStackPairs.length + ' ല-initial vertical stacks auto-discovered from GSUB, contrasted with horizontal ZWNJ forms</p></div>' +
-        '<span class="section-count">' + laFiltered.length + ' pairs</span></div>'
-      );
-      html.push('<div class="contrast-grid">');
-      laFiltered.forEach(function (pair) {
-        var k1 = registerInspect(pair.vertical);
-        var k2 = registerInspect(pair.horizontal);
-        html.push(
-          '<div class="contrast-card">' +
-            '<div class="contrast-card-head"><span>' + U.escapeHtml(pair.label) + '</span><span class="tab-count">' + U.escapeHtml(pair.vertical.glyphName) + '</span></div>' +
-            '<div class="contrast-pair">' +
-              '<div class="contrast-item" data-inspect-id="' + k1 + '"><div class="contrast-item-label">Vertical</div><div class="specimen-text" lang="ml">' + U.escapeHtml(pair.vertical.seq) + '</div><div class="matrix-seq-static">' + U.renderCompactSeqHtml(pair.vertical.seq) + '</div></div>' +
-              '<div class="contrast-item" data-inspect-id="' + k2 + '"><div class="contrast-item-label">Horizontal (ZWNJ)</div><div class="specimen-text" lang="ml">' + U.escapeHtml(pair.horizontal.seq) + '</div><div class="matrix-seq-static">' + U.renderCompactSeqHtml(pair.horizontal.seq) + '</div></div>' +
-            '</div>' +
-          '</div>'
-        );
-      });
-      html.push('</div></div>');
-
-      // Below-base l4.sub (all 26 live bases!) vs l3.sub (12 PlainLaBase)
-      var l4List = d.mozhi2.l4SubBases.filter(function (x) { return matchesSearch(x, q); });
-      var l3List = d.mozhi2.l3SubBases.filter(function (x) { return matchesSearch(x, q); });
-      html.push('<div class="section-block">');
-      html.push(
-        '<div class="section-head"><div><h2 class="section-title">Below-Base ◌്ല Sign (l4.sub · ' + d.mozhi2.l4SubBases.length + ' Live Bases from ' + otTagHtml('calt') + ')</h2>' +
-        '<p class="section-sub">Consonants discovered directly from calt coverage that attach the centered below-base ◌്ല sign on X + ZWJ + ◌് + ല</p></div>' +
-        '<span class="section-count">' + l4List.length + ' bases</span></div>'
-      );
-      html.push('<div class="tile-grid">');
-      l4List.forEach(function (it) { html.push(renderGlyphTileHtml(it, { anchorText: it.label, cornerBadge: 'l4.sub' })); });
-      html.push('</div></div>');
-
-      html.push('<div class="section-block">');
-      html.push(
-        '<div class="section-head"><div><h2 class="section-title">Full Subscript ല (l3.sub · ' + d.mozhi2.l3SubBases.length + ' PlainLaBase Consonants)</h2>' +
-        '<p class="section-sub">Consonants whose plain X + ◌് + ല already forms a below-base ◌്ല ligature, so X + ZWJ + ◌് + ല stacks a full subscript ല</p></div>' +
-        '<span class="section-count">' + l3List.length + ' bases</span></div>'
-      );
-      html.push('<div class="tile-grid">');
-      l3List.forEach(function (it) { html.push(renderGlyphTileHtml(it, { anchorText: it.label, cornerBadge: 'l3.sub' })); });
-      html.push('</div></div>');
-
-      // ZWJ Subscripts, Vowel Hoisting, 3-level mkmk
-      var subCases = d.mozhi2.zwjSubscripts.filter(function (x) { return matchesSearch(x, q); });
-      html.push('<div class="section-block">');
-      html.push(
-        '<div class="section-head"><div><h2 class="section-title">ZWJ Subscripts, Vowel Hoisting &amp; 3-Level ' + otTagHtml('mkmk') + ' Stacks</h2>' +
-        '<p class="section-sub">Including ഴ്വ vs. ഴ‍്വ, pre-base vowel hoisting across ZWJ, and 3-level subscript chains</p></div>' +
-        '<span class="section-count">' + subCases.length + ' cases</span></div>'
-      );
-      html.push('<div class="contrast-grid">');
-      subCases.forEach(function (c) {
-        if (c.altSeq) {
-          var ka = registerInspect({ seq: c.seq, feature: 'akhn', present: true, note: 'Vertical ഴ്വ ligature' });
-          var kb = registerInspect({ seq: c.altSeq, feature: 'pstf (ZWJ)', present: true, note: 'Connected post-base ഴ‍്വ' });
-          html.push(
-            '<div class="contrast-card">' +
-              '<div class="contrast-card-head"><span>' + U.escapeHtml(c.label) + '</span></div>' +
-              '<div class="contrast-pair">' +
-                '<div class="contrast-item" data-inspect-id="' + ka + '"><div class="contrast-item-label">Vertical</div><div class="specimen-text" lang="ml">' + U.escapeHtml(c.seq) + '</div><div class="matrix-seq-static">' + U.renderCompactSeqHtml(c.seq) + '</div></div>' +
-                '<div class="contrast-item" data-inspect-id="' + kb + '"><div class="contrast-item-label">Connected (ZWJ)</div><div class="specimen-text" lang="ml">' + U.escapeHtml(c.altSeq) + '</div><div class="matrix-seq-static">' + U.renderCompactSeqHtml(c.altSeq) + '</div></div>' +
-              '</div>' +
-            '</div>'
+      if (groups.length === 0) {
+        html.push('<div class="empty-state">No rows match "' + U.escapeHtml(q) + '".</div>');
+      } else {
+        var tbodyParts = groups.map(function (g) {
+          return (
+            '<tr class="matrix-group-row"><th colspan="5">' +
+            '<span>' + U.escapeHtml(g.title) + '</span>' +
+            '<span class="section-count">' + g.rows.length + '</span>' +
+            '</th></tr>' +
+            g.rows.map(renderFourWayRowHtml).join('')
           );
-        } else {
-          var kc = registerInspect(c);
-          html.push(
-            '<div class="contrast-card">' +
-              '<div class="contrast-card-head"><span>' + U.escapeHtml(c.label) + '</span></div>' +
-              '<div class="contrast-item" data-inspect-id="' + kc + '">' +
-                '<div class="specimen-text" lang="ml">' + U.escapeHtml(c.seq) + '</div>' +
-                '<div class="matrix-seq-static">' + U.renderCompactSeqHtml(c.seq) + '</div>' +
-              '</div>' +
-              '<p class="contrast-card-note">' + U.escapeHtml(c.note) + '</p>' +
-            '</div>'
-          );
-        }
-      });
-      html.push('</div></div>');
-
-      // ZWNJ Disconnected & Standalone Signs
-      var discList = d.mozhi2.disconnected.filter(function (x) { return matchesSearch(x, q); });
-      var standList = d.mozhi2.standalone.filter(function (x) { return matchesSearch(x, q); });
-      html.push('<div class="section-block">');
-      html.push(
-        '<div class="section-head"><div><h2 class="section-title">ZWNJ Disconnected &amp; Standalone Signs (' + otTagHtml('calt') + ')</h2>' +
-        '<p class="section-sub">Wide disconnected signs via ZWNJ plus bare/ZWJ standalone consonant signs</p></div>' +
-        '<span class="section-count">' + (discList.length + standList.length) + ' cases</span></div>'
-      );
-      html.push('<div class="tile-grid is-wide">');
-      discList.concat(standList).forEach(function (it) {
-        html.push(renderGlyphTileHtml(it, { anchorText: it.label }));
-      });
-      html.push('</div></div>');
-    } else if (state.fourWayFilter === 'gpos') {
-      // abvm marks
-      html.push('<div class="section-block">');
-      html.push(
-        '<div class="section-head"><div><h2 class="section-title">Above-Base Marks (' + otTagHtml('abvm') + ')</h2>' +
-        '<p class="section-sub">Live mark-to-base anchors covering all ' + d.gposShowcase.abvmExamples.length + ' above-base marks across consonants, vowels, and conjuncts</p></div></div>'
-      );
-      html.push('<div class="contrast-grid">');
-      d.gposShowcase.abvmExamples.forEach(function (ex) {
-        html.push('<div class="contrast-card"><div class="contrast-card-head"><span>' + U.escapeHtml(ex.shortName) + '</span><span class="tab-count">U+' + ex.hex + '</span></div><div class="tile-grid">');
-        ex.samples.forEach(function (s) {
-          html.push(renderGlyphTileHtml({ seq: s.seq, feature: 'abvm', present: s.present, note: 'GPOS abvm anchor for ' + ex.markName }, { anchorText: U.formatHexSeq(s.seq) }));
         });
-        html.push('</div></div>');
-      });
-      html.push('</div></div>');
-
-      // blwm u1.alt / u2.alt bases
-      html.push('<div class="section-block">');
-      html.push(
-        '<div class="section-head"><div><h2 class="section-title">Below-Base ◌ു / ◌ൂ Fallback (' + otTagHtml('blwm') + ')</h2>' +
-        '<p class="section-sub">Bases extracted live from calt_u_guard that attach u1.alt / u2.alt via blwm, contrasted with ZWNJ disconnected ◌ു</p></div></div>'
-      );
-      html.push('<div class="contrast-grid">');
-      d.gposShowcase.blwmUAltExamples.forEach(function (b) {
-        var ku = registerInspect({ seq: b.uSeq, feature: 'calt + blwm', present: true, note: 'u1.alt attached via blwm' });
-        var kuu = registerInspect({ seq: b.uuSeq, feature: 'calt + blwm', present: true, note: 'u2.alt attached via blwm' });
-        var kd = registerInspect({ seq: b.discUSeq, feature: 'ZWNJ guard', present: true, note: 'ZWNJ skips u1.alt fallback' });
         html.push(
-          '<div class="contrast-card">' +
-            '<div class="contrast-card-head"><span lang="ml">' + U.escapeHtml(b.label) + '</span><span class="tab-count">u1.alt · u2.alt · ZWNJ</span></div>' +
-            '<div class="tile-grid">' +
-              '<button type="button" class="glyph-tile" data-inspect-id="' + ku + '"><span class="tile-stage is-text-stage"><span class="specimen-text" lang="ml">' + U.escapeHtml(b.uSeq) + '</span></span><span class="tile-anchor">+ ◌ു (blwm)</span></button>' +
-              '<button type="button" class="glyph-tile" data-inspect-id="' + kuu + '"><span class="tile-stage is-text-stage"><span class="specimen-text" lang="ml">' + U.escapeHtml(b.uuSeq) + '</span></span><span class="tile-anchor">+ ◌ൂ (blwm)</span></button>' +
-              '<button type="button" class="glyph-tile" data-inspect-id="' + kd + '"><span class="tile-stage is-text-stage"><span class="specimen-text" lang="ml">' + U.escapeHtml(b.discUSeq) + '</span></span><span class="tile-anchor">ZWNJ + ◌ു</span></button>' +
-            '</div>' +
-          '</div>'
+          '<div class="matrix-table-wrap"><table class="matrix-table">' +
+          '<thead><tr>' +
+            '<th class="col-base">Base</th>' +
+            '<th>Connected <span class="th-sub">X + ◌് + ര (chillus: X + ര)</span></th>' +
+            '<th>Subscript <span class="th-sub">X + ZWJ + ◌് + ര</span></th>' +
+            '<th>Separate <span class="th-sub">X + ZWNJ + ◌് + ര</span></th>' +
+            '<th>Explicit <span class="th-sub">X + ◌് + ZWNJ + ര</span></th>' +
+          '</tr></thead>' +
+          '<tbody>' + tbodyParts.join('') + '</tbody>' +
+          '</table></div>'
         );
-      });
-      html.push('</div></div>');
-
-      // dist & kern live positioning pairs
-      var pairs = d.gposShowcase.pairs.filter(function (p) { return matchesSearch(p, q); });
-      html.push('<div class="section-block">');
-      html.push(
-        '<div class="section-head"><div><h2 class="section-title">Distance &amp; Kerning Pairs (' + otTagHtml('dist') + ' / ' + otTagHtml('kern') + ')</h2>' +
-        '<p class="section-sub">Live positioning deltas extracted directly from GPOS PairPos tables</p></div>' +
-        '<span class="section-count">' + pairs.length + ' sampled pairs</span></div>'
-      );
-      html.push('<div class="tile-grid is-wide">');
-      pairs.forEach(function (p) {
-        var sign = p.delta > 0 ? '+' + p.delta : String(p.delta);
-        html.push(renderGlyphTileHtml({
-          seq: p.seq,
-          feature: p.feature,
-          present: p.present,
-          note: p.feature + ' pair ' + p.pairLabel + ' (' + sign + ' font units)'
-        }, { anchorText: p.pairLabel, cornerBadge: p.feature + ' ' + sign }));
-      });
-      html.push('</div></div>');
+      }
     }
 
     panels.fourway.innerHTML = html.join('');
@@ -916,23 +670,22 @@
     var counts = d.glyphRoleCounts;
     var html = [];
 
-    html.push('<p class="interaction-hint">Complete <code>0..' + (d.summary.numGlyphs - 1) + '</code> binary glyph atlas rendered directly from <code>glyf</code> quadratic outlines (including 5-level composites, 2×2 affine transforms, and unmapped component building blocks). Toggle <strong>Metrics</strong> in the toolbar to inspect ascender, baseline, descender, and advance-width guides.</p>');
-
     var roleDefs = [
-      { id: 'all', label: 'All Glyphs', n: counts.all },
-      { id: 'mapped', label: 'Mapped (cmap)', n: counts.mapped },
+      { id: 'all', label: 'All', n: null },
+      { id: 'mapped', label: 'Mapped', n: counts.mapped },
       { id: 'ligature', label: 'Ligatures', n: counts.ligature },
-      { id: 'sub_alt_disc', label: 'Sub / Alt / Disc', n: counts.sub_alt_disc },
-      { id: 'mark', label: 'Marks', n: counts.mark },
-      { id: 'component', label: 'Components', n: counts.component },
-      { id: 'orphan', label: 'Orphans', n: counts.orphan }
+      { id: 'contextual', label: 'Contextual', n: counts.contextual },
+      { id: 'component', label: 'Components', n: counts.component }
     ];
+    if (counts.orphan > 0) {
+      roleDefs.push({ id: 'orphan', label: 'Orphans', n: counts.orphan });
+    }
 
     html.push('<div class="filter-bar">');
     roleDefs.forEach(function (r) {
       html.push(
         '<button type="button" class="filter-pill' + (state.glyphFilter === r.id ? ' is-active' : '') + '" data-glyph-filter="' + r.id + '">' +
-        U.escapeHtml(r.label) + ' <span class="pill-n">' + r.n + '</span></button>'
+        U.escapeHtml(r.label) + (r.n !== null ? ' <span class="pill-n">' + r.n + '</span>' : '') + '</button>'
       );
     });
     html.push('</div>');
@@ -945,9 +698,10 @@
     if (filtered.length === 0) {
       html.push('<div class="empty-state">No glyphs match the current filter.</div>');
     } else {
-      html.push('<div class="tile-grid">');
+      html.push('<div class="tile-grid is-atlas">');
       filtered.forEach(function (g) {
         var rec = {
+          isAtlas: true,
           gid: g.gid,
           glyphName: g.glyphName,
           gdefLabel: g.gdefLabel,
@@ -956,18 +710,20 @@
           isCombining: g.cps.length > 0 ? U.isCombiningMark(g.cps[0]) : false,
           isInvisible: g.cps.length > 0 ? U.isInvisibleControl(g.cps[0]) : false,
           present: true,
-          feature: g.role,
+          feature: g.feature,
           note: g.provenance,
           advanceWidth: g.advanceWidth,
           lsb: g.lsb,
           bbox: g.bbox,
-          isComposite: g.isComposite
+          isComposite: g.isComposite,
+          svgPath: g.svgPath
         };
-        html.push(renderGlyphTileHtml(rec, {
-          forceSvg: true,
-          anchorText: '#' + g.gid + ' · ' + g.glyphName,
-          cornerBadge: g.gdefLabel === 'Component' ? 'comp' : ''
-        }));
+        var anchorHtml =
+          '<span class="tile-anchor is-wrap">' +
+          '<span class="tile-gid">#' + g.gid + '</span> ' +
+          '<span class="tile-gname">' + U.escapeHtml(g.glyphName) + '</span>' +
+          '</span>';
+        html.push(renderGlyphTileHtml(rec, { forceSvg: true, anchorHtml: anchorHtml }));
       });
       html.push('</div>');
     }
@@ -975,9 +731,7 @@
     panels.glyphs.innerHTML = html.join('');
   }
 
-  function renderSandboxTab() {
-    var d = state.data;
-    var text = state.sandboxText || (d.sandboxPresets[0] ? d.sandboxPresets[0].text : '');
+  function renderSandboxDissector(text) {
     var cmap = state.font ? state.font.cmap.cpToGid : null;
     var cps = U.toCodePoints(text);
     var missingCount = 0;
@@ -988,40 +742,34 @@
         }
       });
     }
+    var summaryText = cps.length + ' code points' +
+      (missingCount > 0 ? ' · <strong class="is-err">' + missingCount + ' unmapped</strong>' : '');
+    var slice = text.slice(0, 180);
+    return (
+      '<div class="sandbox-dissect-head">' + summaryText + '</div>' +
+      '<div class="cp-strip">' + U.renderCpGridHtml(slice, cmap) + '</div>' +
+      (text.length > 180 ? '<p class="dissect-cap">Showing first 180 code units.</p>' : '')
+    );
+  }
 
-    var presetBtns = d.sandboxPresets.map(function (p) {
-      return '<button type="button" class="filter-pill" data-preset="' + p.id + '">' + U.escapeHtml(p.label) + '</button>';
-    }).join('');
-
+  function renderSandboxTab() {
+    var d = state.data;
+    var text = state.sandboxText || d.defaultSampleText;
     var sizes = [15, 20, 26, 36, 48, 64];
     var waterfallHtml = sizes.map(function (sz) {
       return (
         '<div class="waterfall-row">' +
           '<span class="waterfall-size">' + sz + 'px</span>' +
-          '<div>' +
-            '<div class="waterfall-text" lang="ml" style="font-size:' + sz + 'px">' + U.escapeHtml(text) + '</div>' +
-            '<div class="waterfall-ref" lang="ml" style="font-size:' + sz + 'px">' + U.escapeHtml(text) + '</div>' +
-          '</div>' +
+          '<div class="waterfall-text" lang="ml" style="font-size:' + sz + 'px">' + U.escapeHtml(text) + '</div>' +
         '</div>'
       );
     }).join('');
 
     panels.sandbox.innerHTML =
       '<div class="sandbox-box">' +
-        '<div class="preset-row">' + presetBtns + '</div>' +
         '<textarea id="sandbox-input" class="sandbox-input" lang="ml" spellcheck="false" aria-label="Type or paste Malayalam text to test in Sulekha">' + U.escapeHtml(text) + '</textarea>' +
-        '<div class="sandbox-dissect">' +
-          '<div class="sandbox-dissect-head">' +
-            '<span><strong>Live Unicode Sequence Dissector</strong> (' + cps.length + ' scalars' +
-              (missingCount > 0 ? ' · <strong style="color:var(--red)">' + missingCount + ' unmapped in cmap</strong>' : ' · all mapped in cmap') +
-            ')</span>' +
-            '<button type="button" class="btn btn-subtle btn-copy-seq" id="btn-sandbox-copy">Copy text</button>' +
-          '</div>' +
-          '<div id="sandbox-cp-grid">' + U.renderCpGridHtml(text.slice(0, 180), cmap) + (text.length > 180 ? '<p class="section-sub">Showing first 180 code units in dissector.</p>' : '') + '</div>' +
-        '</div>' +
+        '<div id="sandbox-dissect" class="sandbox-dissect">' + renderSandboxDissector(text) + '</div>' +
       '</div>' +
-      '<div class="section-head"><div><h2 class="section-title">Typographic Waterfall</h2>' +
-      '<p class="section-sub">Rendered directly from the loaded Sulekha binary (enable <strong>Compare</strong> in the toolbar for reference comparison)</p></div></div>' +
       '<div id="waterfall-list" class="waterfall-list">' + waterfallHtml + '</div>';
   }
 
@@ -1033,6 +781,7 @@
     document.querySelectorAll('.nav-tab').forEach(function (btn) {
       btn.setAttribute('aria-selected', btn.dataset.tab === state.activeTab ? 'true' : 'false');
     });
+    elSearchWrap.classList.toggle('is-inactive', state.activeTab === 'sandbox');
 
     if (!state.mountedTabs[state.activeTab]) {
       if (state.activeTab === 'characters') renderCharactersTab();
@@ -1045,14 +794,14 @@
   }
 
   // =========================================================================
-  // Singleton Click/Tap Inspector Popover
+  // Singleton Click/Tap Popover (Specimens, Glyphs Atlas, & Verification Checks)
   // =========================================================================
 
   function positionPopover(anchorEl) {
-    if (window.innerWidth <= 819) return; // mobile CSS docks as bottom sheet
+    if (window.innerWidth <= 819) return; // mobile bottom sheet
     var rect = anchorEl.getBoundingClientRect();
-    var pw = Math.min(390, window.innerWidth - 24);
-    var ph = elPopover.getBoundingClientRect().height || 340;
+    var pw = Math.min(372, window.innerWidth - 24);
+    var ph = elPopover.getBoundingClientRect().height || 280;
     var stickyEl = document.querySelector('.sticky-bar');
     var minTop = stickyEl ? Math.max(12, Math.round(stickyEl.getBoundingClientRect().bottom) + 8) : 12;
     var left = rect.left + (rect.width / 2) - (pw / 2);
@@ -1063,7 +812,6 @@
       if (above >= minTop) {
         top = above;
       } else {
-        // Prefer beside the cell if neither below nor above clears the sticky bar
         top = Math.max(minTop, Math.min(rect.top, window.innerHeight - ph - 12));
         if (rect.right + 10 + pw <= window.innerWidth - 12) left = rect.right + 10;
         else if (rect.left - 10 - pw >= 12) left = rect.left - 10 - pw;
@@ -1073,14 +821,57 @@
     elPopover.style.top = Math.round(top) + 'px';
   }
 
+  function openChecksPopover(anchorEl) {
+    if (!state.data) return;
+    if (state.activePopoverMode === 'checks') {
+      closePopover();
+      return;
+    }
+    if (state.activeAnchorEl) state.activeAnchorEl.classList.remove('is-selected');
+    state.activePopoverMode = 'checks';
+    state.activeInspectKey = null;
+    state.activeAnchorEl = anchorEl;
+
+    var s = state.data.summary;
+    var probes = state.probeSummary || [];
+    var passCount = probes.filter(function (p) { return p.ok; }).length;
+    var rowsHtml = probes.map(function (p) {
+      return (
+        '<li class="check-row">' +
+          '<span class="check-dot ' + (p.ok ? 'is-ok' : 'is-fail') + '" aria-hidden="true"></span>' +
+          '<span class="check-name">' + U.escapeHtml(p.name) + '</span>' +
+          '<span class="check-detail">' + U.escapeHtml(p.detail) + '</span>' +
+        '</li>'
+      );
+    }).join('');
+
+    elPopover.innerHTML =
+      '<div class="pop-head">' +
+        '<div><h3 class="pop-title">Verification checks (' + passCount + '/' + probes.length + ')</h3>' +
+        '<div class="pop-sub">' + U.escapeHtml(state.sourceLabel) + '</div></div>' +
+        '<button type="button" class="pop-close" id="pop-close" aria-label="Close">&times;</button>' +
+      '</div>' +
+      '<ul class="check-list">' + rowsHtml + '</ul>' +
+      '<div class="pop-meta-grid">' +
+        '<span>Version: ' + U.escapeHtml(s.version) + '</span>' +
+        '<span>Modified: ' + U.escapeHtml(s.modified || 'n/a') + '</span>' +
+        '<span>UPEM: ' + s.unitsPerEm + '</span>' +
+        '<span>GSUB / GPOS: ' + s.gsubLookups + ' / ' + s.gposLookups + '</span>' +
+      '</div>' +
+      '<div class="pop-sha"><span>SHA-256</span><code>' + U.escapeHtml(s.sha256) + '</code></div>';
+
+    elPopover.classList.add('is-open');
+    if (anchorEl) positionPopover(anchorEl);
+  }
+
   function openPopover(key, anchorEl) {
     var rec = state.inspectMap.get(key);
     if (!rec || !state.font) return;
 
     if (state.activeAnchorEl) state.activeAnchorEl.classList.remove('is-selected');
+    state.activePopoverMode = 'inspect';
     state.activeInspectKey = key;
     state.activeAnchorEl = anchorEl;
-    state.popoverShowSvg = !rec.seq || !!rec.isCombining;
     if (anchorEl) anchorEl.classList.add('is-selected');
 
     renderPopoverBody(rec);
@@ -1098,85 +889,104 @@
     var hasGid = gid !== null && gid !== undefined && gid >= 0 && gid < font.numGlyphs;
     var glyphName = rec.glyphName || (hasGid ? font.post.gidToName[gid] : '');
     var gdefLabel = rec.gdefLabel || (hasGid ? SFNT.GDEF_CLASS_LABELS[font.gdefClass[gid]] : '');
-    var aw = hasGid ? font.advanceWidths[gid] : null;
-    var lsb = hasGid ? font.lsbs[gid] : null;
     var gl = hasGid ? font.glyf.getGlyph(gid) : null;
 
-    var title = rec.fullName || (rec.seq ? U.formatShortNameSeq(rec.seq) : (glyphName || 'Glyph'));
-    var sub = [];
-    if (hasGid) sub.push('GID #' + gid);
-    if (glyphName) sub.push(glyphName);
-    if (gdefLabel) sub.push(gdefLabel);
-
+    var headTitle = '';
+    var headSub = '';
     var stageContent = '';
-    if (rec.present === false) {
-      stageContent = state.data.makeSvgMarkup(0, { guides: true });
-    } else if (rec.isInvisible) {
-      stageContent = '<span class="ctrl-badge">' + U.escapeHtml(rec.shortName || U.formatShortNameSeq(rec.seq)) + '</span>';
-    } else if ((state.popoverShowSvg || !rec.seq || rec.isCombining) && hasGid) {
-      stageContent = state.data.makeSvgMarkup(gid, {
-        dottedCircle: !!rec.isCombining,
-        cp: rec.cp,
-        guides: true
-      });
-    } else if (rec.seq) {
-      stageContent = '<span class="specimen-text" lang="ml">' + U.escapeHtml(rec.seq) + '</span>';
+    var metaHtml = '';
+
+    if (rec.isAtlas) {
+      // Dedicated Glyphs Atlas record: always open on true computed glyf SVG outline
+      headTitle = glyphName || ('Glyph #' + gid);
+      headSub = '#' + gid + (gdefLabel ? ' · ' + gdefLabel : '');
+      if (gl && gl.svgPath) {
+        stageContent = state.data.makeSvgMarkup(gid, { guides: true });
+      } else {
+        stageContent = '<span class="ctrl-badge">' + U.escapeHtml(glyphName || 'Empty outline') + '</span>';
+      }
+      var aw = font.advanceWidths[gid];
+      var lsb = font.lsbs[gid];
+      var mRows = [
+        '<span>Advance: ' + aw + '</span>',
+        '<span>LSB: ' + lsb + '</span>'
+      ];
+      if (gl && gl.bbox) {
+        mRows.push('<span>BBox: [' + gl.bbox.xMin + ', ' + gl.bbox.yMin + ', ' + gl.bbox.xMax + ', ' + gl.bbox.yMax + ']</span>');
+      }
+      if (gl) {
+        mRows.push('<span>Outline: ' + (gl.isComposite ? 'Composite' : 'Simple') + '</span>');
+      }
+      metaHtml =
+        (rec.note ? '<p class="pop-note">' + U.escapeHtml(rec.note) + (rec.feature ? ' ' + otTagHtml(rec.feature) : '') + '</p>' : '') +
+        '<div class="pop-meta-grid">' + mRows.join('') + '</div>';
+    } else {
+      // Sequence / Character record
+      if (rec.fullName) {
+        headTitle = U.displayName(rec.fullName);
+      } else if (rec.note) {
+        headTitle = rec.note;
+      }
+
+      if (rec.present === false) {
+        stageContent = state.data.makeSvgMarkup(0, { guides: false });
+      } else if (rec.isInvisible) {
+        stageContent = '<span class="ctrl-badge">' + U.escapeHtml(rec.shortName || U.formatShortNameSeq(rec.seq)) + '</span>';
+      } else if (rec.isCombining && hasGid) {
+        stageContent = state.data.makeSvgMarkup(gid, { dottedCircle: true, cp: rec.cp, guides: false });
+      } else if (rec.seq) {
+        stageContent = '<span class="specimen-text" lang="ml">' + U.escapeHtml(rec.seq) + '</span>';
+      }
+
+      if (rec.hostExample) {
+        stageContent +=
+          '<div class="pop-host-preview">' +
+            '<span class="specimen-text" lang="ml">' + U.escapeHtml(rec.hostExample) + '</span>' +
+            '<span class="pop-host-caption">in context</span>' +
+          '</div>';
+      }
+
+      // Single quiet metadata line ONLY when read genuinely from font binary
+      var metaBits = [];
+      if (hasGid && glyphName) metaBits.push(U.escapeHtml(glyphName) + ' · #' + gid);
+      var tagChip = otTagHtml(rec.feature);
+      if (tagChip) metaBits.push(tagChip);
+      if (metaBits.length > 0) {
+        metaHtml = '<div class="pop-meta-line">' + metaBits.join(' ') + '</div>';
+      }
     }
 
-    if (rec.hostExample) {
-      stageContent +=
-        '<div class="pop-host-preview">' +
-          '<span class="specimen-text" lang="ml">' + U.escapeHtml(rec.hostExample) + '</span>' +
-          '<span class="pop-host-caption">in context</span>' +
-        '</div>';
-    }
-
-    var toggleOutlineBtn = (rec.seq && !rec.isCombining && !rec.isInvisible && hasGid)
-      ? '<button type="button" class="btn btn-subtle" id="pop-toggle-svg">' + (state.popoverShowSvg ? 'Show live text' : 'Show glyf SVG') + '</button>'
-      : '';
-
-    var metaRows = [];
-    if (rec.feature) metaRows.push('<span>Feature: ' + otTagHtml(rec.feature) + '</span>');
-    if (aw !== null) metaRows.push('<span>Advance: ' + aw + ' u</span>');
-    if (lsb !== null) metaRows.push('<span>LSB: ' + lsb + ' u</span>');
-    if (gl && gl.bbox) {
-      metaRows.push('<span>BBox: [' + gl.bbox.xMin + ', ' + gl.bbox.yMin + ', ' + gl.bbox.xMax + ', ' + gl.bbox.yMax + ']</span>');
-    }
-    if (gl) metaRows.push('<span>Outline: ' + (gl.isComposite ? 'Composite' : 'Simple') + '</span>');
-
-    var seqHtml = rec.seq
-      ? '<div class="pop-section-label">Unicode Sequence (select hex to copy bare code points)</div>' +
-        U.renderCpGridHtml(rec.seq, font.cmap.cpToGid)
-      : '<div class="pop-section-label">Unmapped Font Component</div><p class="section-sub">' + U.escapeHtml(rec.note || 'Internal outline component referenced by composite glyphs.') + '</p>';
-
+    var seqHtml = rec.seq ? U.renderCpGridHtml(rec.seq, font.cmap.cpToGid, makeMarkMiniSvg) : '';
     var actionsHtml = rec.seq
-      ? '<button type="button" class="btn btn-primary btn-copy-seq" id="pop-copy-seq">Copy</button>' +
-        '<button type="button" class="btn btn-copy-hex" id="pop-copy-hex">Copy Hex</button>' +
-        '<button type="button" class="btn btn-copy-esc" id="pop-copy-esc">Copy \\u</button>' +
-        '<button type="button" class="btn btn-subtle" id="pop-to-sandbox">Sandbox</button>' +
-        toggleOutlineBtn
-      : toggleOutlineBtn;
+      ? '<div class="pop-actions"><button type="button" class="btn btn-primary btn-copy-seq" id="pop-copy-seq">Copy</button></div>'
+      : '';
 
     elPopover.innerHTML =
       '<div class="pop-head">' +
-        '<div><h3 class="pop-title">' + U.escapeHtml(title) + '</h3>' +
-        '<div class="pop-sub">' + U.escapeHtml(sub.join(' · ')) + '</div></div>' +
-        '<button type="button" class="pop-close" id="pop-close" aria-label="Close inspector">&times;</button>' +
+        '<div>' +
+          (headTitle ? '<h3 class="pop-title">' + U.escapeHtml(headTitle) + '</h3>' : '') +
+          (headSub ? '<div class="pop-sub">' + U.escapeHtml(headSub) + '</div>' : '') +
+        '</div>' +
+        '<button type="button" class="pop-close" id="pop-close" aria-label="Close">&times;</button>' +
       '</div>' +
       '<div class="pop-stage">' + stageContent + '</div>' +
       seqHtml +
-      (rec.note && rec.seq ? '<p class="section-sub" style="margin-top:8px">' + U.escapeHtml(rec.note) + '</p>' : '') +
-      (metaRows.length ? '<div class="pop-meta-grid">' + metaRows.join('') + '</div>' : '') +
-      (actionsHtml ? '<div class="pop-actions">' + actionsHtml + '</div>' : '');
+      metaHtml +
+      actionsHtml;
   }
 
-  function closePopover() {
+  function closePopover(restoreFocus) {
+    var prevAnchor = state.activeAnchorEl;
     elPopover.classList.remove('is-open');
-    if (state.activeAnchorEl) {
-      state.activeAnchorEl.classList.remove('is-selected');
+    if (prevAnchor) {
+      prevAnchor.classList.remove('is-selected');
       state.activeAnchorEl = null;
     }
+    state.activePopoverMode = null;
     state.activeInspectKey = null;
+    if (restoreFocus && prevAnchor && prevAnchor.focus) {
+      try { prevAnchor.focus({ preventScroll: true }); } catch (_e) {}
+    }
   }
 
   function flashButtonLabel(btn, doneText) {
@@ -1192,7 +1002,9 @@
 
   function syncThemeButton() {
     var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    elBtnTheme.textContent = isDark ? 'Light' : 'Dark';
+    elBtnTheme.innerHTML = isDark ? SUN_SVG : MOON_SVG;
+    elBtnTheme.setAttribute('aria-label', isDark ? 'Switch to Light theme' : 'Switch to Dark theme');
+    elBtnTheme.setAttribute('title', isDark ? 'Switch to Light theme' : 'Switch to Dark theme');
   }
 
   function toggleTheme() {
@@ -1209,30 +1021,22 @@
   }
 
   function switchTab(tabId) {
-    if (!panels[tabId]) return;
-    closePopover();
-    state.activeTab = tabId;
-    if (window.location.hash !== '#' + tabId) {
-      try { history.replaceState(null, '', '#' + tabId); } catch (_e) {}
+    var canonical = TAB_ALIASES[tabId];
+    if (!canonical || !panels[canonical]) return;
+    closePopover(false);
+    state.activeTab = canonical;
+    if (window.location.hash !== '#' + canonical) {
+      try { history.replaceState(null, '', '#' + canonical); } catch (_e) {}
     }
     renderActiveTab();
   }
 
-  // Delegated interactions inside main content
   elMain.addEventListener('click', function (ev) {
-    var conjBtn = ev.target.closest('[data-conj-filter]');
-    if (conjBtn) {
-      state.conjunctFilter = conjBtn.dataset.conjFilter;
-      state.mountedTabs.conjuncts = false;
-      closePopover();
-      renderActiveTab();
-      return;
-    }
-    var fwBtn = ev.target.closest('[data-fw-filter]');
-    if (fwBtn) {
-      state.fourWayFilter = fwBtn.dataset.fwFilter;
+    var jBtn = ev.target.closest('[data-joiner-view]');
+    if (jBtn) {
+      state.joinerView = jBtn.dataset.joinerView;
       state.mountedTabs.fourway = false;
-      closePopover();
+      closePopover(false);
       renderActiveTab();
       return;
     }
@@ -1240,127 +1044,99 @@
     if (gBtn) {
       state.glyphFilter = gBtn.dataset.glyphFilter;
       state.mountedTabs.glyphs = false;
-      closePopover();
+      closePopover(false);
       renderActiveTab();
-      return;
-    }
-    var presetBtn = ev.target.closest('[data-preset]');
-    if (presetBtn && state.data) {
-      var found = state.data.sandboxPresets.find(function (p) { return p.id === presetBtn.dataset.preset; });
-      if (found) {
-        state.sandboxText = found.text;
-        state.mountedTabs.sandbox = false;
-        renderActiveTab();
-      }
-      return;
-    }
-    if (ev.target.id === 'btn-sandbox-copy') {
-      copyText(state.sandboxText || '').then(function () {
-        flashButtonLabel(ev.target, 'Copied ✓');
-      });
       return;
     }
 
     var inspectEl = ev.target.closest('[data-inspect-id]');
     if (inspectEl) {
       var key = inspectEl.dataset.inspectId;
-      var rec = state.inspectMap.get(key);
-      if (ev.shiftKey && rec && rec.seq) {
-        copyText(rec.seq).then(function () {
-          showToast('Copied: ' + rec.seq + ' (' + U.formatHexSeq(rec.seq) + ')');
-        });
-        return;
-      }
-      if (state.activeInspectKey === key) {
-        closePopover();
+      if (state.activePopoverMode === 'inspect' && state.activeInspectKey === key) {
+        closePopover(false);
       } else {
         openPopover(key, inspectEl);
       }
     }
   });
 
-  // Live updates for Sandbox textarea and Host x Subscript builder
   elMain.addEventListener('input', function (ev) {
     if (ev.target.id === 'sandbox-input') {
       state.sandboxText = ev.target.value;
-      var cmap = state.font ? state.font.cmap.cpToGid : null;
-      var gridEl = document.getElementById('sandbox-cp-grid');
-      if (gridEl) gridEl.innerHTML = U.renderCpGridHtml(state.sandboxText.slice(0, 180), cmap);
+      var dissectEl = document.getElementById('sandbox-dissect');
+      if (dissectEl) dissectEl.innerHTML = renderSandboxDissector(state.sandboxText);
       var wf = document.getElementById('waterfall-list');
       if (wf) {
-        wf.querySelectorAll('.waterfall-text, .waterfall-ref').forEach(function (node) {
+        wf.querySelectorAll('.waterfall-text').forEach(function (node) {
           node.textContent = state.sandboxText;
         });
       }
     }
   });
 
-  elMain.addEventListener('change', function (ev) {
-    if (ev.target.id === 'builder-host' || ev.target.id === 'builder-sub' || ev.target.id === 'builder-vowel') {
-      if (ev.target.id === 'builder-host') state.builderHost = ev.target.value;
-      if (ev.target.id === 'builder-sub') state.builderSub = ev.target.value;
-      if (ev.target.id === 'builder-vowel') state.builderVowel = ev.target.value;
-      state.mountedTabs.fourway = false;
-      renderActiveTab();
-    }
-  });
-
-  // Popover button handlers
   elPopover.addEventListener('click', function (ev) {
-    var rec = state.activeInspectKey ? state.inspectMap.get(state.activeInspectKey) : null;
-    if (ev.target.id === 'pop-close') { closePopover(); return; }
-    if (!rec) return;
-    if (ev.target.id === 'pop-copy-seq' && rec.seq) {
-      copyText(rec.seq).then(function () { flashButtonLabel(ev.target, 'Copied ✓'); });
-    } else if (ev.target.id === 'pop-copy-hex' && rec.seq) {
-      copyText(U.formatHexSeq(rec.seq)).then(function () { flashButtonLabel(ev.target, 'Copied ✓'); });
-    } else if (ev.target.id === 'pop-copy-esc' && rec.seq) {
-      copyText(U.formatJsEscapeSeq(rec.seq)).then(function () { flashButtonLabel(ev.target, 'Copied ✓'); });
-    } else if (ev.target.id === 'pop-to-sandbox' && rec.seq) {
-      state.sandboxText = rec.seq + (state.sandboxText ? ' · ' + state.sandboxText : '');
-      state.mountedTabs.sandbox = false;
-      closePopover();
-      switchTab('sandbox');
-    } else if (ev.target.id === 'pop-toggle-svg') {
-      state.popoverShowSvg = !state.popoverShowSvg;
-      renderPopoverBody(rec);
+    if (ev.target.closest('#pop-close')) {
+      closePopover(true);
+      return;
+    }
+    if (ev.target.id === 'pop-copy-seq' && state.activeInspectKey) {
+      var rec = state.inspectMap.get(state.activeInspectKey);
+      if (rec && rec.seq) {
+        copyText(rec.seq).then(function () { flashButtonLabel(ev.target, 'Copied ✓'); });
+      }
     }
   });
 
-  // Dismiss popover on outside click or Esc
   document.addEventListener('click', function (ev) {
     if (!elPopover.classList.contains('is-open')) return;
     if (elPopover.contains(ev.target)) return;
-    if (ev.target.closest('[data-inspect-id]')) return;
-    closePopover();
+    if (ev.target.closest('[data-inspect-id]') || ev.target.closest('#btn-checks')) return;
+    closePopover(false);
   });
 
   document.addEventListener('keydown', function (ev) {
     if (ev.key === 'Escape' && elPopover.classList.contains('is-open')) {
-      closePopover();
+      closePopover(true);
     }
   });
 
-  // Health strip jump pills & notice actions
-  elHealthMetrics.addEventListener('click', function (ev) {
-    var pill = ev.target.closest('[data-jump-tab]');
-    if (pill) switchTab(pill.dataset.jumpTab);
+  elIdentity.addEventListener('click', function (ev) {
+    var checksBtn = ev.target.closest('#btn-checks');
+    if (checksBtn) {
+      openChecksPopover(checksBtn);
+      return;
+    }
+    if (ev.target.closest('[data-action="pick-local"]')) {
+      elFileInput.click();
+    }
   });
 
   elNotice.addEventListener('click', function (ev) {
-    var act = ev.target.closest('[data-action]');
-    if (!act) return;
-    if (act.dataset.action === 'pick-local') elFileInput.click();
-    else if (act.dataset.action === 'fetch-gh') fetchAndLoadFont(GITHUB_PAGES_FONT_URL, 'no-cache');
-    else if (act.dataset.action === 'reload-default') fetchAndLoadFont(DEFAULT_FONT_URL, 'reload');
+    if (ev.target.closest('[data-action="pick-local"]')) {
+      elFileInput.click();
+    }
   });
 
-  // Navigation tabs
   document.querySelectorAll('.nav-tab').forEach(function (btn) {
     btn.addEventListener('click', function () { switchTab(btn.dataset.tab); });
   });
 
-  // Search with debounce
+  // Compact mobile search fold/expand
+  elSearchToggle.addEventListener('click', function () {
+    var opening = !elSearchWrap.classList.contains('is-open');
+    elSearchWrap.classList.toggle('is-open', opening);
+    elSearchToggle.setAttribute('aria-expanded', opening ? 'true' : 'false');
+    if (opening) {
+      elSearch.focus();
+    } else if (elSearch.value) {
+      elSearch.value = '';
+      elSearchClear.classList.remove('is-visible');
+      state.searchQuery = '';
+      state.mountedTabs = Object.create(null);
+      renderActiveTab();
+    }
+  });
+
   var searchTimer = null;
   elSearch.addEventListener('input', function () {
     elSearchClear.classList.toggle('is-visible', elSearch.value.length > 0);
@@ -1368,7 +1144,7 @@
     searchTimer = setTimeout(function () {
       state.searchQuery = elSearch.value;
       state.mountedTabs = Object.create(null);
-      closePopover();
+      closePopover(false);
       renderActiveTab();
     }, 110);
   });
@@ -1378,87 +1154,36 @@
     elSearchClear.classList.remove('is-visible');
     state.searchQuery = '';
     state.mountedTabs = Object.create(null);
-    closePopover();
+    closePopover(false);
     renderActiveTab();
     elSearch.focus();
   });
 
-  // Size slider (single CSS var update -> zero DOM rebuild)
-  elSizeSlider.addEventListener('input', function () {
-    var px = elSizeSlider.value + 'px';
-    elSizeVal.textContent = px;
-    document.documentElement.style.setProperty('--specimen-size', px);
-  });
-
-  // Metrics & Compare toggles
-  elBtnMetrics.addEventListener('click', function () {
-    var on = elBtnMetrics.getAttribute('aria-pressed') !== 'true';
-    elBtnMetrics.setAttribute('aria-pressed', on ? 'true' : 'false');
-    document.body.classList.toggle('show-metrics', on);
-  });
-
-  elBtnCompare.addEventListener('click', function () {
-    var on = elBtnCompare.getAttribute('aria-pressed') !== 'true';
-    elBtnCompare.setAttribute('aria-pressed', on ? 'true' : 'false');
-    document.body.classList.toggle('show-compare', on);
-  });
-
   elBtnTheme.addEventListener('click', toggleTheme);
-  elBtnReload.addEventListener('click', function () {
-    fetchAndLoadFont(DEFAULT_FONT_URL, 'reload');
-  });
-  elBtnLocal.addEventListener('click', function () {
-    elFileInput.click();
-  });
 
-  function handleLocalFile(file) {
+  elFileInput.addEventListener('change', function () {
+    var file = elFileInput.files && elFileInput.files[0];
+    elFileInput.value = '';
     if (!file) return;
     var reader = new FileReader();
     reader.onload = function () {
-      applyFontBuffer(reader.result, file.name).then(function () {
-        if (!state.woff2Only) showToast('Loaded local font: ' + file.name);
-      }).catch(function (err) {
-        setNotice('<strong>Could not parse ' + U.escapeHtml(file.name) + ':</strong> ' + U.escapeHtml(err.message || String(err)), true);
+      applyFontBuffer(reader.result, file.name).catch(function (err) {
+        setNotice(
+          '<span>Could not inspect <code>' + U.escapeHtml(file.name) + '</code>: ' + U.escapeHtml(err.message || String(err)) + '</span>' +
+          '<button type="button" class="btn btn-primary" data-action="pick-local">Open local .ttf</button>',
+          true
+        );
       });
     };
     reader.readAsArrayBuffer(file);
-  }
-
-  elFileInput.addEventListener('change', function () {
-    if (elFileInput.files && elFileInput.files[0]) {
-      handleLocalFile(elFileInput.files[0]);
-      elFileInput.value = '';
-    }
-  });
-
-  // Full-window drag-and-drop for instant pre-push .ttf testing
-  var dragDepth = 0;
-  window.addEventListener('dragenter', function (ev) {
-    if (ev.dataTransfer && ev.dataTransfer.types && Array.prototype.indexOf.call(ev.dataTransfer.types, 'Files') !== -1) {
-      dragDepth++;
-      elDropOverlay.classList.add('is-active');
-    }
-  });
-  window.addEventListener('dragleave', function () {
-    dragDepth = Math.max(0, dragDepth - 1);
-    if (dragDepth === 0) elDropOverlay.classList.remove('is-active');
-  });
-  window.addEventListener('dragover', function (ev) { ev.preventDefault(); });
-  window.addEventListener('drop', function (ev) {
-    ev.preventDefault();
-    dragDepth = 0;
-    elDropOverlay.classList.remove('is-active');
-    if (ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0]) {
-      handleLocalFile(ev.dataTransfer.files[0]);
-    }
   });
 
   // Boot
   syncThemeButton();
-  var initHash = (window.location.hash || '').replace(/^#/, '');
-  if (panels[initHash]) state.activeTab = initHash;
+  var initHash = (window.location.hash || '').replace(/^#/, '').toLowerCase();
+  if (TAB_ALIASES[initHash]) state.activeTab = TAB_ALIASES[initHash];
 
   var urlParams = new URLSearchParams(window.location.search || '');
   var customFontUrl = urlParams.get('font');
-  fetchAndLoadFont(customFontUrl || DEFAULT_FONT_URL, 'no-cache');
+  fetchAndLoadFont(customFontUrl || DEFAULT_FONT_URL);
 })();

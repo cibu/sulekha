@@ -38,15 +38,18 @@ Open https://cibu.github.io/sulekha/ (or run `python3 -m http.server 8000` local
 and visit `http://localhost:8000/`) to inspect everything in the currently
 published `fonts/Sulekha.ttf` directly in the browser:
 
-*   Fetches `fonts/Sulekha.ttf` with `cache: 'no-cache'`, parses its OpenType
-    tables (`cmap`, `GSUB`, `GPOS`, `GDEF`, `glyf`, `hmtx`, `head`, `name`) in
-    pure JavaScript, and renders that exact buffer through `FontFace`.
-*   Covers all `118/118` Unicode 17.0 Malayalam characters, non-Malayalam `cmap`
-    entries, every dynamically discovered conjunct and ligature, the complete
-    4-way Consonant / Cluster + `ര [U+0D30]` matrix, all Mozhi 2 joiner
-    extensions, `GPOS` positioning, a complete `0..812` `glyf` SVG glyph atlas,
-    and a live Sandbox & Waterfall.
-*   Supports drag-and-drop testing of local `.ttf` builds before pushing.
+*   Fetches `fonts/Sulekha.ttf` with cache-busting, parses its OpenType tables
+    (`cmap`, `GSUB`, `GPOS`, `GDEF`, `glyf`, `hmtx`, `head`, `name`) in pure
+    JavaScript, and renders that exact buffer through `FontFace`.
+*   Covers all `230` mapped characters (`118/118` Unicode 17.0 Malayalam plus
+    `112` Latin, digits, and symbols), all `425` dynamically discovered
+    conjuncts and ligatures, joiner forms (all `38` subscripts, `38` `ല` forms,
+    legacy `ZWJ` chillus, disconnected/standalone signs, above-base mark
+    samples, and the `130`-row 4-way `+ ര [U+0D30]` matrix), a complete
+    `0..812` `glyf` SVG glyph atlas with computed metrics, and a live free-text
+    waterfall.
+*   Includes an `Open local .ttf` picker (and `?font=<url>` query hook) for
+    inspecting local builds before pushing.
 
 ## Features Baked Into `Sulekha.sfd`
 
@@ -67,10 +70,11 @@ published `fonts/Sulekha.ttf` directly in the browser:
     `മ്പ്ല`, `ശ്ശു`), `abvm` anchors across bases and conjuncts, and embedded
     `blwm`/`dist`/`kern` tables.
 *   **4-way Consonant / Cluster + `ര [U+0D30]` distinction (beyond Unicode
-    17.0)**: supported across all `38` Malayalam consonants, all `77` ligated
-    conjuncts (keeping conjuncts intact rather than splitting them), all
-    unligated clusters (`സ്ക`, `സ്റ്റ`, `ക്ഷ്മ`, `ക്വ`, `ക്യ`), chillus (`ൻ`),
-    and horizontal `റ + ZWJ + റ`:
+    17.0)**: supported across all `38` Malayalam consonants, all `76` ligated
+    conjuncts (`77` input spellings including both `ന്റ` and `ൻ്റ`, keeping
+    conjuncts intact rather than splitting them), all unligated clusters (`സ്ക`,
+    `സ്റ്റ`, `ക്ഷ്മ`, `ക്വ`, `ക്യ`), chillus (`ൻ`), and horizontal
+    `റ + ZWJ + റ`:
     1.  `X + ◌് + ര`: wrapped connected `◌്ര` ligature for all `38` single
         consonants (`ക്ര`, `ച്ര`, `ള്ര`, `ഺ്ര`) and horizontal conjuncts
         (`ക്ഷ്ര`, `ങ്ക്ര`, `ണ്ട്ര`, `ഗ്ദ്ധ്ര`, `റ‍റ്ര`), with tight-kerned

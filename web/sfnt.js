@@ -1212,18 +1212,13 @@
         }
       });
 
-      // Extract exact backtrack coverages for l4.sub (all 26 NON_PLAIN_LA_BASE!) and u1.alt/u2.alt bases
+      // Extract exact backtrack coverage for l4.sub (NON_PLAIN_LA_BASE)
       var ligL4LookupIdx = new Set();
-      var toUAltLookupIdx = new Set();
       caltNestedIndices.forEach(function (lkIdx) {
         var nlk = gsub.lookups[lkIdx];
         if (!nlk) return;
         for (var l = 0; l < nlk.ligatures.length; l++) {
           if (nlk.ligatures[l].ligature === l4SubGid) ligL4LookupIdx.add(lkIdx);
-        }
-        for (var s = 0; s < nlk.singles.length; s++) {
-          var nm = gidToName[nlk.singles[s].to] || '';
-          if (nm === 'u1.alt' || nm === 'u2.alt') toUAltLookupIdx.add(lkIdx);
         }
       });
 
@@ -1242,14 +1237,6 @@
                 }
               }
             }
-            if (toUAltLookupIdx.has(targetLk) && chain.backtrack.length === 1) {
-              var uGids = chain.backtrack[0];
-              for (var ui = 0; ui < uGids.length; ui++) {
-                if (caltMeta.uBaseGids.indexOf(uGids[ui]) === -1) {
-                  caltMeta.uBaseGids.push(uGids[ui]);
-                }
-              }
-            }
           }
         }
       }
@@ -1259,10 +1246,6 @@
     if (r4DiscGid !== undefined) caltMeta.caltTargetSeq.set(r4DiscGid, '\u0D15\u200C\u0D4D\u0D30'); // ക‌്ര
     if (y2DiscGid !== undefined) caltMeta.caltTargetSeq.set(y2DiscGid, '\u0D15\u200C\u0D4D\u0D2F'); // ക‌്യ
     if (v2DiscGid !== undefined) caltMeta.caltTargetSeq.set(v2DiscGid, '\u0D15\u200C\u0D4D\u0D35'); // ക‌്വ
-    var u1AltGid = nameToGid.get('u1.alt');
-    var u2AltGid = nameToGid.get('u2.alt');
-    if (u1AltGid !== undefined) caltMeta.caltTargetSeq.set(u1AltGid, '\u0D16\u0D41'); // ഖു
-    if (u2AltGid !== undefined) caltMeta.caltTargetSeq.set(u2AltGid, '\u0D16\u0D42'); // ഖൂ
     var l4Gid = nameToGid.get('l4');
     if (l4Gid !== undefined) caltMeta.caltTargetSeq.set(l4Gid, '\u0D4D\u0D32'); // ◌്ല standalone
 

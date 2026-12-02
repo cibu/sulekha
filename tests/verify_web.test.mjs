@@ -26,9 +26,10 @@ test('SFNT binary metadata and table counts match Sulekha.ttf', () => {
   assert.ok(font.head.modified.endsWith('Z'));
 });
 
-test('Unicode 17.0 Malayalam coverage is 118/118 with zero missing', () => {
+test('Unicode 17.0 Malayalam coverage is 118/118 and total cmap matches 230 characters', () => {
   assert.equal(data.summary.mlTotal, 118);
   assert.equal(data.summary.mlPresent, 118);
+  assert.equal(data.summary.mlPresent + data.nonMalayalamItems.length, 230);
   assert.equal(font.cmap.cpToGid.has(0x25CC), false);
 });
 
@@ -44,18 +45,35 @@ test('mlm2 GSUB DAG inversion decodes multi-hop ligatures cleanly without legacy
   assert.equal(byName.get('r4').seq, '\u0D4D\u0D30'); // mlm2 order (VIRAMA + RA), never reversed RA + VIRAMA
 });
 
-test('Live calt and GPOS coverage extracts all 26 NON_PLAIN_LA_BASE bases, 8 LA stacks, and 5 abvm marks', () => {
-  assert.equal(data.mozhi2.l4SubBases.length, 26);
-  assert.equal(data.mozhi2.l3SubBases.length, 12);
-  assert.equal(data.mozhi2.laStackPairs.length, 8);
-  assert.equal(data.gposShowcase.abvmExamples.length, 5);
+test('Joiner datasets cover all 38 subscripts, 38 LA forms, 8 LA ZWNJ overrides, 9 legacy chillus, and 130 RA rows', () => {
+  assert.equal(data.summary.nonPlainLaCount, 26);
+  assert.equal(data.joiners.subscriptsAll.length, 38);
+  assert.equal(data.joiners.laSubAll.length, 38);
+  assert.equal(data.joiners.laZwnj.length, 8);
+  assert.equal(data.joiners.legacyChillus.length, 9);
+  assert.equal(data.joiners.abvmSamples.length, 10);
   assert.equal(data.fourWay.consonants.length, 38);
-  assert.ok(data.fourWay.conjuncts.length >= 76);
+  assert.equal(data.fourWay.conjuncts.length, 76);
+  assert.equal(data.fourWay.specials.length, 16);
+  // Chillu rows omit invalid Way 4 (chillu + virama + ZWNJ + RA)
+  const chilluRows = data.fourWay.specials.filter((r) => r.isChillu);
+  assert.equal(chilluRows.length, 5);
+  assert.ok(chilluRows.every((r) => r.cells[3] === null));
+  // Non-wrapped Ways 2 to 4 never invent glyph names or OpenType tags
+  assert.equal(data.fourWay.consonants[0].cells[1].glyphName, '');
+  assert.equal(data.fourWay.consonants[0].cells[1].feature, '');
+  // Wrapped Way 1 retains real GSUB ligature metadata
+  assert.equal(data.fourWay.consonants[0].cells[0].glyphName, 'k1r3');
+  assert.equal(data.fourWay.consonants[0].cells[0].feature, 'akhn');
 });
 
-test('glyf composite flattener matches header bboxes across all composites and zero orphans exist', () => {
+test('glyf composite flattener matches header bboxes, u1.alt has no false live preview, and zero orphans exist', () => {
   assert.equal(data.glyphRoleCounts.orphan, 0);
   assert.equal(data.allGlyphs.length, font.numGlyphs);
+  const u1Alt = data.allGlyphs.find((g) => g.glyphName === 'u1.alt');
+  assert.ok(u1Alt);
+  assert.equal(u1Alt.seq, null, 'u1.alt must not carry false ഖു preview');
+
   for (let gid = 0; gid < font.numGlyphs; gid++) {
     const gl = font.glyf.getGlyph(gid);
     if (!gl.isComposite || !gl.bbox || gl.contours.length === 0) continue;
@@ -80,9 +98,10 @@ test('Unicode short-name formatter and .cp-grid render clean selectable hex', ()
   assert.equal(U.shortName(0x0D4D), 'VIRAMA');
   assert.equal(U.shortName(0x200D), 'ZWJ');
   assert.equal(U.shortName(0x0D66), 'ML DIGIT 0');
+  assert.equal(U.displayName('MALAYALAM LETTER KA'), 'Malayalam letter ka');
   const html = U.renderCpGridHtml('\u0D15\u200D\u0D4D\u0D30', font.cmap.cpToGid);
-  assert.match(html, /data-nm="KA"[^>]*>0D15<\/span>/);
+  assert.match(html, /data-ch="ക"[^>]*data-nm="KA"[^>]*>0D15<\/span>/);
   assert.match(html, /data-nm="ZWJ"[^>]*>200D<\/span>/);
   assert.match(html, /data-nm="VIRAMA"[^>]*>0D4D<\/span>/);
-  assert.match(html, /data-nm="RA"[^>]*>0D30<\/span>/);
+  assert.match(html, /data-ch="ര"[^>]*data-nm="RA"[^>]*>0D30<\/span>/);
 });

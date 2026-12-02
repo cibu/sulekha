@@ -233,14 +233,14 @@
   };
 
   var MALAYALAM_GROUPS = [
-    { id: 'vowels', title: 'Independent Vowels', subtitle: 'Including vocalic and archaic vowels' },
-    { id: 'consonants', title: 'Consonants (38)', subtitle: 'All 36 modern consonants plus archaic ഩ [U+0D29] and ഺ [U+0D3A]' },
-    { id: 'chillus', title: 'Chillus (9)', subtitle: 'Atomic Unicode chillus (legacy ZWJ chillus verified below)' },
-    { id: 'vowel_signs', title: 'Dependent Vowel Signs', subtitle: 'Rendered over a vector dotted circle; Copy emits the bare combining mark' },
-    { id: 'viramas', title: 'Viramas & Dot Reph', subtitle: 'Chandrakkala, vertical-bar, circular viramas, and dot reph' },
-    { id: 'marks_other', title: 'Anusvara, Visarga & Signs', subtitle: 'Combining marks, Vedic anusvara, avagraha, para, and date mark' },
-    { id: 'numerals', title: 'Numerals', subtitle: 'Malayalam digits 0 to 9 plus 10, 100, and 1000' },
-    { id: 'fractions', title: 'Traditional Fractions', subtitle: 'All 13 Unicode Malayalam fraction symbols' }
+    { id: 'vowels', title: 'Independent vowels' },
+    { id: 'consonants', title: 'Consonants' },
+    { id: 'chillus', title: 'Chillus' },
+    { id: 'vowel_signs', title: 'Dependent vowel signs' },
+    { id: 'viramas', title: 'Viramas & dot reph' },
+    { id: 'marks_other', title: 'Anusvara, visarga & signs' },
+    { id: 'numerals', title: 'Numerals' },
+    { id: 'fractions', title: 'Traditional fractions' }
   ];
 
   function hex4(cp) {
@@ -265,7 +265,7 @@
       return {
         cp: cp,
         char: String.fromCodePoint(cp),
-        group: cp === 0x20A8 || cp === 0x20B9 || e[2] === 'Cf' || e[2] === 'Zs' ? 'currency_ctrl' : 'punct',
+        group: 'nonml',
         category: e[2],
         shortName: e[0],
         fullName: e[1],
@@ -276,7 +276,7 @@
     if (cp >= 0x0041 && cp <= 0x005A) {
       var chU = String.fromCharCode(cp);
       return {
-        cp: cp, char: chU, group: 'latin', category: 'Lu',
+        cp: cp, char: chU, group: 'nonml', category: 'Lu',
         shortName: 'LATIN ' + chU, fullName: 'LATIN CAPITAL LETTER ' + chU,
         isCombining: false, isInvisible: false
       };
@@ -284,7 +284,7 @@
     if (cp >= 0x0061 && cp <= 0x007A) {
       var chL = String.fromCharCode(cp);
       return {
-        cp: cp, char: chL, group: 'latin', category: 'Ll',
+        cp: cp, char: chL, group: 'nonml', category: 'Ll',
         shortName: 'latin ' + chL, fullName: 'LATIN SMALL LETTER ' + chL.toUpperCase(),
         isCombining: false, isInvisible: false
       };
@@ -292,7 +292,7 @@
     if (cp >= 0x0030 && cp <= 0x0039) {
       var d = String.fromCharCode(cp);
       return {
-        cp: cp, char: d, group: 'digits', category: 'Nd',
+        cp: cp, char: d, group: 'nonml', category: 'Nd',
         shortName: 'DIGIT ' + d, fullName: 'DIGIT ' + d,
         isCombining: false, isInvisible: false
       };
@@ -300,7 +300,7 @@
     return {
       cp: cp,
       char: String.fromCodePoint(cp),
-      group: 'other',
+      group: 'nonml',
       category: 'So',
       shortName: 'U+' + hex4(cp),
       fullName: 'UNICODE CHARACTER U+' + hex4(cp),
@@ -315,6 +315,17 @@
 
   function fullName(cp) {
     return getInfo(cp).fullName;
+  }
+
+  // Calm editorial sentence case for Unicode character names (no shouting caps)
+  function displayName(full) {
+    if (!full) return '';
+    var s = String(full).toLowerCase();
+    s = s.charAt(0).toUpperCase() + s.slice(1);
+    s = s.replace(/\b(vedic|indian|unicode|latin|malayalam)\b/g, function (w) {
+      return w.charAt(0).toUpperCase() + w.slice(1);
+    });
+    return s;
   }
 
   function isCombiningMark(cp) {
@@ -333,13 +344,6 @@
     return toCodePoints(str).map(function (cp) { return 'U+' + hex4(cp); }).join(' ');
   }
 
-  function formatJsEscapeSeq(str) {
-    return toCodePoints(str).map(function (cp) {
-      if (cp <= 0xFFFF) return '\\u' + hex4(cp);
-      return '\\u{' + cp.toString(16).toUpperCase() + '}';
-    }).join('');
-  }
-
   function formatShortNameSeq(str) {
     return toCodePoints(str).map(shortName).join(' + ');
   }
@@ -353,11 +357,13 @@
   }
 
   /*
-   * Renders CLDR-Demo-style .cp-grid: each unit has selectable bare hex (e.g., "0D15")
-   * as DOM text and its concise short name in ::after { content: attr(data-nm) }.
-   * Selecting and copying the grid yields clean bare hex code points!
+   * Renders .cp-grid: each unit has selectable bare hex (e.g., "0D15") as DOM
+   * text, optional rendered glyph (non-copyable ::before via data-ch or vector
+   * dotted-circle mini-SVG for combining marks when markSvgFn is provided),
+   * and its concise short name in ::after { content: attr(data-nm) }.
+   * Selecting and copying the grid yields clean bare hex code points.
    */
-  function renderCpGridHtml(str, cmap) {
+  function renderCpGridHtml(str, cmap, markSvgFn) {
     var cps = toCodePoints(str);
     var parts = ['<span class="cp-grid">'];
     for (var idx = 0; idx < cps.length; idx++) {
@@ -369,29 +375,31 @@
       else if (cp === ZWNJ) cls += ' is-zwnj';
       else if (cp === VIRAMA) cls += ' is-virama';
       else if (info.isCombining) cls += ' is-mark';
-      if (cmap && !cmap.has(cp) && !INVISIBLE_CPS[cp]) cls += ' is-missing';
+      var isMissing = !!(cmap && !cmap.has(cp) && !INVISIBLE_CPS[cp]);
+      if (isMissing) cls += ' is-missing';
+
+      var chAttr = '';
+      var innerPrefix = '';
+      if (!info.isInvisible && !isMissing) {
+        if (info.isCombining && typeof markSvgFn === 'function') {
+          var svg = markSvgFn(cp);
+          if (svg) {
+            cls += ' has-mark-svg';
+            innerPrefix = '<span class="cp-mark-svg" aria-hidden="true">' + svg + '</span>';
+          }
+        } else if (!info.isCombining) {
+          chAttr = ' data-ch="' + escapeHtml(info.char) + '"';
+          cls += ' has-ch';
+        }
+      }
+
       parts.push(
-        '<span class="' + cls + '" data-cp="' + hex + '" data-nm="' + escapeHtml(info.shortName) + '" title="' +
-        escapeHtml(info.fullName + ' (U+' + hex + ')') + '">' + hex + '</span>'
+        '<span class="' + cls + '" data-cp="' + hex + '"' + chAttr + ' data-nm="' + escapeHtml(info.shortName) + '" title="' +
+        escapeHtml(displayName(info.fullName) + ' (U+' + hex + ')') + '">' + innerPrefix + hex + '</span>'
       );
     }
     parts.push('</span>');
     return parts.join('');
-  }
-
-  function renderCompactSeqHtml(str) {
-    var cps = toCodePoints(str);
-    var tokens = [];
-    for (var idx = 0; idx < cps.length; idx++) {
-      var cp = cps[idx];
-      var info = getInfo(cp);
-      var cls = 'seq-tok';
-      if (cp === ZWJ) cls += ' is-zwj';
-      else if (cp === ZWNJ) cls += ' is-zwnj';
-      else if (cp === VIRAMA) cls += ' is-virama';
-      tokens.push('<span class="' + cls + '">' + escapeHtml(info.shortName) + '</span>');
-    }
-    return tokens.join('<span class="seq-plus">+</span>');
   }
 
   return {
@@ -405,14 +413,13 @@
     getInfo: getInfo,
     shortName: shortName,
     fullName: fullName,
+    displayName: displayName,
     isCombiningMark: isCombiningMark,
     isInvisibleControl: isInvisibleControl,
     formatHexSeq: formatHexSeq,
     formatUPlusSeq: formatUPlusSeq,
-    formatJsEscapeSeq: formatJsEscapeSeq,
     formatShortNameSeq: formatShortNameSeq,
     escapeHtml: escapeHtml,
-    renderCpGridHtml: renderCpGridHtml,
-    renderCompactSeqHtml: renderCompactSeqHtml
+    renderCpGridHtml: renderCpGridHtml
   };
 }));
