@@ -22,7 +22,7 @@ OS2Version: 4
 OS2_WeightWidthSlopeOnly: 0
 OS2_UseTypoMetrics: 1
 CreationTime: 1743312362
-ModificationTime: 1796189750
+ModificationTime: 1796223400
 PfmFamily: 81
 TTFWeight: 400
 TTFWidth: 5
@@ -72,16 +72,20 @@ Lookup: 4 0 0 "blwf_mlym" { "blwf_mlym subtable"  } ['blwf' ('mlym' <'dflt' > ) 
 Lookup: 4 0 0 "blws_mlym" { "blws_mlym subtable"  } ['blws' ('mlym' <'dflt' > ) ]
 Lookup: 4 0 0 "pres_mlym" { "pres_mlym subtable"  } ['pres' ('mlym' <'dflt' > ) ]
 Lookup: 4 0 0 "psts_signs" { "psts_signs subtable"  } []
-Lookup: 6 0 0 "psts_signs_ctx" { "psts_signs_ctx contextual 0"  "psts_signs_ctx contextual 1"  "psts_signs_ctx contextual 2"  } ['psts' ('mlym' <'dflt' > 'mlm2' <'dflt' > ) ]
+Lookup: 6 0 0 "psts_signs_ctx" { "psts_signs_ctx contextual 0"  "psts_signs_ctx contextual 1"  "psts_signs_ctx contextual 2"  "psts_signs_ctx contextual 3"  "psts_signs_ctx contextual 4"  "psts_signs_ctx contextual 5"  "psts_signs_ctx contextual 6"  "psts_signs_ctx contextual 7"  "psts_signs_ctx contextual 8"  "psts_signs_ctx contextual 9"  "psts_signs_ctx contextual 10"  } ['psts' ('mlym' <'dflt' > 'mlm2' <'dflt' > ) ]
 Lookup: 1 0 0 "to_null" { "to_null subtable"  } []
 Lookup: 1 0 0 "to_r3_sub" { "to_r3_sub subtable"  } []
+Lookup: 1 0 0 "to_y1_sub" { "to_y1_sub subtable"  } []
+Lookup: 1 0 0 "to_v1_sub" { "to_v1_sub subtable"  } []
+Lookup: 2 0 0 "ins_r3_sub_cil" { "ins_r3_sub_cil subtable"  } []
 Lookup: 1 0 0 "to_r4_disc" { "to_r4_disc subtable"  } []
 Lookup: 1 0 0 "to_y2_disc" { "to_y2_disc subtable"  } []
 Lookup: 1 0 0 "to_v2_disc" { "to_v2_disc subtable"  } []
 Lookup: 4 0 0 "lig_zwj_y_sub" { "lig_zwj_y_sub subtable"  } []
 Lookup: 4 0 0 "lig_zwj_v_sub" { "lig_zwj_v_sub subtable"  } []
-Lookup: 4 0 0 "lig_zwj_l4_sub" { "lig_zwj_l4_sub subtable"  } []
+Lookup: 4 0 0 "lig_zwnj_l4_sub" { "lig_zwnj_l4_sub subtable"  } []
 Lookup: 4 0 0 "lig_zwj_cons_sub" { "lig_zwj_cons_sub subtable"  } []
+Lookup: 4 0 0 "lig_bare_cons_sub" { "lig_bare_cons_sub subtable"  } []
 Lookup: 4 0 0 "lig_standalone_zwj" { "lig_standalone_zwj subtable"  } []
 Lookup: 4 0 0 "lig_standalone_bare" { "lig_standalone_bare subtable"  } []
 Lookup: 2 0 0 "ins_e1_host" { "ins_e1_host subtable"  } []
@@ -92,11 +96,11 @@ Lookup: 2 0 0 "split_rhu2" { "split_rhu2 subtable"  } []
 Lookup: 6 0 0 "calt_t_old_ra_pre" { "calt_t_old_ra_pre contextual 0"  "calt_t_old_ra_pre contextual 1"  "calt_t_old_ra_pre contextual 2"  "calt_t_old_ra_pre contextual 3"  "calt_t_old_ra_pre contextual 4"  "calt_t_old_ra_pre contextual 5"  "calt_t_old_ra_pre contextual 6"  "calt_t_old_ra_pre contextual 7"  "calt_t_old_ra_pre contextual 8"  "calt_t_old_ra_pre contextual 9"  "calt_t_old_ra_pre contextual 10"  } ['calt' ('mlym' <'dflt' > 'mlm2' <'dflt' > 'MAL ' <'dflt' > 'DFLT' <'dflt' > ) ]
 Lookup: 4 0 0 "lig_t_old_ra" { "lig_t_old_ra subtable"  } []
 Lookup: 6 0 0 "calt_t_old_ra" { "calt_t_old_ra contextual 0"  "calt_t_old_ra contextual 1"  "calt_t_old_ra contextual 2"  "calt_t_old_ra contextual 3"  "calt_t_old_ra contextual 4"  "calt_t_old_ra contextual 5"  } ['calt' ('mlym' <'dflt' > 'mlm2' <'dflt' > 'MAL ' <'dflt' > 'DFLT' <'dflt' > ) ]
-Lookup: 6 0 0 "calt_sub_vowel_hoist" { "calt_sub_vowel_hoist contextual 0"  "calt_sub_vowel_hoist contextual 1"  "calt_sub_vowel_hoist contextual 2"  } ['calt' ('mlym' <'dflt' > 'mlm2' <'dflt' > 'MAL ' <'dflt' > 'DFLT' <'dflt' > ) ]
-Lookup: 6 0 0 "calt_sub_vowel_clean" { "calt_sub_vowel_clean contextual 0"  "calt_sub_vowel_clean contextual 1"  "calt_sub_vowel_clean contextual 2"  } ['calt' ('mlym' <'dflt' > 'mlm2' <'dflt' > 'MAL ' <'dflt' > 'DFLT' <'dflt' > ) ]
-Lookup: 6 0 0 "calt_subscripts" { "calt_subscripts contextual 0"  "calt_subscripts contextual 1"  "calt_subscripts contextual 2"  "calt_subscripts contextual 3"  "calt_subscripts contextual 4"  "calt_subscripts contextual 5"  "calt_subscripts contextual 6"  "calt_subscripts contextual 7"  "calt_subscripts contextual 8"  "calt_subscripts contextual 9"  "calt_subscripts contextual 10"  "calt_subscripts contextual 11"  "calt_subscripts contextual 12"  "calt_subscripts contextual 13"  "calt_subscripts contextual 14"  } ['calt' ('mlym' <'dflt' > 'mlm2' <'dflt' > 'MAL ' <'dflt' > 'DFLT' <'dflt' > ) ]
-Lookup: 6 0 0 "calt_subscripts_lvl2" { "calt_subscripts_lvl2 contextual 0"  "calt_subscripts_lvl2 contextual 1"  "calt_subscripts_lvl2 contextual 2"  "calt_subscripts_lvl2 contextual 3"  "calt_subscripts_lvl2 contextual 4"  "calt_subscripts_lvl2 contextual 5"  } ['calt' ('mlym' <'dflt' > 'mlm2' <'dflt' > 'MAL ' <'dflt' > 'DFLT' <'dflt' > ) ]
-Lookup: 6 0 0 "calt_disc_signs" { "calt_disc_signs contextual 0"  "calt_disc_signs contextual 1"  "calt_disc_signs contextual 2"  "calt_disc_signs contextual 3"  "calt_disc_signs contextual 4"  "calt_disc_signs contextual 5"  } ['calt' ('mlym' <'dflt' > 'mlm2' <'dflt' > 'MAL ' <'dflt' > 'DFLT' <'dflt' > ) ]
+Lookup: 6 0 0 "calt_sub_vowel_hoist" { "calt_sub_vowel_hoist contextual 0"  "calt_sub_vowel_hoist contextual 1"  "calt_sub_vowel_hoist contextual 2"  "calt_sub_vowel_hoist contextual 3"  "calt_sub_vowel_hoist contextual 4"  "calt_sub_vowel_hoist contextual 5"  "calt_sub_vowel_hoist contextual 6"  "calt_sub_vowel_hoist contextual 7"  "calt_sub_vowel_hoist contextual 8"  "calt_sub_vowel_hoist contextual 9"  "calt_sub_vowel_hoist contextual 10"  } ['calt' ('mlym' <'dflt' > 'mlm2' <'dflt' > 'MAL ' <'dflt' > 'DFLT' <'dflt' > ) ]
+Lookup: 6 0 0 "calt_sub_vowel_clean" { "calt_sub_vowel_clean contextual 0"  "calt_sub_vowel_clean contextual 1"  "calt_sub_vowel_clean contextual 2"  "calt_sub_vowel_clean contextual 3"  "calt_sub_vowel_clean contextual 4"  "calt_sub_vowel_clean contextual 5"  "calt_sub_vowel_clean contextual 6"  "calt_sub_vowel_clean contextual 7"  "calt_sub_vowel_clean contextual 8"  "calt_sub_vowel_clean contextual 9"  "calt_sub_vowel_clean contextual 10"  } ['calt' ('mlym' <'dflt' > 'mlm2' <'dflt' > 'MAL ' <'dflt' > 'DFLT' <'dflt' > ) ]
+Lookup: 6 0 0 "calt_subscripts" { "calt_subscripts contextual 0"  "calt_subscripts contextual 1"  "calt_subscripts contextual 2"  "calt_subscripts contextual 3"  "calt_subscripts contextual 4"  "calt_subscripts contextual 5"  "calt_subscripts contextual 6"  "calt_subscripts contextual 7"  "calt_subscripts contextual 8"  "calt_subscripts contextual 9"  "calt_subscripts contextual 10"  "calt_subscripts contextual 11"  "calt_subscripts contextual 12"  "calt_subscripts contextual 13"  "calt_subscripts contextual 14"  "calt_subscripts contextual 15"  "calt_subscripts contextual 16"  "calt_subscripts contextual 17"  "calt_subscripts contextual 18"  "calt_subscripts contextual 19"  "calt_subscripts contextual 20"  "calt_subscripts contextual 21"  "calt_subscripts contextual 22"  "calt_subscripts contextual 23"  "calt_subscripts contextual 24"  "calt_subscripts contextual 25"  "calt_subscripts contextual 26"  "calt_subscripts contextual 27"  } ['calt' ('mlym' <'dflt' > 'mlm2' <'dflt' > 'MAL ' <'dflt' > 'DFLT' <'dflt' > ) ]
+Lookup: 6 0 0 "calt_subscripts_lvl2" { "calt_subscripts_lvl2 contextual 0"  "calt_subscripts_lvl2 contextual 1"  "calt_subscripts_lvl2 contextual 2"  "calt_subscripts_lvl2 contextual 3"  "calt_subscripts_lvl2 contextual 4"  "calt_subscripts_lvl2 contextual 5"  "calt_subscripts_lvl2 contextual 6"  "calt_subscripts_lvl2 contextual 7"  "calt_subscripts_lvl2 contextual 8"  } ['calt' ('mlym' <'dflt' > 'mlm2' <'dflt' > 'MAL ' <'dflt' > 'DFLT' <'dflt' > ) ]
+Lookup: 6 0 0 "calt_disc_signs" { "calt_disc_signs contextual 0"  "calt_disc_signs contextual 1"  "calt_disc_signs contextual 2"  "calt_disc_signs contextual 3"  "calt_disc_signs contextual 4"  } ['calt' ('mlym' <'dflt' > 'mlm2' <'dflt' > 'MAL ' <'dflt' > 'DFLT' <'dflt' > ) ]
 Lookup: 6 0 0 "calt_standalone_zwj" { "calt_standalone_zwj contextual 0"  "calt_standalone_zwj contextual 1"  } ['calt' ('mlym' <'dflt' > 'mlm2' <'dflt' > 'MAL ' <'dflt' > 'DFLT' <'dflt' > ) ]
 Lookup: 6 0 0 "calt_standalone_bare" { "calt_standalone_bare contextual 0"  "calt_standalone_bare contextual 1"  "calt_standalone_bare contextual 2"  } ['calt' ('mlym' <'dflt' > 'mlm2' <'dflt' > 'MAL ' <'dflt' > 'DFLT' <'dflt' > ) ]
 Lookup: 1 0 0 "to_u_alt" { "to_u_alt subtable"  } []
@@ -192,15 +196,6 @@ ChainSub2: coverage "calt_standalone_zwj contextual 0" 0 0 0 1
   BCoverage: 1110 ch1 ch1ch1 ch1ch2 ch1r3 ch2 ch2r3 ch3 ch3ch3 ch3ch3r3 ch3nj ch3njr3 ch3r3 ch4 ch4r3 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r3 k1 k1cil k1k1 k1k1r3 k1l3 k1r3 k1sh k1shr3 k1th1 k1th1r3 k2 k2r3 k3 k3k3 k3l3 k3m1 k3m1r3 k3n1 k3n1r3 k3r3 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k4 k4r3 l3 l3ch1 l3cil l3k1 l3k3 l3l3 l3m1 l3p1 l3p2 l3p3 l3r3 l3th1 lh lhcil lhlh lhr3 m1 m1cil m1l3 m1m1 m1m1r3 m1p1 m1p1l3 m1p1r3 m1r3 n1 n1cil n1m1 n1m1r3 n1n1 n1n1r3 n1r3 n1rh n1th1 n1th1r3 n1th2 n1th2r3 n1th3 n1th3r3 n1th4 n1th4r3 n2 n2r3 ng ngk1 ngk1r3 ngng ngngr3 ngr3 nh nhcil nhm1 nhm1r3 nhnh nhr3 nht1 nht1r3 nht3 nht3r3 nj njch1 njch1r3 njch2 njch2r3 njch3 njch3r3 njnj njnjr3 njr3 p1 p1l3 p1p1 p1p1r3 p1r3 p2 p2l3 p2r3 p3 p3l3 p3p3 p3r3 p4 p4r3 r3 r3cil r3r3 rh rh_half rh_halfr3 rhr3 rhrh rhrh_horiz_r3 s1 s1l3 s1r3 s1s1 s1th2 s1th2r3 sh shr3 t1 t1r3 t1t1 t2 t2r3 t3 t3r3 t3t3 t3t4 t4 t4r3 th1 th1l3 th1m1 th1m1r3 th1n1 th1n1r3 th1p4 th1p4r3 th1r3 th1s1 th1s1r3 th1th1 th1th1r3 th1th2 th1th2r3 th2 th2r3 th3 th3r3 th3th3 th3th4 th3th4r3 th4 th4r3 v1 v1l3 v1r3 v1v1 y1 y1cil y1r3 y1y1 z1 z1ch1 z1ch1r3 z1l3 z1r3 z1z1 zh zhcil zhr3 zhv1
  0
 EndFPST
-ChainSub2: coverage "calt_disc_signs contextual 5" 0 0 0 1
- 2 2 0
-  Coverage: 2 xx
-  Coverage: 2 l3
-  BCoverage: 4 ZWNJ
-  BCoverage: 1110 ch1 ch1ch1 ch1ch2 ch1r3 ch2 ch2r3 ch3 ch3ch3 ch3ch3r3 ch3nj ch3njr3 ch3r3 ch4 ch4r3 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r3 k1 k1cil k1k1 k1k1r3 k1l3 k1r3 k1sh k1shr3 k1th1 k1th1r3 k2 k2r3 k3 k3k3 k3l3 k3m1 k3m1r3 k3n1 k3n1r3 k3r3 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k4 k4r3 l3 l3ch1 l3cil l3k1 l3k3 l3l3 l3m1 l3p1 l3p2 l3p3 l3r3 l3th1 lh lhcil lhlh lhr3 m1 m1cil m1l3 m1m1 m1m1r3 m1p1 m1p1l3 m1p1r3 m1r3 n1 n1cil n1m1 n1m1r3 n1n1 n1n1r3 n1r3 n1rh n1th1 n1th1r3 n1th2 n1th2r3 n1th3 n1th3r3 n1th4 n1th4r3 n2 n2r3 ng ngk1 ngk1r3 ngng ngngr3 ngr3 nh nhcil nhm1 nhm1r3 nhnh nhr3 nht1 nht1r3 nht3 nht3r3 nj njch1 njch1r3 njch2 njch2r3 njch3 njch3r3 njnj njnjr3 njr3 p1 p1l3 p1p1 p1p1r3 p1r3 p2 p2l3 p2r3 p3 p3l3 p3p3 p3r3 p4 p4r3 r3 r3cil r3r3 rh rh_half rh_halfr3 rhr3 rhrh rhrh_horiz_r3 s1 s1l3 s1r3 s1s1 s1th2 s1th2r3 sh shr3 t1 t1r3 t1t1 t2 t2r3 t3 t3r3 t3t3 t3t4 t4 t4r3 th1 th1l3 th1m1 th1m1r3 th1n1 th1n1r3 th1p4 th1p4r3 th1r3 th1s1 th1s1r3 th1th1 th1th1r3 th1th2 th1th2r3 th2 th2r3 th3 th3r3 th3th3 th3th4 th3th4r3 th4 th4r3 v1 v1l3 v1r3 v1v1 y1 y1cil y1r3 y1y1 z1 z1ch1 z1ch1r3 z1l3 z1r3 z1z1 zh zhcil zhr3 zhv1
- 1
-  SeqLookup: 0 "lig_standalone_bare"
-EndFPST
 ChainSub2: coverage "calt_disc_signs contextual 4" 0 0 0 1
  1 2 0
   Coverage: 2 v2
@@ -244,7 +239,7 @@ ChainSub2: coverage "calt_disc_signs contextual 0" 0 0 0 1
  1
   SeqLookup: 0 "to_r4_disc"
 EndFPST
-ChainSub2: coverage "calt_subscripts_lvl2 contextual 5" 0 0 0 1
+ChainSub2: coverage "calt_subscripts_lvl2 contextual 8" 0 0 0 1
  3 1 0
   Coverage: 3 ZWJ
   Coverage: 2 xx
@@ -253,7 +248,7 @@ ChainSub2: coverage "calt_subscripts_lvl2 contextual 5" 0 0 0 1
  1
   SeqLookup: 0 "lig_zwj_cons_sub"
 EndFPST
-ChainSub2: coverage "calt_subscripts_lvl2 contextual 4" 0 0 0 1
+ChainSub2: coverage "calt_subscripts_lvl2 contextual 7" 0 0 0 1
  2 1 0
   Coverage: 3 ZWJ
   Coverage: 2 v2
@@ -261,7 +256,7 @@ ChainSub2: coverage "calt_subscripts_lvl2 contextual 4" 0 0 0 1
  1
   SeqLookup: 0 "lig_zwj_v_sub"
 EndFPST
-ChainSub2: coverage "calt_subscripts_lvl2 contextual 3" 0 0 0 1
+ChainSub2: coverage "calt_subscripts_lvl2 contextual 6" 0 0 0 1
  2 1 0
   Coverage: 3 ZWJ
   Coverage: 2 y2
@@ -269,113 +264,195 @@ ChainSub2: coverage "calt_subscripts_lvl2 contextual 3" 0 0 0 1
  1
   SeqLookup: 0 "lig_zwj_y_sub"
 EndFPST
-ChainSub2: coverage "calt_subscripts_lvl2 contextual 2" 0 0 0 1
- 4 1 0
-  Coverage: 3 ZWJ
+ChainSub2: coverage "calt_subscripts_lvl2 contextual 5" 0 0 0 1
+ 3 1 0
+  Coverage: 4 ZWNJ
+  Coverage: 2 xx
+  Coverage: 2 l3
+  BCoverage: 291 l4.sub l1 l2 k1.sub k2.sub k3.sub k4.sub ng.sub ch1.sub ch2.sub ch3.sub ch4.sub nj.sub t1.sub t2.sub t3.sub t4.sub nh.sub th1.sub th2.sub th3.sub th4.sub n1.sub n2.sub p1.sub p2.sub p3.sub p4.sub m1.sub y1.sub r3.sub rh.sub l3.sub lh.sub zh.sub v1.sub z1.sub sh.sub s1.sub h1.sub rh_half.sub
+ 1
+  SeqLookup: 0 "lig_zwnj_l4_sub"
+EndFPST
+ChainSub2: coverage "calt_subscripts_lvl2 contextual 4" 0 0 0 1
+ 3 1 0
   Coverage: 2 xx
   Coverage: 8 nullmark
   Coverage: 126 k1 k2 k3 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th1 th2 th3 th4 n1 n2 p1 p2 p3 p4 m1 y1 r3 rh l3 lh zh v1 z1 sh s1 h1 rh_half
-  BCoverage: 1110 ch1 ch1ch1 ch1ch2 ch1r3 ch2 ch2r3 ch3 ch3ch3 ch3ch3r3 ch3nj ch3njr3 ch3r3 ch4 ch4r3 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r3 k1 k1cil k1k1 k1k1r3 k1l3 k1r3 k1sh k1shr3 k1th1 k1th1r3 k2 k2r3 k3 k3k3 k3l3 k3m1 k3m1r3 k3n1 k3n1r3 k3r3 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k4 k4r3 l3 l3ch1 l3cil l3k1 l3k3 l3l3 l3m1 l3p1 l3p2 l3p3 l3r3 l3th1 lh lhcil lhlh lhr3 m1 m1cil m1l3 m1m1 m1m1r3 m1p1 m1p1l3 m1p1r3 m1r3 n1 n1cil n1m1 n1m1r3 n1n1 n1n1r3 n1r3 n1rh n1th1 n1th1r3 n1th2 n1th2r3 n1th3 n1th3r3 n1th4 n1th4r3 n2 n2r3 ng ngk1 ngk1r3 ngng ngngr3 ngr3 nh nhcil nhm1 nhm1r3 nhnh nhr3 nht1 nht1r3 nht3 nht3r3 nj njch1 njch1r3 njch2 njch2r3 njch3 njch3r3 njnj njnjr3 njr3 p1 p1l3 p1p1 p1p1r3 p1r3 p2 p2l3 p2r3 p3 p3l3 p3p3 p3r3 p4 p4r3 r3 r3cil r3r3 rh rh_half rh_halfr3 rhr3 rhrh rhrh_horiz_r3 s1 s1l3 s1r3 s1s1 s1th2 s1th2r3 sh shr3 t1 t1r3 t1t1 t2 t2r3 t3 t3r3 t3t3 t3t4 t4 t4r3 th1 th1l3 th1m1 th1m1r3 th1n1 th1n1r3 th1p4 th1p4r3 th1r3 th1s1 th1s1r3 th1th1 th1th1r3 th1th2 th1th2r3 th2 th2r3 th3 th3r3 th3th3 th3th4 th3th4r3 th4 th4r3 v1 v1l3 v1r3 v1v1 y1 y1cil y1r3 y1y1 z1 z1ch1 z1ch1r3 z1l3 z1r3 z1z1 zh zhcil zhr3 zhv1
+  BCoverage: 53 nhcil n1cil r3cil l3cil lhcil k1cil m1cil y1cil zhcil
  1
-  SeqLookup: 0 "lig_zwj_cons_sub"
+  SeqLookup: 0 "lig_bare_cons_sub"
+EndFPST
+ChainSub2: coverage "calt_subscripts_lvl2 contextual 3" 0 0 0 1
+ 4 1 0
+  Coverage: 2 xx
+  Coverage: 4 ZWNJ
+  Coverage: 8 nullmark
+  Coverage: 126 k1 k2 k3 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th1 th2 th3 th4 n1 n2 p1 p2 p3 p4 m1 y1 r3 rh l3 lh zh v1 z1 sh s1 h1 rh_half
+  BCoverage: 53 nhcil n1cil r3cil l3cil lhcil k1cil m1cil y1cil zhcil
+ 0
+EndFPST
+ChainSub2: coverage "calt_subscripts_lvl2 contextual 2" 0 0 0 1
+ 3 2 0
+  Coverage: 2 xx
+  Coverage: 8 nullmark
+  Coverage: 126 k1 k2 k3 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th1 th2 th3 th4 n1 n2 p1 p2 p3 p4 m1 y1 r3 rh l3 lh zh v1 z1 sh s1 h1 rh_half
+  BCoverage: 4 ZWNJ
+  BCoverage: 53 nhcil n1cil r3cil l3cil lhcil k1cil m1cil y1cil zhcil
+ 0
 EndFPST
 ChainSub2: coverage "calt_subscripts_lvl2 contextual 1" 0 0 0 1
  4 1 0
   Coverage: 3 ZWJ
   Coverage: 2 xx
   Coverage: 8 nullmark
-  Coverage: 2 l3
-  BCoverage: 89 k2 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th2 th3 th4 n1 n2 p4 y1 r3 rh lh zh sh rh_half
+  Coverage: 126 k1 k2 k3 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th1 th2 th3 th4 n1 n2 p1 p2 p3 p4 m1 y1 r3 rh l3 lh zh v1 z1 sh s1 h1 rh_half
+  BCoverage: 1110 ch1 ch1ch1 ch1ch2 ch1r3 ch2 ch2r3 ch3 ch3ch3 ch3ch3r3 ch3nj ch3njr3 ch3r3 ch4 ch4r3 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r3 k1 k1cil k1k1 k1k1r3 k1l3 k1r3 k1sh k1shr3 k1th1 k1th1r3 k2 k2r3 k3 k3k3 k3l3 k3m1 k3m1r3 k3n1 k3n1r3 k3r3 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k4 k4r3 l3 l3ch1 l3cil l3k1 l3k3 l3l3 l3m1 l3p1 l3p2 l3p3 l3r3 l3th1 lh lhcil lhlh lhr3 m1 m1cil m1l3 m1m1 m1m1r3 m1p1 m1p1l3 m1p1r3 m1r3 n1 n1cil n1m1 n1m1r3 n1n1 n1n1r3 n1r3 n1rh n1th1 n1th1r3 n1th2 n1th2r3 n1th3 n1th3r3 n1th4 n1th4r3 n2 n2r3 ng ngk1 ngk1r3 ngng ngngr3 ngr3 nh nhcil nhm1 nhm1r3 nhnh nhr3 nht1 nht1r3 nht3 nht3r3 nj njch1 njch1r3 njch2 njch2r3 njch3 njch3r3 njnj njnjr3 njr3 p1 p1l3 p1p1 p1p1r3 p1r3 p2 p2l3 p2r3 p3 p3l3 p3p3 p3r3 p4 p4r3 r3 r3cil r3r3 rh rh_half rh_halfr3 rhr3 rhrh rhrh_horiz_r3 s1 s1l3 s1r3 s1s1 s1th2 s1th2r3 sh shr3 t1 t1r3 t1t1 t2 t2r3 t3 t3r3 t3t3 t3t4 t4 t4r3 th1 th1l3 th1m1 th1m1r3 th1n1 th1n1r3 th1p4 th1p4r3 th1r3 th1s1 th1s1r3 th1th1 th1th1r3 th1th2 th1th2r3 th2 th2r3 th3 th3r3 th3th3 th3th4 th3th4r3 th4 th4r3 v1 v1l3 v1r3 v1v1 y1 y1cil y1r3 y1y1 z1 z1ch1 z1ch1r3 z1l3 z1r3 z1z1 zh zhcil zhr3 zhv1
  1
-  SeqLookup: 0 "lig_zwj_l4_sub"
+  SeqLookup: 0 "lig_zwj_cons_sub"
 EndFPST
 ChainSub2: coverage "calt_subscripts_lvl2 contextual 0" 0 0 0 1
  4 1 0
-  Coverage: 3 ZWJ
+  Coverage: 4 ZWNJ
   Coverage: 2 xx
   Coverage: 8 nullmark
   Coverage: 2 l3
-  BCoverage: 1020 ch1ch1 ch1ch2 ch1r3 ch2r3 ch3ch3 ch3ch3r3 ch3nj ch3njr3 ch3r3 ch4r3 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r3 k1 k1cil k1k1 k1k1r3 k1l3 k1r3 k1sh k1shr3 k1th1 k1th1r3 k2r3 k3 k3k3 k3l3 k3m1 k3m1r3 k3n1 k3n1r3 k3r3 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k4r3 l3 l3ch1 l3cil l3k1 l3k3 l3l3 l3m1 l3p1 l3p2 l3p3 l3r3 l3th1 lhcil lhlh lhr3 m1 m1cil m1l3 m1m1 m1m1r3 m1p1 m1p1l3 m1p1r3 m1r3 n1cil n1m1 n1m1r3 n1n1 n1n1r3 n1r3 n1rh n1th1 n1th1r3 n1th2 n1th2r3 n1th3 n1th3r3 n1th4 n1th4r3 n2r3 ngk1 ngk1r3 ngng ngngr3 ngr3 nhcil nhm1 nhm1r3 nhnh nhr3 nht1 nht1r3 nht3 nht3r3 njch1 njch1r3 njch2 njch2r3 njch3 njch3r3 njnj njnjr3 njr3 p1 p1l3 p1p1 p1p1r3 p1r3 p2 p2l3 p2r3 p3 p3l3 p3p3 p3r3 p4r3 r3cil r3r3 rh_halfr3 rhr3 rhrh rhrh_horiz_r3 s1 s1l3 s1r3 s1s1 s1th2 s1th2r3 shr3 t1r3 t1t1 t2r3 t3r3 t3t3 t3t4 t4r3 th1 th1l3 th1m1 th1m1r3 th1n1 th1n1r3 th1p4 th1p4r3 th1r3 th1s1 th1s1r3 th1th1 th1th1r3 th1th2 th1th2r3 th2r3 th3r3 th3th3 th3th4 th3th4r3 th4r3 v1 v1l3 v1r3 v1v1 y1cil y1r3 y1y1 z1 z1ch1 z1ch1r3 z1l3 z1r3 z1z1 zhcil zhr3 zhv1
+  BCoverage: 1110 ch1 ch1ch1 ch1ch2 ch1r3 ch2 ch2r3 ch3 ch3ch3 ch3ch3r3 ch3nj ch3njr3 ch3r3 ch4 ch4r3 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r3 k1 k1cil k1k1 k1k1r3 k1l3 k1r3 k1sh k1shr3 k1th1 k1th1r3 k2 k2r3 k3 k3k3 k3l3 k3m1 k3m1r3 k3n1 k3n1r3 k3r3 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k4 k4r3 l3 l3ch1 l3cil l3k1 l3k3 l3l3 l3m1 l3p1 l3p2 l3p3 l3r3 l3th1 lh lhcil lhlh lhr3 m1 m1cil m1l3 m1m1 m1m1r3 m1p1 m1p1l3 m1p1r3 m1r3 n1 n1cil n1m1 n1m1r3 n1n1 n1n1r3 n1r3 n1rh n1th1 n1th1r3 n1th2 n1th2r3 n1th3 n1th3r3 n1th4 n1th4r3 n2 n2r3 ng ngk1 ngk1r3 ngng ngngr3 ngr3 nh nhcil nhm1 nhm1r3 nhnh nhr3 nht1 nht1r3 nht3 nht3r3 nj njch1 njch1r3 njch2 njch2r3 njch3 njch3r3 njnj njnjr3 njr3 p1 p1l3 p1p1 p1p1r3 p1r3 p2 p2l3 p2r3 p3 p3l3 p3p3 p3r3 p4 p4r3 r3 r3cil r3r3 rh rh_half rh_halfr3 rhr3 rhrh rhrh_horiz_r3 s1 s1l3 s1r3 s1s1 s1th2 s1th2r3 sh shr3 t1 t1r3 t1t1 t2 t2r3 t3 t3r3 t3t3 t3t4 t4 t4r3 th1 th1l3 th1m1 th1m1r3 th1n1 th1n1r3 th1p4 th1p4r3 th1r3 th1s1 th1s1r3 th1th1 th1th1r3 th1th2 th1th2r3 th2 th2r3 th3 th3r3 th3th3 th3th4 th3th4r3 th4 th4r3 v1 v1l3 v1r3 v1v1 y1 y1cil y1r3 y1y1 z1 z1ch1 z1ch1r3 z1l3 z1r3 z1z1 zh zhcil zhr3 zhv1
+ 1
+  SeqLookup: 0 "lig_zwnj_l4_sub"
+EndFPST
+ChainSub2: coverage "calt_subscripts contextual 27" 0 0 0 1
+ 2 1 0
+  Coverage: 2 xx
+  Coverage: 126 k1 k2 k3 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th1 th2 th3 th4 n1 n2 p1 p2 p3 p4 m1 y1 r3 rh l3 lh zh v1 z1 sh s1 h1 rh_half
+  BCoverage: 53 nhcil n1cil r3cil l3cil lhcil k1cil m1cil y1cil zhcil
+ 1
+  SeqLookup: 0 "lig_bare_cons_sub"
+EndFPST
+ChainSub2: coverage "calt_subscripts contextual 26" 0 0 0 1
+ 3 1 0
+  Coverage: 2 xx
+  Coverage: 8 nullmark
+  Coverage: 126 k1 k2 k3 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th1 th2 th3 th4 n1 n2 p1 p2 p3 p4 m1 y1 r3 rh l3 lh zh v1 z1 sh s1 h1 rh_half
+  BCoverage: 53 nhcil n1cil r3cil l3cil lhcil k1cil m1cil y1cil zhcil
+ 1
+  SeqLookup: 0 "lig_bare_cons_sub"
+EndFPST
+ChainSub2: coverage "calt_subscripts contextual 25" 0 0 0 1
+ 3 1 0
+  Coverage: 2 xx
+  Coverage: 4 ZWNJ
+  Coverage: 126 k1 k2 k3 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th1 th2 th3 th4 n1 n2 p1 p2 p3 p4 m1 y1 r3 rh l3 lh zh v1 z1 sh s1 h1 rh_half
+  BCoverage: 53 nhcil n1cil r3cil l3cil lhcil k1cil m1cil y1cil zhcil
+ 0
+EndFPST
+ChainSub2: coverage "calt_subscripts contextual 24" 0 0 0 1
+ 2 2 0
+  Coverage: 2 xx
+  Coverage: 126 k1 k2 k3 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th1 th2 th3 th4 n1 n2 p1 p2 p3 p4 m1 y1 r3 rh l3 lh zh v1 z1 sh s1 h1 rh_half
+  BCoverage: 4 ZWNJ
+  BCoverage: 53 nhcil n1cil r3cil l3cil lhcil k1cil m1cil y1cil zhcil
+ 0
+EndFPST
+ChainSub2: coverage "calt_subscripts contextual 23" 0 0 0 1
+ 3 2 0
+  Coverage: 2 xx
+  Coverage: 8 nullmark
+  Coverage: 126 k1 k2 k3 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th1 th2 th3 th4 n1 n2 p1 p2 p3 p4 m1 y1 r3 rh l3 lh zh v1 z1 sh s1 h1 rh_half
+  BCoverage: 4 ZWNJ
+  BCoverage: 53 nhcil n1cil r3cil l3cil lhcil k1cil m1cil y1cil zhcil
+ 0
+EndFPST
+ChainSub2: coverage "calt_subscripts contextual 22" 0 0 0 1
+ 3 1 0
+  Coverage: 3 ZWJ
+  Coverage: 2 xx
+  Coverage: 126 k1 k2 k3 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th1 th2 th3 th4 n1 n2 p1 p2 p3 p4 m1 y1 r3 rh l3 lh zh v1 z1 sh s1 h1 rh_half
+  BCoverage: 15 y2 v2 y2u1 y2u2
  1
   SeqLookup: 0 "lig_zwj_cons_sub"
+EndFPST
+ChainSub2: coverage "calt_subscripts contextual 21" 0 0 0 1
+ 4 1 0
+  Coverage: 3 ZWJ
+  Coverage: 2 xx
+  Coverage: 8 nullmark
+  Coverage: 126 k1 k2 k3 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th1 th2 th3 th4 n1 n2 p1 p2 p3 p4 m1 y1 r3 rh l3 lh zh v1 z1 sh s1 h1 rh_half
+  BCoverage: 15 y2 v2 y2u1 y2u2
+ 1
+  SeqLookup: 0 "lig_zwj_cons_sub"
+EndFPST
+ChainSub2: coverage "calt_subscripts contextual 20" 0 0 0 1
+ 3 1 0
+  Coverage: 3 ZWJ
+  Coverage: 2 xx
+  Coverage: 126 k1 k2 k3 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th1 th2 th3 th4 n1 n2 p1 p2 p3 p4 m1 y1 r3 rh l3 lh zh v1 z1 sh s1 h1 rh_half
+  BCoverage: 1110 ch1 ch1ch1 ch1ch2 ch1r3 ch2 ch2r3 ch3 ch3ch3 ch3ch3r3 ch3nj ch3njr3 ch3r3 ch4 ch4r3 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r3 k1 k1cil k1k1 k1k1r3 k1l3 k1r3 k1sh k1shr3 k1th1 k1th1r3 k2 k2r3 k3 k3k3 k3l3 k3m1 k3m1r3 k3n1 k3n1r3 k3r3 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k4 k4r3 l3 l3ch1 l3cil l3k1 l3k3 l3l3 l3m1 l3p1 l3p2 l3p3 l3r3 l3th1 lh lhcil lhlh lhr3 m1 m1cil m1l3 m1m1 m1m1r3 m1p1 m1p1l3 m1p1r3 m1r3 n1 n1cil n1m1 n1m1r3 n1n1 n1n1r3 n1r3 n1rh n1th1 n1th1r3 n1th2 n1th2r3 n1th3 n1th3r3 n1th4 n1th4r3 n2 n2r3 ng ngk1 ngk1r3 ngng ngngr3 ngr3 nh nhcil nhm1 nhm1r3 nhnh nhr3 nht1 nht1r3 nht3 nht3r3 nj njch1 njch1r3 njch2 njch2r3 njch3 njch3r3 njnj njnjr3 njr3 p1 p1l3 p1p1 p1p1r3 p1r3 p2 p2l3 p2r3 p3 p3l3 p3p3 p3r3 p4 p4r3 r3 r3cil r3r3 rh rh_half rh_halfr3 rhr3 rhrh rhrh_horiz_r3 s1 s1l3 s1r3 s1s1 s1th2 s1th2r3 sh shr3 t1 t1r3 t1t1 t2 t2r3 t3 t3r3 t3t3 t3t4 t4 t4r3 th1 th1l3 th1m1 th1m1r3 th1n1 th1n1r3 th1p4 th1p4r3 th1r3 th1s1 th1s1r3 th1th1 th1th1r3 th1th2 th1th2r3 th2 th2r3 th3 th3r3 th3th3 th3th4 th3th4r3 th4 th4r3 v1 v1l3 v1r3 v1v1 y1 y1cil y1r3 y1y1 z1 z1ch1 z1ch1r3 z1l3 z1r3 z1z1 zh zhcil zhr3 zhv1
+ 1
+  SeqLookup: 0 "lig_zwj_cons_sub"
+EndFPST
+ChainSub2: coverage "calt_subscripts contextual 19" 0 0 0 1
+ 4 1 0
+  Coverage: 3 ZWJ
+  Coverage: 2 xx
+  Coverage: 8 nullmark
+  Coverage: 126 k1 k2 k3 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th1 th2 th3 th4 n1 n2 p1 p2 p3 p4 m1 y1 r3 rh l3 lh zh v1 z1 sh s1 h1 rh_half
+  BCoverage: 1110 ch1 ch1ch1 ch1ch2 ch1r3 ch2 ch2r3 ch3 ch3ch3 ch3ch3r3 ch3nj ch3njr3 ch3r3 ch4 ch4r3 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r3 k1 k1cil k1k1 k1k1r3 k1l3 k1r3 k1sh k1shr3 k1th1 k1th1r3 k2 k2r3 k3 k3k3 k3l3 k3m1 k3m1r3 k3n1 k3n1r3 k3r3 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k4 k4r3 l3 l3ch1 l3cil l3k1 l3k3 l3l3 l3m1 l3p1 l3p2 l3p3 l3r3 l3th1 lh lhcil lhlh lhr3 m1 m1cil m1l3 m1m1 m1m1r3 m1p1 m1p1l3 m1p1r3 m1r3 n1 n1cil n1m1 n1m1r3 n1n1 n1n1r3 n1r3 n1rh n1th1 n1th1r3 n1th2 n1th2r3 n1th3 n1th3r3 n1th4 n1th4r3 n2 n2r3 ng ngk1 ngk1r3 ngng ngngr3 ngr3 nh nhcil nhm1 nhm1r3 nhnh nhr3 nht1 nht1r3 nht3 nht3r3 nj njch1 njch1r3 njch2 njch2r3 njch3 njch3r3 njnj njnjr3 njr3 p1 p1l3 p1p1 p1p1r3 p1r3 p2 p2l3 p2r3 p3 p3l3 p3p3 p3r3 p4 p4r3 r3 r3cil r3r3 rh rh_half rh_halfr3 rhr3 rhrh rhrh_horiz_r3 s1 s1l3 s1r3 s1s1 s1th2 s1th2r3 sh shr3 t1 t1r3 t1t1 t2 t2r3 t3 t3r3 t3t3 t3t4 t4 t4r3 th1 th1l3 th1m1 th1m1r3 th1n1 th1n1r3 th1p4 th1p4r3 th1r3 th1s1 th1s1r3 th1th1 th1th1r3 th1th2 th1th2r3 th2 th2r3 th3 th3r3 th3th3 th3th4 th3th4r3 th4 th4r3 v1 v1l3 v1r3 v1v1 y1 y1cil y1r3 y1y1 z1 z1ch1 z1ch1r3 z1l3 z1r3 z1z1 zh zhcil zhr3 zhv1
+ 1
+  SeqLookup: 0 "lig_zwj_cons_sub"
+EndFPST
+ChainSub2: coverage "calt_subscripts contextual 18" 0 0 0 1
+ 3 1 0
+  Coverage: 4 ZWNJ
+  Coverage: 2 xx
+  Coverage: 2 l3
+  BCoverage: 15 y2 v2 y2u1 y2u2
+ 1
+  SeqLookup: 0 "lig_zwnj_l4_sub"
+EndFPST
+ChainSub2: coverage "calt_subscripts contextual 17" 0 0 0 1
+ 4 1 0
+  Coverage: 4 ZWNJ
+  Coverage: 2 xx
+  Coverage: 8 nullmark
+  Coverage: 2 l3
+  BCoverage: 15 y2 v2 y2u1 y2u2
+ 1
+  SeqLookup: 0 "lig_zwnj_l4_sub"
+EndFPST
+ChainSub2: coverage "calt_subscripts contextual 16" 0 0 0 1
+ 3 1 0
+  Coverage: 4 ZWNJ
+  Coverage: 2 xx
+  Coverage: 2 l3
+  BCoverage: 1110 ch1 ch1ch1 ch1ch2 ch1r3 ch2 ch2r3 ch3 ch3ch3 ch3ch3r3 ch3nj ch3njr3 ch3r3 ch4 ch4r3 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r3 k1 k1cil k1k1 k1k1r3 k1l3 k1r3 k1sh k1shr3 k1th1 k1th1r3 k2 k2r3 k3 k3k3 k3l3 k3m1 k3m1r3 k3n1 k3n1r3 k3r3 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k4 k4r3 l3 l3ch1 l3cil l3k1 l3k3 l3l3 l3m1 l3p1 l3p2 l3p3 l3r3 l3th1 lh lhcil lhlh lhr3 m1 m1cil m1l3 m1m1 m1m1r3 m1p1 m1p1l3 m1p1r3 m1r3 n1 n1cil n1m1 n1m1r3 n1n1 n1n1r3 n1r3 n1rh n1th1 n1th1r3 n1th2 n1th2r3 n1th3 n1th3r3 n1th4 n1th4r3 n2 n2r3 ng ngk1 ngk1r3 ngng ngngr3 ngr3 nh nhcil nhm1 nhm1r3 nhnh nhr3 nht1 nht1r3 nht3 nht3r3 nj njch1 njch1r3 njch2 njch2r3 njch3 njch3r3 njnj njnjr3 njr3 p1 p1l3 p1p1 p1p1r3 p1r3 p2 p2l3 p2r3 p3 p3l3 p3p3 p3r3 p4 p4r3 r3 r3cil r3r3 rh rh_half rh_halfr3 rhr3 rhrh rhrh_horiz_r3 s1 s1l3 s1r3 s1s1 s1th2 s1th2r3 sh shr3 t1 t1r3 t1t1 t2 t2r3 t3 t3r3 t3t3 t3t4 t4 t4r3 th1 th1l3 th1m1 th1m1r3 th1n1 th1n1r3 th1p4 th1p4r3 th1r3 th1s1 th1s1r3 th1th1 th1th1r3 th1th2 th1th2r3 th2 th2r3 th3 th3r3 th3th3 th3th4 th3th4r3 th4 th4r3 v1 v1l3 v1r3 v1v1 y1 y1cil y1r3 y1y1 z1 z1ch1 z1ch1r3 z1l3 z1r3 z1z1 zh zhcil zhr3 zhv1
+ 1
+  SeqLookup: 0 "lig_zwnj_l4_sub"
+EndFPST
+ChainSub2: coverage "calt_subscripts contextual 15" 0 0 0 1
+ 4 1 0
+  Coverage: 4 ZWNJ
+  Coverage: 2 xx
+  Coverage: 8 nullmark
+  Coverage: 2 l3
+  BCoverage: 1110 ch1 ch1ch1 ch1ch2 ch1r3 ch2 ch2r3 ch3 ch3ch3 ch3ch3r3 ch3nj ch3njr3 ch3r3 ch4 ch4r3 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r3 k1 k1cil k1k1 k1k1r3 k1l3 k1r3 k1sh k1shr3 k1th1 k1th1r3 k2 k2r3 k3 k3k3 k3l3 k3m1 k3m1r3 k3n1 k3n1r3 k3r3 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k4 k4r3 l3 l3ch1 l3cil l3k1 l3k3 l3l3 l3m1 l3p1 l3p2 l3p3 l3r3 l3th1 lh lhcil lhlh lhr3 m1 m1cil m1l3 m1m1 m1m1r3 m1p1 m1p1l3 m1p1r3 m1r3 n1 n1cil n1m1 n1m1r3 n1n1 n1n1r3 n1r3 n1rh n1th1 n1th1r3 n1th2 n1th2r3 n1th3 n1th3r3 n1th4 n1th4r3 n2 n2r3 ng ngk1 ngk1r3 ngng ngngr3 ngr3 nh nhcil nhm1 nhm1r3 nhnh nhr3 nht1 nht1r3 nht3 nht3r3 nj njch1 njch1r3 njch2 njch2r3 njch3 njch3r3 njnj njnjr3 njr3 p1 p1l3 p1p1 p1p1r3 p1r3 p2 p2l3 p2r3 p3 p3l3 p3p3 p3r3 p4 p4r3 r3 r3cil r3r3 rh rh_half rh_halfr3 rhr3 rhrh rhrh_horiz_r3 s1 s1l3 s1r3 s1s1 s1th2 s1th2r3 sh shr3 t1 t1r3 t1t1 t2 t2r3 t3 t3r3 t3t3 t3t4 t4 t4r3 th1 th1l3 th1m1 th1m1r3 th1n1 th1n1r3 th1p4 th1p4r3 th1r3 th1s1 th1s1r3 th1th1 th1th1r3 th1th2 th1th2r3 th2 th2r3 th3 th3r3 th3th3 th3th4 th3th4r3 th4 th4r3 v1 v1l3 v1r3 v1v1 y1 y1cil y1r3 y1y1 z1 z1ch1 z1ch1r3 z1l3 z1r3 z1z1 zh zhcil zhr3 zhv1
+ 1
+  SeqLookup: 0 "lig_zwnj_l4_sub"
 EndFPST
 ChainSub2: coverage "calt_subscripts contextual 14" 0 0 0 1
- 3 1 0
-  Coverage: 3 ZWJ
-  Coverage: 2 xx
-  Coverage: 126 k1 k2 k3 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th1 th2 th3 th4 n1 n2 p1 p2 p3 p4 m1 y1 r3 rh l3 lh zh v1 z1 sh s1 h1 rh_half
-  BCoverage: 15 y2 v2 y2u1 y2u2
+ 1 1 0
+  Coverage: 2 v2
+  BCoverage: 53 nhcil n1cil r3cil l3cil lhcil k1cil m1cil y1cil zhcil
  1
-  SeqLookup: 0 "lig_zwj_cons_sub"
+  SeqLookup: 0 "to_v1_sub"
 EndFPST
 ChainSub2: coverage "calt_subscripts contextual 13" 0 0 0 1
- 4 1 0
-  Coverage: 3 ZWJ
-  Coverage: 2 xx
-  Coverage: 8 nullmark
-  Coverage: 126 k1 k2 k3 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th1 th2 th3 th4 n1 n2 p1 p2 p3 p4 m1 y1 r3 rh l3 lh zh v1 z1 sh s1 h1 rh_half
-  BCoverage: 15 y2 v2 y2u1 y2u2
- 1
-  SeqLookup: 0 "lig_zwj_cons_sub"
+ 1 2 0
+  Coverage: 2 v2
+  BCoverage: 4 ZWNJ
+  BCoverage: 53 nhcil n1cil r3cil l3cil lhcil k1cil m1cil y1cil zhcil
+ 0
 EndFPST
 ChainSub2: coverage "calt_subscripts contextual 12" 0 0 0 1
- 3 1 0
-  Coverage: 3 ZWJ
-  Coverage: 2 xx
-  Coverage: 126 k1 k2 k3 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th1 th2 th3 th4 n1 n2 p1 p2 p3 p4 m1 y1 r3 rh l3 lh zh v1 z1 sh s1 h1 rh_half
-  BCoverage: 1110 ch1 ch1ch1 ch1ch2 ch1r3 ch2 ch2r3 ch3 ch3ch3 ch3ch3r3 ch3nj ch3njr3 ch3r3 ch4 ch4r3 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r3 k1 k1cil k1k1 k1k1r3 k1l3 k1r3 k1sh k1shr3 k1th1 k1th1r3 k2 k2r3 k3 k3k3 k3l3 k3m1 k3m1r3 k3n1 k3n1r3 k3r3 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k4 k4r3 l3 l3ch1 l3cil l3k1 l3k3 l3l3 l3m1 l3p1 l3p2 l3p3 l3r3 l3th1 lh lhcil lhlh lhr3 m1 m1cil m1l3 m1m1 m1m1r3 m1p1 m1p1l3 m1p1r3 m1r3 n1 n1cil n1m1 n1m1r3 n1n1 n1n1r3 n1r3 n1rh n1th1 n1th1r3 n1th2 n1th2r3 n1th3 n1th3r3 n1th4 n1th4r3 n2 n2r3 ng ngk1 ngk1r3 ngng ngngr3 ngr3 nh nhcil nhm1 nhm1r3 nhnh nhr3 nht1 nht1r3 nht3 nht3r3 nj njch1 njch1r3 njch2 njch2r3 njch3 njch3r3 njnj njnjr3 njr3 p1 p1l3 p1p1 p1p1r3 p1r3 p2 p2l3 p2r3 p3 p3l3 p3p3 p3r3 p4 p4r3 r3 r3cil r3r3 rh rh_half rh_halfr3 rhr3 rhrh rhrh_horiz_r3 s1 s1l3 s1r3 s1s1 s1th2 s1th2r3 sh shr3 t1 t1r3 t1t1 t2 t2r3 t3 t3r3 t3t3 t3t4 t4 t4r3 th1 th1l3 th1m1 th1m1r3 th1n1 th1n1r3 th1p4 th1p4r3 th1r3 th1s1 th1s1r3 th1th1 th1th1r3 th1th2 th1th2r3 th2 th2r3 th3 th3r3 th3th3 th3th4 th3th4r3 th4 th4r3 v1 v1l3 v1r3 v1v1 y1 y1cil y1r3 y1y1 z1 z1ch1 z1ch1r3 z1l3 z1r3 z1z1 zh zhcil zhr3 zhv1
- 1
-  SeqLookup: 0 "lig_zwj_cons_sub"
-EndFPST
-ChainSub2: coverage "calt_subscripts contextual 11" 0 0 0 1
- 4 1 0
-  Coverage: 3 ZWJ
-  Coverage: 2 xx
-  Coverage: 8 nullmark
-  Coverage: 126 k1 k2 k3 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th1 th2 th3 th4 n1 n2 p1 p2 p3 p4 m1 y1 r3 rh l3 lh zh v1 z1 sh s1 h1 rh_half
-  BCoverage: 1110 ch1 ch1ch1 ch1ch2 ch1r3 ch2 ch2r3 ch3 ch3ch3 ch3ch3r3 ch3nj ch3njr3 ch3r3 ch4 ch4r3 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r3 k1 k1cil k1k1 k1k1r3 k1l3 k1r3 k1sh k1shr3 k1th1 k1th1r3 k2 k2r3 k3 k3k3 k3l3 k3m1 k3m1r3 k3n1 k3n1r3 k3r3 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k4 k4r3 l3 l3ch1 l3cil l3k1 l3k3 l3l3 l3m1 l3p1 l3p2 l3p3 l3r3 l3th1 lh lhcil lhlh lhr3 m1 m1cil m1l3 m1m1 m1m1r3 m1p1 m1p1l3 m1p1r3 m1r3 n1 n1cil n1m1 n1m1r3 n1n1 n1n1r3 n1r3 n1rh n1th1 n1th1r3 n1th2 n1th2r3 n1th3 n1th3r3 n1th4 n1th4r3 n2 n2r3 ng ngk1 ngk1r3 ngng ngngr3 ngr3 nh nhcil nhm1 nhm1r3 nhnh nhr3 nht1 nht1r3 nht3 nht3r3 nj njch1 njch1r3 njch2 njch2r3 njch3 njch3r3 njnj njnjr3 njr3 p1 p1l3 p1p1 p1p1r3 p1r3 p2 p2l3 p2r3 p3 p3l3 p3p3 p3r3 p4 p4r3 r3 r3cil r3r3 rh rh_half rh_halfr3 rhr3 rhrh rhrh_horiz_r3 s1 s1l3 s1r3 s1s1 s1th2 s1th2r3 sh shr3 t1 t1r3 t1t1 t2 t2r3 t3 t3r3 t3t3 t3t4 t4 t4r3 th1 th1l3 th1m1 th1m1r3 th1n1 th1n1r3 th1p4 th1p4r3 th1r3 th1s1 th1s1r3 th1th1 th1th1r3 th1th2 th1th2r3 th2 th2r3 th3 th3r3 th3th3 th3th4 th3th4r3 th4 th4r3 v1 v1l3 v1r3 v1v1 y1 y1cil y1r3 y1y1 z1 z1ch1 z1ch1r3 z1l3 z1r3 z1z1 zh zhcil zhr3 zhv1
- 1
-  SeqLookup: 0 "lig_zwj_cons_sub"
-EndFPST
-ChainSub2: coverage "calt_subscripts contextual 10" 0 0 0 1
- 3 1 0
-  Coverage: 3 ZWJ
-  Coverage: 2 xx
-  Coverage: 2 l3
-  BCoverage: 89 k2 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th2 th3 th4 n1 n2 p4 y1 r3 rh lh zh sh rh_half
- 1
-  SeqLookup: 0 "lig_zwj_l4_sub"
-EndFPST
-ChainSub2: coverage "calt_subscripts contextual 9" 0 0 0 1
- 4 1 0
-  Coverage: 3 ZWJ
-  Coverage: 2 xx
-  Coverage: 8 nullmark
-  Coverage: 2 l3
-  BCoverage: 89 k2 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th2 th3 th4 n1 n2 p4 y1 r3 rh lh zh sh rh_half
- 1
-  SeqLookup: 0 "lig_zwj_l4_sub"
-EndFPST
-ChainSub2: coverage "calt_subscripts contextual 8" 0 0 0 1
- 3 1 0
-  Coverage: 3 ZWJ
-  Coverage: 2 xx
-  Coverage: 2 l3
-  BCoverage: 1020 ch1ch1 ch1ch2 ch1r3 ch2r3 ch3ch3 ch3ch3r3 ch3nj ch3njr3 ch3r3 ch4r3 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r3 k1 k1cil k1k1 k1k1r3 k1l3 k1r3 k1sh k1shr3 k1th1 k1th1r3 k2r3 k3 k3k3 k3l3 k3m1 k3m1r3 k3n1 k3n1r3 k3r3 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k4r3 l3 l3ch1 l3cil l3k1 l3k3 l3l3 l3m1 l3p1 l3p2 l3p3 l3r3 l3th1 lhcil lhlh lhr3 m1 m1cil m1l3 m1m1 m1m1r3 m1p1 m1p1l3 m1p1r3 m1r3 n1cil n1m1 n1m1r3 n1n1 n1n1r3 n1r3 n1rh n1th1 n1th1r3 n1th2 n1th2r3 n1th3 n1th3r3 n1th4 n1th4r3 n2r3 ngk1 ngk1r3 ngng ngngr3 ngr3 nhcil nhm1 nhm1r3 nhnh nhr3 nht1 nht1r3 nht3 nht3r3 njch1 njch1r3 njch2 njch2r3 njch3 njch3r3 njnj njnjr3 njr3 p1 p1l3 p1p1 p1p1r3 p1r3 p2 p2l3 p2r3 p3 p3l3 p3p3 p3r3 p4r3 r3cil r3r3 rh_halfr3 rhr3 rhrh rhrh_horiz_r3 s1 s1l3 s1r3 s1s1 s1th2 s1th2r3 shr3 t1r3 t1t1 t2r3 t3r3 t3t3 t3t4 t4r3 th1 th1l3 th1m1 th1m1r3 th1n1 th1n1r3 th1p4 th1p4r3 th1r3 th1s1 th1s1r3 th1th1 th1th1r3 th1th2 th1th2r3 th2r3 th3r3 th3th3 th3th4 th3th4r3 th4r3 v1 v1l3 v1r3 v1v1 y1cil y1r3 y1y1 z1 z1ch1 z1ch1r3 z1l3 z1r3 z1z1 zhcil zhr3 zhv1
- 1
-  SeqLookup: 0 "lig_zwj_cons_sub"
-EndFPST
-ChainSub2: coverage "calt_subscripts contextual 7" 0 0 0 1
- 4 1 0
-  Coverage: 3 ZWJ
-  Coverage: 2 xx
-  Coverage: 8 nullmark
-  Coverage: 2 l3
-  BCoverage: 1020 ch1ch1 ch1ch2 ch1r3 ch2r3 ch3ch3 ch3ch3r3 ch3nj ch3njr3 ch3r3 ch4r3 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r3 k1 k1cil k1k1 k1k1r3 k1l3 k1r3 k1sh k1shr3 k1th1 k1th1r3 k2r3 k3 k3k3 k3l3 k3m1 k3m1r3 k3n1 k3n1r3 k3r3 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k4r3 l3 l3ch1 l3cil l3k1 l3k3 l3l3 l3m1 l3p1 l3p2 l3p3 l3r3 l3th1 lhcil lhlh lhr3 m1 m1cil m1l3 m1m1 m1m1r3 m1p1 m1p1l3 m1p1r3 m1r3 n1cil n1m1 n1m1r3 n1n1 n1n1r3 n1r3 n1rh n1th1 n1th1r3 n1th2 n1th2r3 n1th3 n1th3r3 n1th4 n1th4r3 n2r3 ngk1 ngk1r3 ngng ngngr3 ngr3 nhcil nhm1 nhm1r3 nhnh nhr3 nht1 nht1r3 nht3 nht3r3 njch1 njch1r3 njch2 njch2r3 njch3 njch3r3 njnj njnjr3 njr3 p1 p1l3 p1p1 p1p1r3 p1r3 p2 p2l3 p2r3 p3 p3l3 p3p3 p3r3 p4r3 r3cil r3r3 rh_halfr3 rhr3 rhrh rhrh_horiz_r3 s1 s1l3 s1r3 s1s1 s1th2 s1th2r3 shr3 t1r3 t1t1 t2r3 t3r3 t3t3 t3t4 t4r3 th1 th1l3 th1m1 th1m1r3 th1n1 th1n1r3 th1p4 th1p4r3 th1r3 th1s1 th1s1r3 th1th1 th1th1r3 th1th2 th1th2r3 th2r3 th3r3 th3th3 th3th4 th3th4r3 th4r3 v1 v1l3 v1r3 v1v1 y1cil y1r3 y1y1 z1 z1ch1 z1ch1r3 z1l3 z1r3 z1z1 zhcil zhr3 zhv1
- 1
-  SeqLookup: 0 "lig_zwj_cons_sub"
-EndFPST
-ChainSub2: coverage "calt_subscripts contextual 6" 0 0 0 1
  2 1 0
   Coverage: 3 ZWJ
   Coverage: 2 v2
@@ -383,7 +460,7 @@ ChainSub2: coverage "calt_subscripts contextual 6" 0 0 0 1
  1
   SeqLookup: 0 "lig_zwj_v_sub"
 EndFPST
-ChainSub2: coverage "calt_subscripts contextual 5" 0 0 0 1
+ChainSub2: coverage "calt_subscripts contextual 11" 0 0 0 1
  2 1 0
   Coverage: 3 ZWJ
   Coverage: 2 v2
@@ -391,7 +468,21 @@ ChainSub2: coverage "calt_subscripts contextual 5" 0 0 0 1
  1
   SeqLookup: 0 "lig_zwj_v_sub"
 EndFPST
-ChainSub2: coverage "calt_subscripts contextual 4" 0 0 0 1
+ChainSub2: coverage "calt_subscripts contextual 10" 0 0 0 1
+ 1 1 0
+  Coverage: 2 y2
+  BCoverage: 53 nhcil n1cil r3cil l3cil lhcil k1cil m1cil y1cil zhcil
+ 1
+  SeqLookup: 0 "to_y1_sub"
+EndFPST
+ChainSub2: coverage "calt_subscripts contextual 9" 0 0 0 1
+ 1 2 0
+  Coverage: 2 y2
+  BCoverage: 4 ZWNJ
+  BCoverage: 53 nhcil n1cil r3cil l3cil lhcil k1cil m1cil y1cil zhcil
+ 0
+EndFPST
+ChainSub2: coverage "calt_subscripts contextual 8" 0 0 0 1
  2 1 0
   Coverage: 3 ZWJ
   Coverage: 2 y2
@@ -399,13 +490,45 @@ ChainSub2: coverage "calt_subscripts contextual 4" 0 0 0 1
  1
   SeqLookup: 0 "lig_zwj_y_sub"
 EndFPST
-ChainSub2: coverage "calt_subscripts contextual 3" 0 0 0 1
+ChainSub2: coverage "calt_subscripts contextual 7" 0 0 0 1
  2 1 0
   Coverage: 3 ZWJ
   Coverage: 2 y2
   BCoverage: 1107 ch1 ch1ch1 ch1ch2 ch1r3 ch2 ch2r3 ch3 ch3ch3 ch3ch3r3 ch3nj ch3njr3 ch3r3 ch4 ch4r3 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r3 k1 k1cil k1k1 k1k1r3 k1l3 k1r3 k1sh k1shr3 k1th1 k1th1r3 k2 k2r3 k3 k3k3 k3l3 k3m1 k3m1r3 k3n1 k3n1r3 k3r3 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k4 k4r3 l3 l3ch1 l3cil l3k1 l3k3 l3l3 l3m1 l3p1 l3p2 l3p3 l3r3 l3th1 lh lhcil lhlh lhr3 m1 m1cil m1l3 m1m1 m1m1r3 m1p1 m1p1l3 m1p1r3 m1r3 n1 n1cil n1m1 n1m1r3 n1n1 n1n1r3 n1r3 n1rh n1th1 n1th1r3 n1th2 n1th2r3 n1th3 n1th3r3 n1th4 n1th4r3 n2 n2r3 ng ngk1 ngk1r3 ngng ngngr3 ngr3 nh nhcil nhm1 nhm1r3 nhnh nhr3 nht1 nht1r3 nht3 nht3r3 nj njch1 njch1r3 njch2 njch2r3 njch3 njch3r3 njnj njnjr3 njr3 p1 p1l3 p1p1 p1p1r3 p1r3 p2 p2l3 p2r3 p3 p3l3 p3p3 p3r3 p4 p4r3 r3 r3cil r3r3 rh rh_half rh_halfr3 rhr3 rhrh rhrh_horiz_r3 s1 s1l3 s1r3 s1s1 s1th2 s1th2r3 sh shr3 t1 t1r3 t1t1 t2 t2r3 t3 t3r3 t3t3 t3t4 t4 t4r3 th1 th1l3 th1m1 th1m1r3 th1n1 th1n1r3 th1p4 th1p4r3 th1r3 th1s1 th1s1r3 th1th1 th1th1r3 th1th2 th1th2r3 th2 th2r3 th3 th3r3 th3th3 th3th4 th3th4r3 th4 th4r3 v1 v1l3 v1r3 v1v1 y1cil y1r3 y1y1 z1 z1ch1 z1ch1r3 z1l3 z1r3 z1z1 zh zhcil zhr3 zhv1
  1
   SeqLookup: 0 "lig_zwj_y_sub"
+EndFPST
+ChainSub2: coverage "calt_subscripts contextual 6" 0 0 0 1
+ 2 0 0
+  Coverage: 2 r4
+  Coverage: 53 nhcil n1cil r3cil l3cil lhcil k1cil m1cil y1cil zhcil
+ 2
+  SeqLookup: 0 "to_null"
+  SeqLookup: 1 "ins_r3_sub_cil"
+EndFPST
+ChainSub2: coverage "calt_subscripts contextual 5" 0 0 0 1
+ 2 0 1
+  Coverage: 2 r4
+  Coverage: 53 nhcil n1cil r3cil l3cil lhcil k1cil m1cil y1cil zhcil
+  FCoverage: 4 ZWNJ
+ 0
+EndFPST
+ChainSub2: coverage "calt_subscripts contextual 4" 0 0 0 1
+ 2 0 2
+  Coverage: 2 r4
+  Coverage: 53 nhcil n1cil r3cil l3cil lhcil k1cil m1cil y1cil zhcil
+  FCoverage: 15 y2 v2 y2u1 y2u2
+  FCoverage: 4 ZWNJ
+ 0
+EndFPST
+ChainSub2: coverage "calt_subscripts contextual 3" 0 0 0 1
+ 2 0 3
+  Coverage: 2 r4
+  Coverage: 53 nhcil n1cil r3cil l3cil lhcil k1cil m1cil y1cil zhcil
+  FCoverage: 15 y2 v2 y2u1 y2u2
+  FCoverage: 15 y2 v2 y2u1 y2u2
+  FCoverage: 4 ZWNJ
+ 0
 EndFPST
 ChainSub2: coverage "calt_subscripts contextual 2" 0 0 0 1
  3 0 0
@@ -436,6 +559,89 @@ ChainSub2: coverage "calt_subscripts contextual 0" 0 0 0 1
  2
   SeqLookup: 0 "to_null"
   SeqLookup: 4 "to_r3_sub"
+EndFPST
+ChainSub2: coverage "calt_sub_vowel_clean contextual 10" 0 0 0 1
+ 1 3 1
+  Coverage: 3 ai1
+  BCoverage: 2 xx
+  BCoverage: 53 nhcil n1cil r3cil l3cil lhcil k1cil m1cil y1cil zhcil
+  BCoverage: 3 ai1
+  FCoverage: 126 k1 k2 k3 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th1 th2 th3 th4 n1 n2 p1 p2 p3 p4 m1 y1 r3 rh l3 lh zh v1 z1 sh s1 h1 rh_half
+ 1
+  SeqLookup: 0 "to_null"
+EndFPST
+ChainSub2: coverage "calt_sub_vowel_clean contextual 9" 0 0 0 1
+ 1 3 1
+  Coverage: 2 e2
+  BCoverage: 2 xx
+  BCoverage: 53 nhcil n1cil r3cil l3cil lhcil k1cil m1cil y1cil zhcil
+  BCoverage: 2 e2
+  FCoverage: 126 k1 k2 k3 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th1 th2 th3 th4 n1 n2 p1 p2 p3 p4 m1 y1 r3 rh l3 lh zh v1 z1 sh s1 h1 rh_half
+ 1
+  SeqLookup: 0 "to_null"
+EndFPST
+ChainSub2: coverage "calt_sub_vowel_clean contextual 8" 0 0 0 1
+ 1 3 1
+  Coverage: 2 e1
+  BCoverage: 2 xx
+  BCoverage: 53 nhcil n1cil r3cil l3cil lhcil k1cil m1cil y1cil zhcil
+  BCoverage: 2 e1
+  FCoverage: 126 k1 k2 k3 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th1 th2 th3 th4 n1 n2 p1 p2 p3 p4 m1 y1 r3 rh l3 lh zh v1 z1 sh s1 h1 rh_half
+ 1
+  SeqLookup: 0 "to_null"
+EndFPST
+ChainSub2: coverage "calt_sub_vowel_clean contextual 7" 0 0 0 1
+ 1 4 1
+  Coverage: 9 e1 e2 ai1
+  BCoverage: 2 xx
+  BCoverage: 4 ZWNJ
+  BCoverage: 53 nhcil n1cil r3cil l3cil lhcil k1cil m1cil y1cil zhcil
+  BCoverage: 9 e1 e2 ai1
+  FCoverage: 126 k1 k2 k3 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th1 th2 th3 th4 n1 n2 p1 p2 p3 p4 m1 y1 r3 rh l3 lh zh v1 z1 sh s1 h1 rh_half
+ 0
+EndFPST
+ChainSub2: coverage "calt_sub_vowel_clean contextual 6" 0 0 0 1
+ 1 4 1
+  Coverage: 9 e1 e2 ai1
+  BCoverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 53 nhcil n1cil r3cil l3cil lhcil k1cil m1cil y1cil zhcil
+  BCoverage: 9 e1 e2 ai1
+  FCoverage: 126 k1 k2 k3 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th1 th2 th3 th4 n1 n2 p1 p2 p3 p4 m1 y1 r3 rh l3 lh zh v1 z1 sh s1 h1 rh_half
+ 0
+EndFPST
+ChainSub2: coverage "calt_sub_vowel_clean contextual 5" 0 0 0 1
+ 1 4 1
+  Coverage: 3 ai1
+  BCoverage: 2 xx
+  BCoverage: 4 ZWNJ
+  BCoverage: 1110 ch1 ch1ch1 ch1ch2 ch1r3 ch2 ch2r3 ch3 ch3ch3 ch3ch3r3 ch3nj ch3njr3 ch3r3 ch4 ch4r3 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r3 k1 k1cil k1k1 k1k1r3 k1l3 k1r3 k1sh k1shr3 k1th1 k1th1r3 k2 k2r3 k3 k3k3 k3l3 k3m1 k3m1r3 k3n1 k3n1r3 k3r3 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k4 k4r3 l3 l3ch1 l3cil l3k1 l3k3 l3l3 l3m1 l3p1 l3p2 l3p3 l3r3 l3th1 lh lhcil lhlh lhr3 m1 m1cil m1l3 m1m1 m1m1r3 m1p1 m1p1l3 m1p1r3 m1r3 n1 n1cil n1m1 n1m1r3 n1n1 n1n1r3 n1r3 n1rh n1th1 n1th1r3 n1th2 n1th2r3 n1th3 n1th3r3 n1th4 n1th4r3 n2 n2r3 ng ngk1 ngk1r3 ngng ngngr3 ngr3 nh nhcil nhm1 nhm1r3 nhnh nhr3 nht1 nht1r3 nht3 nht3r3 nj njch1 njch1r3 njch2 njch2r3 njch3 njch3r3 njnj njnjr3 njr3 p1 p1l3 p1p1 p1p1r3 p1r3 p2 p2l3 p2r3 p3 p3l3 p3p3 p3r3 p4 p4r3 r3 r3cil r3r3 rh rh_half rh_halfr3 rhr3 rhrh rhrh_horiz_r3 s1 s1l3 s1r3 s1s1 s1th2 s1th2r3 sh shr3 t1 t1r3 t1t1 t2 t2r3 t3 t3r3 t3t3 t3t4 t4 t4r3 th1 th1l3 th1m1 th1m1r3 th1n1 th1n1r3 th1p4 th1p4r3 th1r3 th1s1 th1s1r3 th1th1 th1th1r3 th1th2 th1th2r3 th2 th2r3 th3 th3r3 th3th3 th3th4 th3th4r3 th4 th4r3 v1 v1l3 v1r3 v1v1 y1 y1cil y1r3 y1y1 z1 z1ch1 z1ch1r3 z1l3 z1r3 z1z1 zh zhcil zhr3 zhv1
+  BCoverage: 3 ai1
+  FCoverage: 2 l3
+ 1
+  SeqLookup: 0 "to_null"
+EndFPST
+ChainSub2: coverage "calt_sub_vowel_clean contextual 4" 0 0 0 1
+ 1 4 1
+  Coverage: 2 e2
+  BCoverage: 2 xx
+  BCoverage: 4 ZWNJ
+  BCoverage: 1110 ch1 ch1ch1 ch1ch2 ch1r3 ch2 ch2r3 ch3 ch3ch3 ch3ch3r3 ch3nj ch3njr3 ch3r3 ch4 ch4r3 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r3 k1 k1cil k1k1 k1k1r3 k1l3 k1r3 k1sh k1shr3 k1th1 k1th1r3 k2 k2r3 k3 k3k3 k3l3 k3m1 k3m1r3 k3n1 k3n1r3 k3r3 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k4 k4r3 l3 l3ch1 l3cil l3k1 l3k3 l3l3 l3m1 l3p1 l3p2 l3p3 l3r3 l3th1 lh lhcil lhlh lhr3 m1 m1cil m1l3 m1m1 m1m1r3 m1p1 m1p1l3 m1p1r3 m1r3 n1 n1cil n1m1 n1m1r3 n1n1 n1n1r3 n1r3 n1rh n1th1 n1th1r3 n1th2 n1th2r3 n1th3 n1th3r3 n1th4 n1th4r3 n2 n2r3 ng ngk1 ngk1r3 ngng ngngr3 ngr3 nh nhcil nhm1 nhm1r3 nhnh nhr3 nht1 nht1r3 nht3 nht3r3 nj njch1 njch1r3 njch2 njch2r3 njch3 njch3r3 njnj njnjr3 njr3 p1 p1l3 p1p1 p1p1r3 p1r3 p2 p2l3 p2r3 p3 p3l3 p3p3 p3r3 p4 p4r3 r3 r3cil r3r3 rh rh_half rh_halfr3 rhr3 rhrh rhrh_horiz_r3 s1 s1l3 s1r3 s1s1 s1th2 s1th2r3 sh shr3 t1 t1r3 t1t1 t2 t2r3 t3 t3r3 t3t3 t3t4 t4 t4r3 th1 th1l3 th1m1 th1m1r3 th1n1 th1n1r3 th1p4 th1p4r3 th1r3 th1s1 th1s1r3 th1th1 th1th1r3 th1th2 th1th2r3 th2 th2r3 th3 th3r3 th3th3 th3th4 th3th4r3 th4 th4r3 v1 v1l3 v1r3 v1v1 y1 y1cil y1r3 y1y1 z1 z1ch1 z1ch1r3 z1l3 z1r3 z1z1 zh zhcil zhr3 zhv1
+  BCoverage: 2 e2
+  FCoverage: 2 l3
+ 1
+  SeqLookup: 0 "to_null"
+EndFPST
+ChainSub2: coverage "calt_sub_vowel_clean contextual 3" 0 0 0 1
+ 1 4 1
+  Coverage: 2 e1
+  BCoverage: 2 xx
+  BCoverage: 4 ZWNJ
+  BCoverage: 1110 ch1 ch1ch1 ch1ch2 ch1r3 ch2 ch2r3 ch3 ch3ch3 ch3ch3r3 ch3nj ch3njr3 ch3r3 ch4 ch4r3 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r3 k1 k1cil k1k1 k1k1r3 k1l3 k1r3 k1sh k1shr3 k1th1 k1th1r3 k2 k2r3 k3 k3k3 k3l3 k3m1 k3m1r3 k3n1 k3n1r3 k3r3 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k4 k4r3 l3 l3ch1 l3cil l3k1 l3k3 l3l3 l3m1 l3p1 l3p2 l3p3 l3r3 l3th1 lh lhcil lhlh lhr3 m1 m1cil m1l3 m1m1 m1m1r3 m1p1 m1p1l3 m1p1r3 m1r3 n1 n1cil n1m1 n1m1r3 n1n1 n1n1r3 n1r3 n1rh n1th1 n1th1r3 n1th2 n1th2r3 n1th3 n1th3r3 n1th4 n1th4r3 n2 n2r3 ng ngk1 ngk1r3 ngng ngngr3 ngr3 nh nhcil nhm1 nhm1r3 nhnh nhr3 nht1 nht1r3 nht3 nht3r3 nj njch1 njch1r3 njch2 njch2r3 njch3 njch3r3 njnj njnjr3 njr3 p1 p1l3 p1p1 p1p1r3 p1r3 p2 p2l3 p2r3 p3 p3l3 p3p3 p3r3 p4 p4r3 r3 r3cil r3r3 rh rh_half rh_halfr3 rhr3 rhrh rhrh_horiz_r3 s1 s1l3 s1r3 s1s1 s1th2 s1th2r3 sh shr3 t1 t1r3 t1t1 t2 t2r3 t3 t3r3 t3t3 t3t4 t4 t4r3 th1 th1l3 th1m1 th1m1r3 th1n1 th1n1r3 th1p4 th1p4r3 th1r3 th1s1 th1s1r3 th1th1 th1th1r3 th1th2 th1th2r3 th2 th2r3 th3 th3r3 th3th3 th3th4 th3th4r3 th4 th4r3 v1 v1l3 v1r3 v1v1 y1 y1cil y1r3 y1y1 z1 z1ch1 z1ch1r3 z1l3 z1r3 z1z1 zh zhcil zhr3 zhv1
+  BCoverage: 2 e1
+  FCoverage: 2 l3
+ 1
+  SeqLookup: 0 "to_null"
 EndFPST
 ChainSub2: coverage "calt_sub_vowel_clean contextual 2" 0 0 0 1
  1 4 1
@@ -469,6 +675,81 @@ ChainSub2: coverage "calt_sub_vowel_clean contextual 0" 0 0 0 1
   FCoverage: 126 k1 k2 k3 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th1 th2 th3 th4 n1 n2 p1 p2 p3 p4 m1 y1 r3 rh l3 lh zh v1 z1 sh s1 h1 rh_half
  1
   SeqLookup: 0 "to_null"
+EndFPST
+ChainSub2: coverage "calt_sub_vowel_hoist contextual 10" 0 0 0 1
+ 1 0 3
+  Coverage: 53 nhcil n1cil r3cil l3cil lhcil k1cil m1cil y1cil zhcil
+  FCoverage: 2 xx
+  FCoverage: 3 ai1
+  FCoverage: 126 k1 k2 k3 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th1 th2 th3 th4 n1 n2 p1 p2 p3 p4 m1 y1 r3 rh l3 lh zh v1 z1 sh s1 h1 rh_half
+ 1
+  SeqLookup: 0 "ins_ai1_host"
+EndFPST
+ChainSub2: coverage "calt_sub_vowel_hoist contextual 9" 0 0 0 1
+ 1 0 3
+  Coverage: 53 nhcil n1cil r3cil l3cil lhcil k1cil m1cil y1cil zhcil
+  FCoverage: 2 xx
+  FCoverage: 2 e2
+  FCoverage: 126 k1 k2 k3 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th1 th2 th3 th4 n1 n2 p1 p2 p3 p4 m1 y1 r3 rh l3 lh zh v1 z1 sh s1 h1 rh_half
+ 1
+  SeqLookup: 0 "ins_e2_host"
+EndFPST
+ChainSub2: coverage "calt_sub_vowel_hoist contextual 8" 0 0 0 1
+ 1 0 3
+  Coverage: 53 nhcil n1cil r3cil l3cil lhcil k1cil m1cil y1cil zhcil
+  FCoverage: 2 xx
+  FCoverage: 2 e1
+  FCoverage: 126 k1 k2 k3 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th1 th2 th3 th4 n1 n2 p1 p2 p3 p4 m1 y1 r3 rh l3 lh zh v1 z1 sh s1 h1 rh_half
+ 1
+  SeqLookup: 0 "ins_e1_host"
+EndFPST
+ChainSub2: coverage "calt_sub_vowel_hoist contextual 7" 0 0 0 1
+ 1 0 4
+  Coverage: 53 nhcil n1cil r3cil l3cil lhcil k1cil m1cil y1cil zhcil
+  FCoverage: 4 ZWNJ
+  FCoverage: 2 xx
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 126 k1 k2 k3 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th1 th2 th3 th4 n1 n2 p1 p2 p3 p4 m1 y1 r3 rh l3 lh zh v1 z1 sh s1 h1 rh_half
+ 0
+EndFPST
+ChainSub2: coverage "calt_sub_vowel_hoist contextual 6" 0 0 0 1
+ 1 0 4
+  Coverage: 53 nhcil n1cil r3cil l3cil lhcil k1cil m1cil y1cil zhcil
+  FCoverage: 2 xx
+  FCoverage: 4 ZWNJ
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 126 k1 k2 k3 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th1 th2 th3 th4 n1 n2 p1 p2 p3 p4 m1 y1 r3 rh l3 lh zh v1 z1 sh s1 h1 rh_half
+ 0
+EndFPST
+ChainSub2: coverage "calt_sub_vowel_hoist contextual 5" 0 0 0 1
+ 1 0 4
+  Coverage: 1110 ch1 ch1ch1 ch1ch2 ch1r3 ch2 ch2r3 ch3 ch3ch3 ch3ch3r3 ch3nj ch3njr3 ch3r3 ch4 ch4r3 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r3 k1 k1cil k1k1 k1k1r3 k1l3 k1r3 k1sh k1shr3 k1th1 k1th1r3 k2 k2r3 k3 k3k3 k3l3 k3m1 k3m1r3 k3n1 k3n1r3 k3r3 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k4 k4r3 l3 l3ch1 l3cil l3k1 l3k3 l3l3 l3m1 l3p1 l3p2 l3p3 l3r3 l3th1 lh lhcil lhlh lhr3 m1 m1cil m1l3 m1m1 m1m1r3 m1p1 m1p1l3 m1p1r3 m1r3 n1 n1cil n1m1 n1m1r3 n1n1 n1n1r3 n1r3 n1rh n1th1 n1th1r3 n1th2 n1th2r3 n1th3 n1th3r3 n1th4 n1th4r3 n2 n2r3 ng ngk1 ngk1r3 ngng ngngr3 ngr3 nh nhcil nhm1 nhm1r3 nhnh nhr3 nht1 nht1r3 nht3 nht3r3 nj njch1 njch1r3 njch2 njch2r3 njch3 njch3r3 njnj njnjr3 njr3 p1 p1l3 p1p1 p1p1r3 p1r3 p2 p2l3 p2r3 p3 p3l3 p3p3 p3r3 p4 p4r3 r3 r3cil r3r3 rh rh_half rh_halfr3 rhr3 rhrh rhrh_horiz_r3 s1 s1l3 s1r3 s1s1 s1th2 s1th2r3 sh shr3 t1 t1r3 t1t1 t2 t2r3 t3 t3r3 t3t3 t3t4 t4 t4r3 th1 th1l3 th1m1 th1m1r3 th1n1 th1n1r3 th1p4 th1p4r3 th1r3 th1s1 th1s1r3 th1th1 th1th1r3 th1th2 th1th2r3 th2 th2r3 th3 th3r3 th3th3 th3th4 th3th4r3 th4 th4r3 v1 v1l3 v1r3 v1v1 y1 y1cil y1r3 y1y1 z1 z1ch1 z1ch1r3 z1l3 z1r3 z1z1 zh zhcil zhr3 zhv1
+  FCoverage: 4 ZWNJ
+  FCoverage: 2 xx
+  FCoverage: 3 ai1
+  FCoverage: 2 l3
+ 1
+  SeqLookup: 0 "ins_ai1_host"
+EndFPST
+ChainSub2: coverage "calt_sub_vowel_hoist contextual 4" 0 0 0 1
+ 1 0 4
+  Coverage: 1110 ch1 ch1ch1 ch1ch2 ch1r3 ch2 ch2r3 ch3 ch3ch3 ch3ch3r3 ch3nj ch3njr3 ch3r3 ch4 ch4r3 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r3 k1 k1cil k1k1 k1k1r3 k1l3 k1r3 k1sh k1shr3 k1th1 k1th1r3 k2 k2r3 k3 k3k3 k3l3 k3m1 k3m1r3 k3n1 k3n1r3 k3r3 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k4 k4r3 l3 l3ch1 l3cil l3k1 l3k3 l3l3 l3m1 l3p1 l3p2 l3p3 l3r3 l3th1 lh lhcil lhlh lhr3 m1 m1cil m1l3 m1m1 m1m1r3 m1p1 m1p1l3 m1p1r3 m1r3 n1 n1cil n1m1 n1m1r3 n1n1 n1n1r3 n1r3 n1rh n1th1 n1th1r3 n1th2 n1th2r3 n1th3 n1th3r3 n1th4 n1th4r3 n2 n2r3 ng ngk1 ngk1r3 ngng ngngr3 ngr3 nh nhcil nhm1 nhm1r3 nhnh nhr3 nht1 nht1r3 nht3 nht3r3 nj njch1 njch1r3 njch2 njch2r3 njch3 njch3r3 njnj njnjr3 njr3 p1 p1l3 p1p1 p1p1r3 p1r3 p2 p2l3 p2r3 p3 p3l3 p3p3 p3r3 p4 p4r3 r3 r3cil r3r3 rh rh_half rh_halfr3 rhr3 rhrh rhrh_horiz_r3 s1 s1l3 s1r3 s1s1 s1th2 s1th2r3 sh shr3 t1 t1r3 t1t1 t2 t2r3 t3 t3r3 t3t3 t3t4 t4 t4r3 th1 th1l3 th1m1 th1m1r3 th1n1 th1n1r3 th1p4 th1p4r3 th1r3 th1s1 th1s1r3 th1th1 th1th1r3 th1th2 th1th2r3 th2 th2r3 th3 th3r3 th3th3 th3th4 th3th4r3 th4 th4r3 v1 v1l3 v1r3 v1v1 y1 y1cil y1r3 y1y1 z1 z1ch1 z1ch1r3 z1l3 z1r3 z1z1 zh zhcil zhr3 zhv1
+  FCoverage: 4 ZWNJ
+  FCoverage: 2 xx
+  FCoverage: 2 e2
+  FCoverage: 2 l3
+ 1
+  SeqLookup: 0 "ins_e2_host"
+EndFPST
+ChainSub2: coverage "calt_sub_vowel_hoist contextual 3" 0 0 0 1
+ 1 0 4
+  Coverage: 1110 ch1 ch1ch1 ch1ch2 ch1r3 ch2 ch2r3 ch3 ch3ch3 ch3ch3r3 ch3nj ch3njr3 ch3r3 ch4 ch4r3 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r3 k1 k1cil k1k1 k1k1r3 k1l3 k1r3 k1sh k1shr3 k1th1 k1th1r3 k2 k2r3 k3 k3k3 k3l3 k3m1 k3m1r3 k3n1 k3n1r3 k3r3 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k4 k4r3 l3 l3ch1 l3cil l3k1 l3k3 l3l3 l3m1 l3p1 l3p2 l3p3 l3r3 l3th1 lh lhcil lhlh lhr3 m1 m1cil m1l3 m1m1 m1m1r3 m1p1 m1p1l3 m1p1r3 m1r3 n1 n1cil n1m1 n1m1r3 n1n1 n1n1r3 n1r3 n1rh n1th1 n1th1r3 n1th2 n1th2r3 n1th3 n1th3r3 n1th4 n1th4r3 n2 n2r3 ng ngk1 ngk1r3 ngng ngngr3 ngr3 nh nhcil nhm1 nhm1r3 nhnh nhr3 nht1 nht1r3 nht3 nht3r3 nj njch1 njch1r3 njch2 njch2r3 njch3 njch3r3 njnj njnjr3 njr3 p1 p1l3 p1p1 p1p1r3 p1r3 p2 p2l3 p2r3 p3 p3l3 p3p3 p3r3 p4 p4r3 r3 r3cil r3r3 rh rh_half rh_halfr3 rhr3 rhrh rhrh_horiz_r3 s1 s1l3 s1r3 s1s1 s1th2 s1th2r3 sh shr3 t1 t1r3 t1t1 t2 t2r3 t3 t3r3 t3t3 t3t4 t4 t4r3 th1 th1l3 th1m1 th1m1r3 th1n1 th1n1r3 th1p4 th1p4r3 th1r3 th1s1 th1s1r3 th1th1 th1th1r3 th1th2 th1th2r3 th2 th2r3 th3 th3r3 th3th3 th3th4 th3th4r3 th4 th4r3 v1 v1l3 v1r3 v1v1 y1 y1cil y1r3 y1y1 z1 z1ch1 z1ch1r3 z1l3 z1r3 z1z1 zh zhcil zhr3 zhv1
+  FCoverage: 4 ZWNJ
+  FCoverage: 2 xx
+  FCoverage: 2 e1
+  FCoverage: 2 l3
+ 1
+  SeqLookup: 0 "ins_e1_host"
 EndFPST
 ChainSub2: coverage "calt_sub_vowel_hoist contextual 2" 0 0 0 1
  1 0 4
@@ -632,10 +913,76 @@ ChainSub2: coverage "calt_t_old_ra_pre contextual 0" 0 0 0 1
   FCoverage: 8 ZWJ ZWNJ
  0
 EndFPST
-ChainSub2: coverage "psts_signs_ctx contextual 2" 0 0 0 1
+ChainSub2: coverage "psts_signs_ctx contextual 10" 0 0 0 1
  2 0 0
   Coverage: 611 ch1 ch1ch1 ch1r3 ch2 ch2r3 ch3 ch3ch3 ch4 ch4r3 h1 h1r3 k1 k1k1 k1k1r3 k1l3 k1r3 k1sh k1th1 k2 k2r3 k3 k3k3 k3l3 k3n1 k3r3 k4 l3 l3l3 l3r3 l3th1 lh lhlh lhr3 m1 m1m1 m1p1 m1p1r3 n1 n1m1 n1n1 n1r3 n1rh n1th1 n1th1r3 n1th2 n1th3 n1th3r3 n1th4 n2r3 ng ngk1 ngng ngr3 nh nhm1 nhnh nhr3 nht1 nht3 nj njch1 njch3 njnj njr3 p1 p1l3 p1p1 p1r3 p2 p2l3 p2r3 p3 p3l3 p3p3 p3r3 p4 p4r3 r3 r3r3 rh rh_halfr3 rhr3 rhrh s1 s1l3 s1r3 s1s1 s1th2 sh t1 t1r3 t1t1 t2 t2r3 t3 t3r3 t3t3 t4 th1 th1l3 th1m1 th1p4 th1r3 th1s1 th1th1 th1th2 th2 th2r3 th3 th3r3 th3th3 th3th4 th4 th4r3 v1 v1v1 y1 y1r3 y1y1 y2 z1 z1ch1 z1r3 z1z1 zh zhr3
   Coverage: 8 u1 u2 r1
+ 1
+  SeqLookup: 0 "psts_signs"
+EndFPST
+ChainSub2: coverage "psts_signs_ctx contextual 9" 0 0 0 1
+ 2 1 0
+  Coverage: 2 y2
+  Coverage: 5 u1 u2
+  BCoverage: 53 nhcil n1cil r3cil l3cil lhcil k1cil m1cil y1cil zhcil
+ 0
+EndFPST
+ChainSub2: coverage "psts_signs_ctx contextual 8" 0 0 0 1
+ 2 2 0
+  Coverage: 2 y2
+  Coverage: 5 u1 u2
+  BCoverage: 3 ZWJ
+  BCoverage: 15 y2 v2 y2u1 y2u2
+ 0
+EndFPST
+ChainSub2: coverage "psts_signs_ctx contextual 7" 0 0 0 1
+ 2 2 0
+  Coverage: 2 y2
+  Coverage: 5 u1 u2
+  BCoverage: 3 ZWJ
+  BCoverage: 1107 ch1 ch1ch1 ch1ch2 ch1r3 ch2 ch2r3 ch3 ch3ch3 ch3ch3r3 ch3nj ch3njr3 ch3r3 ch4 ch4r3 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r3 k1 k1cil k1k1 k1k1r3 k1l3 k1r3 k1sh k1shr3 k1th1 k1th1r3 k2 k2r3 k3 k3k3 k3l3 k3m1 k3m1r3 k3n1 k3n1r3 k3r3 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k4 k4r3 l3 l3ch1 l3cil l3k1 l3k3 l3l3 l3m1 l3p1 l3p2 l3p3 l3r3 l3th1 lh lhcil lhlh lhr3 m1 m1cil m1l3 m1m1 m1m1r3 m1p1 m1p1l3 m1p1r3 m1r3 n1 n1cil n1m1 n1m1r3 n1n1 n1n1r3 n1r3 n1rh n1th1 n1th1r3 n1th2 n1th2r3 n1th3 n1th3r3 n1th4 n1th4r3 n2 n2r3 ng ngk1 ngk1r3 ngng ngngr3 ngr3 nh nhcil nhm1 nhm1r3 nhnh nhr3 nht1 nht1r3 nht3 nht3r3 nj njch1 njch1r3 njch2 njch2r3 njch3 njch3r3 njnj njnjr3 njr3 p1 p1l3 p1p1 p1p1r3 p1r3 p2 p2l3 p2r3 p3 p3l3 p3p3 p3r3 p4 p4r3 r3 r3cil r3r3 rh rh_half rh_halfr3 rhr3 rhrh rhrh_horiz_r3 s1 s1l3 s1r3 s1s1 s1th2 s1th2r3 sh shr3 t1 t1r3 t1t1 t2 t2r3 t3 t3r3 t3t3 t3t4 t4 t4r3 th1 th1l3 th1m1 th1m1r3 th1n1 th1n1r3 th1p4 th1p4r3 th1r3 th1s1 th1s1r3 th1th1 th1th1r3 th1th2 th1th2r3 th2 th2r3 th3 th3r3 th3th3 th3th4 th3th4r3 th4 th4r3 v1 v1l3 v1r3 v1v1 y1cil y1r3 y1y1 z1 z1ch1 z1ch1r3 z1l3 z1r3 z1z1 zh zhcil zhr3 zhv1
+ 0
+EndFPST
+ChainSub2: coverage "psts_signs_ctx contextual 6" 0 0 0 1
+ 2 2 0
+  Coverage: 126 k1 k2 k3 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th1 th2 th3 th4 n1 n2 p1 p2 p3 p4 m1 y1 r3 rh l3 lh zh v1 z1 sh s1 h1 rh_half
+  Coverage: 8 u1 u2 r1
+  BCoverage: 2 xx
+  BCoverage: 53 nhcil n1cil r3cil l3cil lhcil k1cil m1cil y1cil zhcil
+ 0
+EndFPST
+ChainSub2: coverage "psts_signs_ctx contextual 5" 0 0 0 1
+ 2 2 0
+  Coverage: 2 l3
+  Coverage: 8 u1 u2 r1
+  BCoverage: 2 xx
+  BCoverage: 4 ZWNJ
+ 0
+EndFPST
+ChainSub2: coverage "psts_signs_ctx contextual 4" 0 0 0 1
+ 2 2 0
+  Coverage: 126 k1 k2 k3 k4 ng ch1 ch2 ch3 ch4 nj t1 t2 t3 t4 nh th1 th2 th3 th4 n1 n2 p1 p2 p3 p4 m1 y1 r3 rh l3 lh zh v1 z1 sh s1 h1 rh_half
+  Coverage: 8 u1 u2 r1
+  BCoverage: 2 xx
+  BCoverage: 3 ZWJ
+ 0
+EndFPST
+ChainSub2: coverage "psts_signs_ctx contextual 3" 0 0 0 1
+ 2 2 0
+  Coverage: 2 y2
+  Coverage: 5 u1 u2
+  BCoverage: 4 ZWNJ
+  BCoverage: 53 nhcil n1cil r3cil l3cil lhcil k1cil m1cil y1cil zhcil
+ 1
+  SeqLookup: 0 "psts_signs"
+EndFPST
+ChainSub2: coverage "psts_signs_ctx contextual 2" 0 0 0 1
+ 2 3 0
+  Coverage: 611 ch1 ch1ch1 ch1r3 ch2 ch2r3 ch3 ch3ch3 ch4 ch4r3 h1 h1r3 k1 k1k1 k1k1r3 k1l3 k1r3 k1sh k1th1 k2 k2r3 k3 k3k3 k3l3 k3n1 k3r3 k4 l3 l3l3 l3r3 l3th1 lh lhlh lhr3 m1 m1m1 m1p1 m1p1r3 n1 n1m1 n1n1 n1r3 n1rh n1th1 n1th1r3 n1th2 n1th3 n1th3r3 n1th4 n2r3 ng ngk1 ngng ngr3 nh nhm1 nhnh nhr3 nht1 nht3 nj njch1 njch3 njnj njr3 p1 p1l3 p1p1 p1r3 p2 p2l3 p2r3 p3 p3l3 p3p3 p3r3 p4 p4r3 r3 r3r3 rh rh_halfr3 rhr3 rhrh s1 s1l3 s1r3 s1s1 s1th2 sh t1 t1r3 t1t1 t2 t2r3 t3 t3r3 t3t3 t4 th1 th1l3 th1m1 th1p4 th1r3 th1s1 th1th1 th1th2 th2 th2r3 th3 th3r3 th3th3 th3th4 th4 th4r3 v1 v1v1 y1 y1r3 y1y1 y2 z1 z1ch1 z1r3 z1z1 zh zhr3
+  Coverage: 8 u1 u2 r1
+  BCoverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 53 nhcil n1cil r3cil l3cil lhcil k1cil m1cil y1cil zhcil
  1
   SeqLookup: 0 "psts_signs"
 EndFPST
@@ -6795,6 +7142,7 @@ Refer: 573 -1 N 1 0 0 1 464.449 0 2
 MultipleSubs2: "ins_ai1_host subtable" ai1 nhcil
 MultipleSubs2: "ins_e2_host subtable" e2 nhcil
 MultipleSubs2: "ins_e1_host subtable" e1 nhcil
+MultipleSubs2: "ins_r3_sub_cil subtable" nhcil r3.sub
 Ligature2: "akhn_cil subtable" nh xx ZWJ
 LCarets2: 2 0 0
 EndChar
@@ -6814,6 +7162,7 @@ Refer: 539 -1 N 1 0 0 1 8 0 2
 MultipleSubs2: "ins_ai1_host subtable" ai1 n1cil
 MultipleSubs2: "ins_e2_host subtable" e2 n1cil
 MultipleSubs2: "ins_e1_host subtable" e1 n1cil
+MultipleSubs2: "ins_r3_sub_cil subtable" n1cil r3.sub
 Ligature2: "akhn_cil subtable" n1 xx ZWJ
 LCarets2: 2 0 0
 EndChar
@@ -6833,6 +7182,7 @@ Refer: 532 -1 N 1 0 0 1 0 0 2
 MultipleSubs2: "ins_ai1_host subtable" ai1 r3cil
 MultipleSubs2: "ins_e2_host subtable" e2 r3cil
 MultipleSubs2: "ins_e1_host subtable" e1 r3cil
+MultipleSubs2: "ins_r3_sub_cil subtable" r3cil r3.sub
 Ligature2: "akhn_cil subtable" r3 xx ZWJ
 EndChar
 
@@ -6862,6 +7212,7 @@ Refer: 554 -1 N 1 0 0 1 40 0 2
 MultipleSubs2: "ins_ai1_host subtable" ai1 l3cil
 MultipleSubs2: "ins_e2_host subtable" e2 l3cil
 MultipleSubs2: "ins_e1_host subtable" e1 l3cil
+MultipleSubs2: "ins_r3_sub_cil subtable" l3cil r3.sub
 Ligature2: "akhn_cil subtable" l3 xx ZWJ
 LCarets2: 2 0 0
 EndChar
@@ -6881,6 +7232,7 @@ Refer: 547 -1 N 1 0 0 1 -3.00098 0 2
 MultipleSubs2: "ins_ai1_host subtable" ai1 lhcil
 MultipleSubs2: "ins_e2_host subtable" e2 lhcil
 MultipleSubs2: "ins_e1_host subtable" e1 lhcil
+MultipleSubs2: "ins_r3_sub_cil subtable" lhcil r3.sub
 Ligature2: "akhn_cil subtable" lh xx ZWJ
 LCarets2: 2 0 0
 EndChar
@@ -6963,6 +7315,7 @@ EndSplineSet
 MultipleSubs2: "ins_ai1_host subtable" ai1 k1cil
 MultipleSubs2: "ins_e2_host subtable" e2 k1cil
 MultipleSubs2: "ins_e1_host subtable" e1 k1cil
+MultipleSubs2: "ins_r3_sub_cil subtable" k1cil r3.sub
 Ligature2: "akhn_cil subtable" k1 xx ZWJ
 LCarets2: 2 0 0
 EndChar
@@ -13665,6 +14018,7 @@ EndSplineSet
 Ligature2: "lig_standalone_bare subtable" xx v1
 Ligature2: "lig_standalone_zwj subtable" ZWJ xx v1
 Substitution2: "to_v2_disc subtable" v2.disc
+Substitution2: "to_v1_sub subtable" v1.sub
 Ligature2: "pstf_mlym subtable" v1 xx
 Ligature2: "pstf_mlm2 subtable" xx v1
 LCarets2: 1 0
@@ -13683,7 +14037,6 @@ Fore
 Refer: 527 -1 S 1 0 0 1 629 36 2
 Refer: 126 3375 N 1 0 0 1 0 0 2
 Ligature2: "psts_signs subtable" y1 u1
-Ligature2: "akhn_2cons subtable" y1 u1
 LCarets2: 1 0
 EndChar
 
@@ -13700,7 +14053,6 @@ Fore
 Refer: 528 -1 S 1 0 0 1 652 31 2
 Refer: 126 3375 N 1 0 0 1 0 0 2
 Ligature2: "psts_signs subtable" y1 u2
-Ligature2: "akhn_2cons subtable" y1 u2
 LCarets2: 1 0
 EndChar
 
@@ -13784,6 +14136,7 @@ EndSplineSet
 Ligature2: "lig_standalone_bare subtable" xx y1
 Ligature2: "lig_standalone_zwj subtable" ZWJ xx y1
 Substitution2: "to_y2_disc subtable" y2.disc
+Substitution2: "to_y1_sub subtable" y1.sub
 Ligature2: "pstf_mlym subtable" y1 xx
 Ligature2: "pstf_mlm2 subtable" xx y1
 LCarets2: 1 0
@@ -17293,6 +17646,7 @@ EndSplineSet
 MultipleSubs2: "ins_ai1_host subtable" ai1 y1cil
 MultipleSubs2: "ins_e2_host subtable" e2 y1cil
 MultipleSubs2: "ins_e1_host subtable" e1 y1cil
+MultipleSubs2: "ins_r3_sub_cil subtable" y1cil r3.sub
 Ligature2: "akhn_cil subtable" y1 xx ZWJ
 EndChar
 
@@ -17346,6 +17700,7 @@ EndSplineSet
 MultipleSubs2: "ins_ai1_host subtable" ai1 zhcil
 MultipleSubs2: "ins_e2_host subtable" e2 zhcil
 MultipleSubs2: "ins_e1_host subtable" e1 zhcil
+MultipleSubs2: "ins_r3_sub_cil subtable" zhcil r3.sub
 Ligature2: "akhn_cil subtable" zh xx ZWJ
 EndChar
 
@@ -17720,6 +18075,7 @@ EndSplineSet
 MultipleSubs2: "ins_ai1_host subtable" ai1 m1cil
 MultipleSubs2: "ins_e2_host subtable" e2 m1cil
 MultipleSubs2: "ins_e1_host subtable" e1 m1cil
+MultipleSubs2: "ins_r3_sub_cil subtable" m1cil r3.sub
 Ligature2: "akhn_cil subtable" m1 xx ZWJ
 EndChar
 
@@ -23517,8 +23873,8 @@ SplineSet
  -216 -123 -216 -123 -239 -143 c 1
  -239 -146 l 2,31,32
 EndSplineSet
-Ligature2: "lig_zwj_l4_sub subtable" ZWJ xx l3
-Ligature2: "lig_zwj_l4_sub subtable" ZWJ xx nullmark l3
+Ligature2: "lig_zwnj_l4_sub subtable" ZWNJ xx l3
+Ligature2: "lig_zwnj_l4_sub subtable" ZWNJ xx nullmark l3
 EndChar
 
 StartChar: k1.sub
@@ -23582,8 +23938,10 @@ SplineSet
  302 -237 l 1
  302 -240 l 2,54,55
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark k1
+Ligature2: "lig_bare_cons_sub subtable" xx k1
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark k1
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx k1
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark k1
 EndChar
 
 StartChar: k2.sub
@@ -23640,8 +23998,10 @@ SplineSet
  -20 -239 l 2,53,54
  -20 -342 -20 -342 -124 -342 c 0,34,35
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark k2
+Ligature2: "lig_bare_cons_sub subtable" xx k2
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark k2
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx k2
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark k2
 EndChar
 
 StartChar: k3.sub
@@ -23688,8 +24048,10 @@ SplineSet
  105 0 l 1
  108 0 l 2,32,33
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark k3
+Ligature2: "lig_bare_cons_sub subtable" xx k3
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark k3
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx k3
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark k3
 EndChar
 
 StartChar: k4.sub
@@ -23745,8 +24107,10 @@ SplineSet
  287 0 l 1
  287 -304 l 1
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark k4
+Ligature2: "lig_bare_cons_sub subtable" xx k4
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark k4
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx k4
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark k4
 EndChar
 
 StartChar: ng.sub
@@ -23815,8 +24179,10 @@ SplineSet
  -56 -114 -56 -114 -56 -229 c 0,70,71
  -56 -343 -56 -343 -166 -343 c 0,53,54
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark ng
+Ligature2: "lig_bare_cons_sub subtable" xx ng
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark ng
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx ng
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark ng
 EndChar
 
 StartChar: ch1.sub
@@ -23859,8 +24225,10 @@ SplineSet
  178 0 l 1
  178 -304 l 1
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark ch1
+Ligature2: "lig_bare_cons_sub subtable" xx ch1
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark ch1
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx ch1
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark ch1
 EndChar
 
 StartChar: ch2.sub
@@ -23924,8 +24292,10 @@ SplineSet
  -279 -259 l 1,71,72
  -289 -239 -289 -239 -289 -212 c 0,41,42
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark ch2
+Ligature2: "lig_bare_cons_sub subtable" xx ch2
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark ch2
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx ch2
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark ch2
 EndChar
 
 StartChar: ch3.sub
@@ -23999,8 +24369,10 @@ SplineSet
  69 0 69 0 148 0 c 0,86,87
  266 0 266 0 266 -113 c 0,53,54
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark ch3
+Ligature2: "lig_bare_cons_sub subtable" xx ch3
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark ch3
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx ch3
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark ch3
 EndChar
 
 StartChar: ch4.sub
@@ -24080,8 +24452,10 @@ SplineSet
  -272 -186 l 1
  -272 -195 l 2,72,73
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark ch4
+Ligature2: "lig_bare_cons_sub subtable" xx ch4
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark ch4
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx ch4
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark ch4
 EndChar
 
 StartChar: nj.sub
@@ -24158,8 +24532,10 @@ SplineSet
  -158 -114 -158 -114 -158 -229 c 0,81,82
  -158 -343 -158 -343 -267 -343 c 0,64,65
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark nj
+Ligature2: "lig_bare_cons_sub subtable" xx nj
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark nj
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nj
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark nj
 EndChar
 
 StartChar: t1.sub
@@ -24194,8 +24570,10 @@ SplineSet
  152 -110 l 1,32,33
  80 -37 80 -37 -22 -37 c 0,0,1
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark t1
+Ligature2: "lig_bare_cons_sub subtable" xx t1
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark t1
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx t1
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark t1
 EndChar
 
 StartChar: t2.sub
@@ -24221,8 +24599,10 @@ SplineSet
  -123 -305 -123 -305 -14 -305 c 0,14,15
  95 -305 95 -305 95 -174 c 0,8,9
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark t2
+Ligature2: "lig_bare_cons_sub subtable" xx t2
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark t2
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx t2
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark t2
 EndChar
 
 StartChar: t3.sub
@@ -24277,8 +24657,10 @@ SplineSet
  140 0 l 1
  140 -194 l 2,39,40
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark t3
+Ligature2: "lig_bare_cons_sub subtable" xx t3
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark t3
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx t3
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark t3
 EndChar
 
 StartChar: t4.sub
@@ -24338,8 +24720,10 @@ SplineSet
  -38 -307 l 1
  -38 -343 l 1
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark t4
+Ligature2: "lig_bare_cons_sub subtable" xx t4
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark t4
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx t4
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark t4
 EndChar
 
 StartChar: nh.sub
@@ -24405,8 +24789,10 @@ SplineSet
  164 -193 l 1
  164 -141 l 2,53,54
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark nh
+Ligature2: "lig_bare_cons_sub subtable" xx nh
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark nh
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nh
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark nh
 EndChar
 
 StartChar: th1.sub
@@ -24471,8 +24857,10 @@ SplineSet
  -222 -186 l 1
  -222 -189 l 2,53,54
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark th1
+Ligature2: "lig_bare_cons_sub subtable" xx th1
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark th1
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx th1
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark th1
 EndChar
 
 StartChar: th2.sub
@@ -24507,8 +24895,10 @@ SplineSet
  -28 -155 l 2,18,19
  -28 -40 -28 -40 62 -40 c 0,13,14
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark th2
+Ligature2: "lig_bare_cons_sub subtable" xx th2
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark th2
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx th2
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark th2
 EndChar
 
 StartChar: th3.sub
@@ -24567,8 +24957,10 @@ SplineSet
  146 -157 146 -157 82 -175 c 1,57,58
  152 -193 152 -193 152 -261 c 0,29,30
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark th3
+Ligature2: "lig_bare_cons_sub subtable" xx th3
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark th3
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx th3
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark th3
 EndChar
 
 StartChar: th4.sub
@@ -24616,8 +25008,10 @@ SplineSet
  49 0 l 1
  49 -194 l 2,26,27
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark th4
+Ligature2: "lig_bare_cons_sub subtable" xx th4
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark th4
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx th4
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark th4
 EndChar
 
 StartChar: n1.sub
@@ -24665,8 +25059,10 @@ SplineSet
  -50 -342 l 1
  -50 -148 l 2,26,27
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark n1
+Ligature2: "lig_bare_cons_sub subtable" xx n1
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark n1
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx n1
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark n1
 EndChar
 
 StartChar: n2.sub
@@ -24720,8 +25116,10 @@ SplineSet
  -154 -176 -154 -176 -176 -176 c 2
  -176 -176 l 2,50,51
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark n2
+Ligature2: "lig_bare_cons_sub subtable" xx n2
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark n2
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx n2
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark n2
 EndChar
 
 StartChar: p1.sub
@@ -24761,8 +25159,10 @@ SplineSet
  238 -342 l 1
  -110 -342 l 1
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark p1
+Ligature2: "lig_bare_cons_sub subtable" xx p1
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark p1
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx p1
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark p1
 EndChar
 
 StartChar: p2.sub
@@ -24804,8 +25204,10 @@ SplineSet
  45 -155 l 2,33,34
  45 -40 45 -40 135 -40 c 0,28,29
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark p2
+Ligature2: "lig_bare_cons_sub subtable" xx p2
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark p2
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx p2
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark p2
 EndChar
 
 StartChar: p3.sub
@@ -24865,8 +25267,10 @@ SplineSet
  -108 -114 -108 -114 -108 -229 c 0,57,58
  -108 -343 -108 -343 -218 -343 c 0,40,41
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark p3
+Ligature2: "lig_bare_cons_sub subtable" xx p3
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark p3
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx p3
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark p3
 EndChar
 
 StartChar: p4.sub
@@ -24918,8 +25322,10 @@ SplineSet
  -42 -246 -42 -246 -42 -175 c 0,58,59
  -42 -107 -42 -107 22 -107 c 0,13,14
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark p4
+Ligature2: "lig_bare_cons_sub subtable" xx p4
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark p4
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx p4
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark p4
 EndChar
 
 StartChar: m1.sub
@@ -24955,8 +25361,10 @@ SplineSet
  -134 -304 l 1
  -98 -304 l 2,19,20
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark m1
+Ligature2: "lig_bare_cons_sub subtable" xx m1
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark m1
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx m1
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark m1
 EndChar
 
 StartChar: y1.sub
@@ -25004,8 +25412,10 @@ SplineSet
  -57 -219 -57 -219 17 -279 c 1,53,54
  86 -221 86 -221 86 -130 c 0,47,48
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark y1
+Ligature2: "lig_bare_cons_sub subtable" xx y1
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark y1
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx y1
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark y1
 Ligature2: "lig_zwj_y_sub subtable" ZWJ y2
 EndChar
 
@@ -25050,8 +25460,10 @@ SplineSet
  98 -151 98 -151 50 -151 c 0,39,40
  -20 -151 -20 -151 -20 -228 c 0,33,34
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark r3
+Ligature2: "lig_bare_cons_sub subtable" xx r3
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark r3
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx r3
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark r3
 EndChar
 
 StartChar: rh.sub
@@ -25088,8 +25500,10 @@ SplineSet
  164 -183 l 1
  164 -186 l 2,17,18
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark rh
+Ligature2: "lig_bare_cons_sub subtable" xx rh
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark rh
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx rh
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark rh
 EndChar
 
 StartChar: l3.sub
@@ -25128,8 +25542,10 @@ SplineSet
  217 -342 l 1
  -217 -342 l 1
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark l3
+Ligature2: "lig_bare_cons_sub subtable" xx l3
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark l3
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx l3
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark l3
 EndChar
 
 StartChar: lh.sub
@@ -25195,8 +25611,10 @@ SplineSet
  191 -380 l 1
  -133 -380 l 1
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark lh
+Ligature2: "lig_bare_cons_sub subtable" xx lh
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark lh
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx lh
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark lh
 EndChar
 
 StartChar: zh.sub
@@ -25237,8 +25655,10 @@ SplineSet
  186 0 186 0 186 -112 c 0,41,42
  186 -203 186 -203 104 -235 c 1,10,11
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark zh
+Ligature2: "lig_bare_cons_sub subtable" xx zh
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark zh
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx zh
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark zh
 EndChar
 
 StartChar: v1.sub
@@ -25282,8 +25702,10 @@ SplineSet
  104 -186 l 1
  104 -189 l 2,23,24
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark v1
+Ligature2: "lig_bare_cons_sub subtable" xx v1
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark v1
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx v1
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark v1
 Ligature2: "lig_zwj_v_sub subtable" ZWJ v2
 EndChar
 
@@ -25334,8 +25756,10 @@ SplineSet
  44 -36 l 2,51,52
  -47 -36 -47 -36 -47 -130 c 0,24,25
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark z1
+Ligature2: "lig_bare_cons_sub subtable" xx z1
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark z1
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx z1
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark z1
 EndChar
 
 StartChar: sh.sub
@@ -25402,8 +25826,10 @@ SplineSet
  190 -342 l 1
  -158 -342 l 1
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark sh
+Ligature2: "lig_bare_cons_sub subtable" xx sh
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark sh
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx sh
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark sh
 EndChar
 
 StartChar: s1.sub
@@ -25458,8 +25884,10 @@ SplineSet
  -140 -342 l 1
  -140 -148 l 2,39,40
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark s1
+Ligature2: "lig_bare_cons_sub subtable" xx s1
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark s1
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx s1
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark s1
 EndChar
 
 StartChar: h1.sub
@@ -25513,8 +25941,10 @@ SplineSet
  305 -183 l 1
  305 -186 l 2,40,41
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark h1
+Ligature2: "lig_bare_cons_sub subtable" xx h1
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark h1
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx h1
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark h1
 EndChar
 
 StartChar: rh_half.sub
@@ -25571,8 +26001,10 @@ SplineSet
  -76 -288 l 2,57,58
  -76 -298 -76 -298 -66 -298 c 2
 EndSplineSet
-Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark rh_half
+Ligature2: "lig_bare_cons_sub subtable" xx rh_half
+Ligature2: "lig_bare_cons_sub subtable" xx nullmark rh_half
 Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx rh_half
+Ligature2: "lig_zwj_cons_sub subtable" ZWJ xx nullmark rh_half
 EndChar
 
 StartChar: nullmark

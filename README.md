@@ -20,7 +20,7 @@ no external Python patches or network fetches are required.
 | `index.html` + `web/` | Live dynamic OpenType font guide & verifier web app |
 :                       : (GitHub Pages: https://cibu.github.io/sulekha/)     :
 | `Sulekha.sfd`         | Self-contained FontForge spline-font source (`812`  |
-:                       : glyphs, `44` GSUB and `8` GPOS lookups, OFL 1.1)    :
+:                       : glyphs, `48` GSUB and `8` GPOS lookups, OFL 1.1)    :
 | `build.sh`            | Thin offline wrapper exporting `fonts/Sulekha.ttf`  |
 :                       : via FontForge and compressing `fonts/Sulekha.woff2` :
 | `conjuncts.py`        | Generates Malayalam conjunct × `{, ◌്ര}` × `{◌ു,    |
@@ -43,9 +43,10 @@ published `fonts/Sulekha.ttf` directly in the browser:
     JavaScript, and renders that exact buffer through `FontFace`.
 *   Covers all `230` mapped characters (`118/118` Unicode 17.0 Malayalam plus
     `112` Latin, digits, and symbols), all `425` dynamically discovered
-    conjuncts and ligatures, joiner forms (all `38` subscripts, `38` `ല` forms,
-    legacy `ZWJ` chillus, disconnected/standalone signs, above-base mark
-    samples, and the `130`-row 4-way `+ ര [U+0D30]` matrix), a complete
+    conjuncts and ligatures, joiner forms (all `38` subscripts, `47` curled and
+    `47` full subscript `ല` forms across consonants and chillus, chillu
+    subscripts, legacy `ZWJ` chillus, disconnected/standalone signs, above-base
+    mark samples, and the `130`-row 4-way `+ ര [U+0D30]` matrix), a complete
     `0..812` `glyf` SVG glyph atlas with computed metrics, and a live free-text
     waterfall.
 *   Includes an `Open local .ttf` picker (and `?font=<url>` query hook) for
@@ -92,16 +93,29 @@ published `fonts/Sulekha.ttf` directly in the browser:
     *   Vertical `ഴ്വ` (`zhv1`) vs. connected `ഴ‍്വ` (`ഴ + ZWJ + ◌് + വ`).
     *   All 8 `ല` vertical stacks (`ല്ക`, `ല്ഗ`, `ല്ച`, `ല്ത`, `ല്പ`, `ല്ഫ`,
         `ല്ബ`, `ല്മ`) vs. horizontal `ല്‌ക` / `ല്‌മ` (`ZWNJ [U+200C]`).
-    *   Below-base `◌്ല` sign (`l4.sub`) centered cleanly under all 26
-        non-default bases (24 modern plus `ഩ [U+0D29]` and `ഺ [U+0D3A]`, e.g.,
-        `ള‍്ല`, `ര‍്ല`, `ണ‍്ല`, `ന‍്ല`).
+    *   Unified `ല [U+0D32]` shaping across all `38` consonants and all `9`
+        chillus:
+        *   `C + ◌് + ല`: curled `◌്ല` ligature on the `12` traditional bases
+            (`ക ഗ ത പ ഫ ബ മ ല വ ശ സ ഹ`), explicit chandrakkala on the other `26`
+            consonants (`കട്ലറ്റ്`, `ഹെഡ്ലൈൻ`), and full subscript `ല` on
+            chillus (`ൻ്ല`).
+        *   `X + ZWNJ [U+200C] + ◌് + ല`: curled below-base `◌്ല` (`l4.sub`)
+            centered directly beneath all `38` consonants, `9` chillus, and
+            conjuncts (e.g., `ള‌്ല`, `ര‌്ല`, `ത‌്ല`, `ൻ‌്ല`, with pre-base vowel
+            hoisting on `ള‌്ലെ`/`ൻ‌്ലെ`).
+        *   `X + ZWJ [U+200D] + ◌് + ല`: full untransformed subscript `ല`
+            directly beneath all `38` consonants, `9` chillus, and conjuncts
+            (`ത‍്ല`, `ള‍്ല`, `ൻ‍്ല`).
+        *   `X + ◌് + ZWNJ [U+200C] + ല`: explicit visible chandrakkala + full
+            `ല` (`ത്‌ല`, `ൻ്‌ല`).
     *   Full untransformed subscript stacking via `blwm` + `mkmk` for
-        `A + ZWJ + ◌് + B` and `CHILLU + ZWJ + ◌് + B` (including `ത‍്ല`,
-        `ത‍്പ`, `പ്പ‍്പ`, `ൽ‍്മ`, `ൻ‍്സ`, pre-base vowel hoisting for
-        `ത‍്പെ`/`ത‍്പൊ`, and 3-level stacks such as `ക‍്ര‍്യ`).
+        `A + ZWJ + ◌് + B`, `CHILLU + ZWJ + ◌് + B`, and bare `CHILLU + ◌് + B`
+        across all consonants (except standard `ൻ + ◌് + റ` → `ന്റ`, while
+        `ൻ + ZWJ + ◌് + റ` stacks subscript `റ`), including `ത‍്പ`, `പ്പ‍്പ`,
+        `ൽ്മ`/`ൽ‍്മ`, `ൻ്സ`/`ൻ‍്സ`, `ൻ്ര`/`ൻ‍്ര`, pre-base vowel hoisting for
+        `ത‍്പെ`/`ത‍്പൊ`/`ൻ്ലെ`, and 3-level stacks such as `ക‍്ര‍്യ` and `ള‌്ല‍്ര`.
     *   Disconnected signs via `ZWNJ [U+200C]` (`ക‌ു`, `ക‌ൂ`, `ക‌ൃ`, `ക‌ൄ`,
-        `ക‌്യ`, `ക‌്വ`, `ത‌്ല`, `ൻ‌്ല`) plus standalone signs (`◌്ര`, `◌്യ`,
-        `◌്വ`, `◌്ല`).
+        `ക‌്യ`, `ക‌്വ`) plus standalone signs (`◌്ര`, `◌്യ`, `◌്വ`, `◌്ല`).
     *   Old horizontal `ററ` enclosed in connected `◌്ര` (`റ‍റ്ര`, including
         `റ‍റ്രെ`/`റ‍റ്രൊ`/`റ‍റ്രു`/`റ‍റ്രൂ`).
 
@@ -131,7 +145,7 @@ Pass `./build.sh --install` to also copy `fonts/Sulekha.ttf` into
 Inspect shaping with HarfBuzz:
 
 ```bash
-hb-shape fonts/Sulekha.ttf "കു ക‌ു ഛ്രു ഛ്രൂ ന്ര ന‍്ര ന‌്ര ഴ്വ ള‍്ല ല്ക ല്‌ക റ‍റ്ര ഭാൎയ്യ"
+hb-shape fonts/Sulekha.ttf "കു ക‌ു ക്യു ന്യൂ ഛ്രു ഛ്രൂ ന്ര ന‍്ര ന‌്ര ഴ്വ ള‌്ല ള‍്ല ൻ്ല ല്ക ല്‌ക റ‍റ്ര ഭാൎയ്യ"
 hb-view --font-size 120 fonts/Sulekha.ttf "ന്ര ന‍്ര ന‌്ര ന്‌ര ൻര ൻ‍്ര ൻ‌്ര" | display
 ```
 

@@ -20,7 +20,7 @@ test('SFNT binary metadata and table counts match Sulekha.ttf', () => {
   assert.equal(font.head.unitsPerEm, 1024);
   assert.equal(font.numGlyphs, 813);
   assert.equal(font.cmap.cpToGid.size, 230);
-  assert.equal(font.gsub.lookups.length, 44);
+  assert.equal(font.gsub.lookups.length, 48);
   assert.equal(font.gpos.lookups.length, 8);
   assert.match(font.sha256, /^[0-9a-f]{64}$/);
   assert.ok(font.head.modified.endsWith('Z'));
@@ -45,10 +45,11 @@ test('mlm2 GSUB DAG inversion decodes multi-hop ligatures cleanly without legacy
   assert.equal(byName.get('r4').seq, '\u0D4D\u0D30'); // mlm2 order (VIRAMA + RA), never reversed RA + VIRAMA
 });
 
-test('Joiner datasets cover all 38 subscripts, 38 LA forms, 8 LA ZWNJ overrides, 9 legacy chillus, and 130 RA rows', () => {
-  assert.equal(data.summary.nonPlainLaCount, 26);
+test('Joiner datasets cover all 38 subscripts, 47 curled & full LA forms, 8 LA ZWNJ overrides, 9 legacy chillus, and 130 RA rows', () => {
+  assert.equal(data.summary.laBelowCount, 47);
   assert.equal(data.joiners.subscriptsAll.length, 38);
-  assert.equal(data.joiners.laSubAll.length, 38);
+  assert.equal(data.joiners.laBelowAll.length, 47);
+  assert.equal(data.joiners.laSubAll.length, 47);
   assert.equal(data.joiners.laZwnj.length, 8);
   assert.equal(data.joiners.legacyChillus.length, 9);
   assert.equal(data.joiners.abvmSamples.length, 10);

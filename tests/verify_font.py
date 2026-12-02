@@ -89,7 +89,72 @@ def main():
         assert "r4.disc" in g3 and base_g in g3, f"Way 3 failed for {seq}: {g3}"
     print(f"[PASS] 4-way Ligated Conjunct + RA: {len(ligs)}/{len(ligs)} intact & distinct")
 
-    # 6. Public-repo hygiene check (zero external CDN URLs or internal terms)
+    # 6. Unified LA forms (38 consonants + 9 chillus) & CHILLU + VIRAMA + C (9 x 38)
+    la = "\u0d32"
+    ya = "\u0d2f"
+    rra = "\u0d31"
+    trad12 = set("കഗതപഫബമലവശസഹ")
+    chillus = ["ൺ", "ൻ", "ർ", "ൽ", "ൾ", "ൿ", "ൔ", "ൕ", "ൖ"]
+
+    la_q = [x for c in consonants for x in (c + V + la, c + ZWNJ + V + la, c + ZWJ + V + la, c + V + ZWNJ + la)]
+    la_g = shape_batch(la_q)
+    for i, c in enumerate(consonants):
+        g1, g2, g3, g4 = la_g[4 * i : 4 * i + 4]
+        if c in trad12:
+            assert len(g1) == 1 and g1[0].endswith("l3"), f"Traditional LA broken for {c}: {g1}"
+        else:
+            assert g1[-2:] == ["xx", "l3"], f"Non-traditional plain LA not explicit virama for {c}: {g1}"
+        assert len(g2) == 2 and g2[-1] == "l4.sub", f"ZWNJ+V+LA not l4.sub for {c}: {g2}"
+        assert len(g3) == 2 and g3[-1] == "l3.sub", f"ZWJ+V+LA not l3.sub for {c}: {g3}"
+        assert g4[-3:] == ["xx", "space", "l3"], f"V+ZWNJ+LA not explicit virama for {c}: {g4}"
+
+    ch_q = []
+    ch_meta = []
+    for ch in chillus:
+        for c in consonants:
+            ch_q.extend([ch + V + c, ch + ZWJ + V + c, ch + V + ZWNJ + c])
+            ch_meta.append((ch, c))
+        ch_q.append(ch + ZWNJ + V + la)
+        ch_meta.append((ch, "ZWNJ_LA"))
+    ch_g = shape_batch(ch_q)
+    idx = 0
+    for item in ch_meta:
+        if item[1] == "ZWNJ_LA":
+            g = ch_g[idx]
+            idx += 1
+            assert len(g) == 2 and g[-1] == "l4.sub", f"CHILLU+ZWNJ+V+LA not l4.sub for {item[0]}: {g}"
+            continue
+        ch, c = item
+        gb, gz, gn = ch_g[idx : idx + 3]
+        idx += 3
+        if ch == "ൻ" and c == rra:
+            assert gb == ["n1rh"], f"Standard NTA ൻ്റ broken: {gb}"
+            assert gz[-1].endswith(".sub"), f"ൻ+ZWJ+V+റ failed: {gz}"
+        else:
+            gb_c = [t for t in gb if t != "nullmark"]
+            gz_c = [t for t in gz if t != "nullmark"]
+            assert gb_c == gz_c and gb_c[-1].endswith(".sub"), f"{ch}+V+{c} mismatch: {gb} vs {gz}"
+        assert "xx" in gn and "space" in gn, f"{ch}+V+ZWNJ+{c} not explicit virama: {gn}"
+
+    # Vowel hoisting, y2u1/y2u2, and key real-word regressions
+    reg_cases = [
+        ("ള" + ZWNJ + V + la + "\u0d46", ["e1", "lh", "l4.sub"]),
+        ("ള" + ZWNJ + V + la + "\u0d41", ["lh", "l4.sub", "u1"]),
+        ("ൻ" + ZWNJ + V + la + "\u0d46", ["e1", "n1cil", "l4.sub"]),
+        ("ൻ" + V + la + "\u0d46", ["e1", "n1cil", "l3.sub"]),
+        ("ൻ" + V + ZWNJ + la + "\u0d46", ["n1cil", "xx", "space", "e1", "l3"]),
+        ("ൻ" + V + ZWNJ + la + "\u0d41", ["n1cil", "xx", "space", "l3u1"]),
+        ("ൻ" + ZWNJ + V + ya, ["n1cil", "space", "y2.disc"]),
+        ("ക" + V + ya + "\u0d41", ["k1", "y2u1"]),
+        ("ന" + V + ya + "\u0d42", ["n1", "y2u2"]),
+        ("എൻ" + V + "റെ", ["ml_e", "e1", "n1rh"]),
+    ]
+    reg_g = shape_batch([s for s, _ in reg_cases])
+    for (s, exp), got in zip(reg_cases, reg_g):
+        assert got == exp, f"Shaping regression for {s!r}: got {got}, expected {exp}"
+    print(f"[PASS] Unified LA (38+9), CHILLU+V+C (9x38), vowel hoisting, and y2u1/y2u2 regressions")
+
+    # 7. Public-repo hygiene check (zero external CDN URLs or internal terms)
     bad_re = re.compile(
         r"fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|unpkg\.com|"
         r"glinux|citc|piper|critique|cl/[0-9]|experimental/users|corp\.google|antigravity|jetski",

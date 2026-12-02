@@ -609,8 +609,9 @@
       var j = d.joiners;
       var body = [
         renderJoinerSection('Subscript consonants (ക + ZWJ + ◌് + C)', j.subscriptsAll, q, 'is-lig'),
-        renderJoinerSection('Below-base & subscript ല (X + ZWJ + ◌് + ല)', j.laSubAll, q, 'is-lig'),
-        renderJoinerSection('Subscripts, vowel hoisting & 3-level stacks', j.zwjCases, q, 'is-tall-grid'),
+        renderJoinerSection('Below-base curled ല (X + ZWNJ + ◌് + ല)', j.laBelowAll, q, 'is-lig'),
+        renderJoinerSection('Full subscript ല (X + ZWJ + ◌് + ല)', j.laSubAll, q, 'is-lig'),
+        renderJoinerSection('Chillu subscripts, vowel hoisting & 3-level stacks', j.zwjCases, q, 'is-tall-grid'),
         renderJoinerSection('Legacy ZWJ chillus', j.legacyChillus, q, 'is-lig'),
         renderJoinerSection('Horizontal ല (ZWNJ)', j.laZwnj, q, 'is-lig'),
         renderJoinerSection('റ‍റ്ര with vowel signs', j.rhrhVowels, q, 'is-lig'),

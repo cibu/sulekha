@@ -1196,7 +1196,7 @@
             var lastComp = lrule.components[lrule.components.length - 1];
             var baseSeq = gidToSeq.get(lastComp);
             if (ltgt === l4SubGid) {
-              caltMeta.subMarkExampleSeq.set(ltgt, '\u0D33\u200D\u0D4D\u0D32'); // ള‍്ല
+              caltMeta.subMarkExampleSeq.set(ltgt, '\u0D33\u200C\u0D4D\u0D32'); // ള‌്ല
             } else if (baseSeq && !caltMeta.subMarkExampleSeq.has(ltgt)) {
               // For y2/v2, map back to YA/VA
               var compStr = baseSeq;

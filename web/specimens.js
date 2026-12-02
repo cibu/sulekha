@@ -321,18 +321,31 @@
       };
     });
 
-    // Unified 38-consonant X + ZWJ + ◌് + ല list (count non-plain bases for metadata)
-    var nonPlainLaSet = new Set(analysis.caltMeta.nonPlainLaBaseGids);
-    var nonPlainLaCount = 0;
-    var laSubAll = mappedConsonants.map(function (c) {
-      if (nonPlainLaSet.has(c.gid)) nonPlainLaCount++;
+    // Collect mapped chillus for unified LA & chillu subscript showcases
+    var mappedChillus = (mlByGroup.chillus || []).filter(function (c) { return c.present; });
+    var laHostItems = mappedConsonants.concat(mappedChillus);
+
+    // Unified 47-tile (38 consonants + 9 chillus) curled below-base ല (X + ZWNJ + ◌് + ല)
+    var laBelowAll = laHostItems.map(function (c) {
+      var seq = c.char + ZWNJ + V + LA;
+      return {
+        id: 'labelow-' + c.hex,
+        label: c.char + ' + ◌്ല',
+        seq: seq,
+        present: seqHasAllCmap(seq, cpToGid),
+        note: c.char + ' + ZWNJ + ◌് + ല (curled below-base ◌്ല)'
+      };
+    });
+
+    // Unified 47-tile (38 consonants + 9 chillus) full subscript ല (X + ZWJ + ◌് + ല)
+    var laSubAll = laHostItems.map(function (c) {
       var seq = c.char + ZWJ + V + LA;
       return {
         id: 'lasub-' + c.hex,
         label: c.char + ' + ല',
         seq: seq,
         present: seqHasAllCmap(seq, cpToGid),
-        note: c.char + ' + ZWJ + ◌് + ല'
+        note: c.char + ' + ZWJ + ◌് + ല (full subscript ല)'
       };
     });
 
@@ -352,19 +365,27 @@
       }
     });
 
-    // Subscripts, vowel hoisting, and 3-level stacks (deduplicated: vertical ഴ്വ lives in Ligatures)
+    // Chillu subscripts, vowel hoisting, and 3-level stacks (deduplicated: vertical ഴ്വ lives in Ligatures)
     var zwjCases = [
       { seq: '\u0D34\u200D\u0D4D\u0D35', note: 'Connected ഴ + ZWJ + ◌് + വ' },
       { seq: '\u0D24\u200D\u0D4D\u0D2A', note: 'Subscript പ under ത' },
       { seq: '\u0D2A\u0D4D\u0D2A\u200D\u0D4D\u0D2A', note: 'Subscript പ under conjunct പ്പ' },
-      { seq: '\u0D7D\u200D\u0D4D\u0D2E', note: 'Subscript മ under chillu ൽ' },
-      { seq: '\u0D7B\u200D\u0D4D\u0D38', note: 'Subscript സ under chillu ൻ' },
+      { seq: '\u0D7B\u0D4D\u0D32', note: 'Chillu ൻ + ◌് + ല (bare full subscript)' },
+      { seq: '\u0D7B\u0D4D\u0D30', note: 'Chillu ൻ + ◌് + ര (bare full subscript)' },
+      { seq: '\u0D7B\u0D4D\u0D2F', note: 'Chillu ൻ + ◌് + യ (bare full subscript)' },
+      { seq: '\u0D7B\u0D4D\u0D35', note: 'Chillu ൻ + ◌് + വ (bare full subscript)' },
+      { seq: '\u0D7D\u0D4D\u0D2E', note: 'Chillu ൽ + ◌് + മ (bare full subscript)' },
+      { seq: '\u0D7B\u0D4D\u0D38', note: 'Chillu ൻ + ◌് + സ (bare full subscript)' },
+      { seq: '\u0D7D\u200D\u0D4D\u0D2E', note: 'Chillu ൽ + ZWJ + ◌് + മ' },
+      { seq: '\u0D7B\u200D\u0D4D\u0D38', note: 'Chillu ൻ + ZWJ + ◌് + സ' },
       { seq: '\u0D24\u200D\u0D4D\u0D2A\u0D46', note: 'Pre-base vowel ◌െ hoisted before host ത' },
       { seq: '\u0D24\u200D\u0D4D\u0D2A\u0D4A', note: 'Two-part vowel ◌ൊ split around host ത' },
+      { seq: '\u0D33\u200C\u0D4D\u0D32\u0D46', note: 'Pre-base vowel ◌െ hoisted over below-base ◌്ല' },
+      { seq: '\u0D7B\u0D4D\u0D32\u0D46', note: 'Pre-base vowel ◌െ hoisted over chillu subscript' },
       { seq: '\u0D15\u200D\u0D4D\u0D30\u200D\u0D4D\u0D2F', note: '3-level subscript stack', tallStack: true },
       { seq: '\u0D15\u200D\u0D4D\u0D2A\u200D\u0D4D\u0D30', note: '3-level subscript stack', tallStack: true },
       { seq: '\u0D15\u200D\u0D4D\u0D32\u200D\u0D4D\u0D30', note: '3-level subscript stack', tallStack: true },
-      { seq: '\u0D33\u200D\u0D4D\u0D32\u200D\u0D4D\u0D30', note: '3-level subscript stack', tallStack: true }
+      { seq: '\u0D33\u200C\u0D4D\u0D32\u200D\u0D4D\u0D30', note: '3-level stack below curled ◌്ല', tallStack: true }
     ].map(function (x) {
       return {
         seq: x.seq,
@@ -389,7 +410,7 @@
       return { seq: r.seq, note: r.note, present: seqHasAllCmap(r.seq, cpToGid) };
     });
 
-    // Unique ZWNJ disconnected and standalone signs (drops duplicates in matrix Way 3 & Ligatures)
+    // Unique ZWNJ disconnected and standalone signs (drops duplicates in matrix Way 3, Below-base LA & Ligatures)
     var disconnectedAndStandalone = [
       { seq: '\u0D15\u200C\u0D41', note: 'Disconnected ◌ു [U+0D41]' },
       { seq: '\u0D15\u200C\u0D42', note: 'Disconnected ◌ൂ [U+0D42]' },
@@ -397,8 +418,6 @@
       { seq: '\u0D15\u200C\u0D44', note: 'Disconnected ◌ൄ [U+0D44]' },
       { seq: '\u0D15\u200C\u0D4D\u0D2F', note: 'Disconnected post-base ◌്യ' },
       { seq: '\u0D15\u200C\u0D4D\u0D35', note: 'Disconnected post-base ◌്വ' },
-      { seq: '\u0D24\u200C\u0D4D\u0D32', note: 'Disconnected below-base ◌്ല' },
-      { seq: '\u0D7B\u200C\u0D4D\u0D32', note: 'Chillu + disconnected ◌്ല' },
       { seq: '\u0D4D\u0D32', note: 'Standalone ◌്ല sign' },
       { seq: '\u200D\u0D4D\u0D30', note: 'Standalone ZWJ + ◌്ര sign' },
       { seq: '\u200D\u0D4D\u0D32', note: 'Standalone ZWJ + ◌്ല sign' }
@@ -610,7 +629,7 @@
         legacyChilluCount: legacyChillus.length,
         gsubLookups: font.gsub ? font.gsub.lookups.length : 0,
         gposLookups: font.gpos ? font.gpos.lookups.length : 0,
-        nonPlainLaCount: nonPlainLaCount,
+        laBelowCount: laBelowAll.length,
         orphanCount: glyphRoleCounts.orphan
       },
       malayalamGroups: malayalamGroups,
@@ -619,6 +638,7 @@
       ligSeqToRec: ligSeqToRec,
       joiners: {
         subscriptsAll: subscriptsAll,
+        laBelowAll: laBelowAll,
         laSubAll: laSubAll,
         zwjCases: zwjCases,
         legacyChillus: legacyChillus,
