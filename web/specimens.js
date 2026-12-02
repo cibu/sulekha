@@ -367,7 +367,10 @@
 
     // Chillu subscripts, vowel hoisting, and 3-level stacks (deduplicated: vertical ഴ്വ lives in Ligatures)
     var zwjCases = [
-      { seq: '\u0D34\u200D\u0D4D\u0D35', note: 'Connected ഴ + ZWJ + ◌് + വ' },
+      { seq: '\u0D34\u200D\u0D4D\u0D35', note: 'Subscript വ under ഴ (zh_va)' },
+      { seq: '\u0D32\u200D\u0D4D\u0D35', note: 'Subscript വ under ല (l_va)' },
+      { seq: '\u0D35\u200D\u0D4D\u0D35', note: 'Subscript വ under വ (v_va)' },
+      { seq: '\u0D2F\u200D\u0D4D\u0D2F', note: 'Subscript യ under യ (y_ya)' },
       { seq: '\u0D24\u200D\u0D4D\u0D2A', note: 'Subscript പ under ത' },
       { seq: '\u0D2A\u0D4D\u0D2A\u200D\u0D4D\u0D2A', note: 'Subscript പ under conjunct പ്പ' },
       { seq: '\u0D7B\u0D4D\u0D32', note: 'Chillu ൻ + ◌് + ല (bare full subscript)' },

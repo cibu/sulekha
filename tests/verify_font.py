@@ -136,7 +136,17 @@ def main():
             assert gb_c == gz_c and gb_c[-1].endswith(".sub"), f"{ch}+V+{c} mismatch: {gb} vs {gz}"
         assert "xx" in gn and "space" in gn, f"{ch}+V+ZWNJ+{c} not explicit virama: {gn}"
 
-    # Vowel hoisting, y2u1/y2u2, and key real-word regressions
+    # Vowel hoisting, y2u1/y2u2, uniform 38/38 ZWJ subscripts on VA & YA, and key real-word regressions
+    va = "\u0d35"
+    vy_q = [x for c in consonants for x in (c + ZWJ + V + va, c + ZWNJ + V + va, c + ZWJ + V + ya, c + ZWNJ + V + ya)]
+    vy_g = shape_batch(vy_q)
+    for i, c in enumerate(consonants):
+        gv_sub, gv_disc, gy_sub, gy_disc = vy_g[4 * i : 4 * i + 4]
+        assert len(gv_sub) == 2 and gv_sub[-1] == "v1.sub", f"ZWJ+V+VA not v1.sub for {c}: {gv_sub}"
+        assert gv_disc[-1] == "v2.disc", f"ZWNJ+V+VA not v2.disc for {c}: {gv_disc}"
+        assert len(gy_sub) == 2 and gy_sub[-1] == "y1.sub", f"ZWJ+V+YA not y1.sub for {c}: {gy_sub}"
+        assert gy_disc[-1] == "y2.disc", f"ZWNJ+V+YA not y2.disc for {c}: {gy_disc}"
+
     reg_cases = [
         ("ള" + ZWNJ + V + la + "\u0d46", ["e1", "lh", "l4.sub"]),
         ("ള" + ZWNJ + V + la + "\u0d41", ["lh", "l4.sub", "u1"]),
@@ -147,6 +157,9 @@ def main():
         ("ൻ" + ZWNJ + V + ya, ["n1cil", "space", "y2.disc"]),
         ("ക" + V + ya + "\u0d41", ["k1", "y2u1"]),
         ("ന" + V + ya + "\u0d42", ["n1", "y2u2"]),
+        ("യ" + ZWJ + V + ya + "\u0d41", ["y1", "y1.sub", "u1"]),
+        ("ഴ" + ZWJ + V + va + "\u0d46", ["e1", "zh", "v1.sub"]),
+        ("ല" + ZWJ + V + va + "\u0d46", ["e1", "l3", "v1.sub"]),
         ("എൻ" + V + "റെ", ["ml_e", "e1", "n1rh"]),
     ]
     reg_g = shape_batch([s for s, _ in reg_cases])

@@ -90,7 +90,7 @@ published `fonts/Sulekha.ttf` directly in the browser:
     4.  `X + ◌് + ZWNJ [U+200C] + ര`: explicit visible chandrakkala `◌്` on `X`
         followed by full `ര` (`ക്‌ര`, `ന്‌ര`, `ക്ഷ്‌ര`, `ൻ്റ്‌ര`, `സ്ക്‌ര`).
 *   **Additional Mozhi 2 glyph shaping extensions**:
-    *   Vertical `ഴ്വ` (`zhv1`) vs. connected `ഴ‍്വ` (`ഴ + ZWJ + ◌് + വ`).
+    *   Vertical `ഴ്വ` (`zhv1`) vs. disconnected post-base `ഴ‌്വ` (`ഴ + ZWNJ + ◌് + വ`) vs. full subscript `ഴ‍്വ` (`ഴ + ZWJ + ◌് + വ`); same uniform 3-way split on `വ്വ`/`വ‌്വ`/`വ‍്വ` and `യ്യ`/`യ‌്യ`/`യ‍്യ`.
     *   All 8 `ല` vertical stacks (`ല്ക`, `ല്ഗ`, `ല്ച`, `ല്ത`, `ല്പ`, `ല്ഫ`,
         `ല്ബ`, `ല്മ`) vs. horizontal `ല്‌ക` / `ല്‌മ` (`ZWNJ [U+200C]`).
     *   Unified `ല [U+0D32]` shaping across all `38` consonants and all `9`
