@@ -439,8 +439,9 @@
       { seq: '\u0D23\u0D4D\u200D', note: 'Disallowed legacy chillu ണ + ◌് + ZWJ (shows ZWJ box)' },
       { seq: '\u0D15\u0D4D\u200D', note: 'Disallowed legacy chillu ക + ◌് + ZWJ (shows ZWJ box)' },
       { seq: '\u0D06\u0D23\u0D4D\u200C', note: 'Spurious word-final ZWNJ on ആണ്‌ (shows ZWNJ box)' },
-      { seq: '\u0D15\u200D\u0D15', note: 'Spurious ZWJ between consonants ക + ZWJ + ക' },
-      { seq: '\u0D15\u200C\u0D15', note: 'Spurious ZWNJ between consonants ക + ZWNJ + ക' },
+      { seq: '\u0D15\u200D\u0D15', note: 'Spurious ZWJ between consonants ക + ZWJ + ക (+/J box)' },
+      { seq: '\u0D15\u200C\u0D15', note: 'Spurious ZWNJ between consonants ക + ZWNJ + ക (×/N box)' },
+      { seq: '\u0D39\u0D4D\u200C\u0D39', note: 'Spurious ZWNJ on non-ligating ഹ + ◌് + ZWNJ + ഹ (×/N box)' },
       { seq: '\u0D15\u200C\u0D3E', note: 'Spurious ZWNJ before non-ligating ◌ാ' }
     ].map(function (x) {
       return { seq: x.seq, note: x.note, present: seqHasAllCmap(x.seq, cpToGid) };

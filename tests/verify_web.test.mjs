@@ -53,7 +53,7 @@ test('Joiner datasets cover all 38 subscripts, 47 curled & full LA forms, 8 LA Z
   assert.equal(data.joiners.laSubAll.length, 47);
   assert.equal(data.joiners.laZwnj.length, 8);
   assert.equal(data.joiners.legacyChillus.length, 0);
-  assert.equal(data.joiners.inspectionSamples.length, 12);
+  assert.equal(data.joiners.inspectionSamples.length, 13);
   assert.equal(data.joiners.abvmSamples.length, 10);
   assert.equal(data.fourWay.consonants.length, 38);
   assert.equal(data.fourWay.conjuncts.length, 76);

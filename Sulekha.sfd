@@ -105,7 +105,7 @@ Lookup: 6 0 0 "calt_standalone_bare" { "calt_standalone_bare contextual 0"  "cal
 Lookup: 1 0 0 "to_u_alt" { "to_u_alt subtable"  } []
 Lookup: 6 0 0 "calt_u_guard" { "calt_u_guard contextual 0"  "calt_u_guard contextual 1"  "calt_u_guard contextual 2"  } ['calt' ('mlym' <'dflt' > 'mlm2' <'dflt' > 'MAL ' <'dflt' > 'DFLT' <'dflt' > ) ]
 Lookup: 1 0 0 "to_null_joiner" { "to_null_joiner subtable"  } []
-Lookup: 6 0 0 "calt_consume_valid_zwnj" { "calt_consume_valid_zwnj contextual 8"  "calt_consume_valid_zwnj contextual 7"  "calt_consume_valid_zwnj contextual 6"  "calt_consume_valid_zwnj contextual 5"  "calt_consume_valid_zwnj contextual 4"  "calt_consume_valid_zwnj contextual 3"  "calt_consume_valid_zwnj contextual 2"  "calt_consume_valid_zwnj contextual 1"  "calt_consume_valid_zwnj contextual 0"  } ['calt' ('mlym' <'dflt' > 'mlm2' <'dflt' > 'MAL ' <'dflt' > 'DFLT' <'dflt' > 'latn' <'dflt' > ) ]
+Lookup: 6 0 0 "calt_consume_valid_zwnj" { "calt_consume_valid_zwnj contextual 156"  "calt_consume_valid_zwnj contextual 155"  "calt_consume_valid_zwnj contextual 154"  "calt_consume_valid_zwnj contextual 153"  "calt_consume_valid_zwnj contextual 152"  "calt_consume_valid_zwnj contextual 151"  "calt_consume_valid_zwnj contextual 150"  "calt_consume_valid_zwnj contextual 149"  "calt_consume_valid_zwnj contextual 148"  "calt_consume_valid_zwnj contextual 147"  "calt_consume_valid_zwnj contextual 146"  "calt_consume_valid_zwnj contextual 145"  "calt_consume_valid_zwnj contextual 144"  "calt_consume_valid_zwnj contextual 143"  "calt_consume_valid_zwnj contextual 142"  "calt_consume_valid_zwnj contextual 141"  "calt_consume_valid_zwnj contextual 140"  "calt_consume_valid_zwnj contextual 139"  "calt_consume_valid_zwnj contextual 138"  "calt_consume_valid_zwnj contextual 137"  "calt_consume_valid_zwnj contextual 136"  "calt_consume_valid_zwnj contextual 135"  "calt_consume_valid_zwnj contextual 134"  "calt_consume_valid_zwnj contextual 133"  "calt_consume_valid_zwnj contextual 132"  "calt_consume_valid_zwnj contextual 131"  "calt_consume_valid_zwnj contextual 130"  "calt_consume_valid_zwnj contextual 129"  "calt_consume_valid_zwnj contextual 128"  "calt_consume_valid_zwnj contextual 127"  "calt_consume_valid_zwnj contextual 126"  "calt_consume_valid_zwnj contextual 125"  "calt_consume_valid_zwnj contextual 124"  "calt_consume_valid_zwnj contextual 123"  "calt_consume_valid_zwnj contextual 122"  "calt_consume_valid_zwnj contextual 121"  "calt_consume_valid_zwnj contextual 120"  "calt_consume_valid_zwnj contextual 119"  "calt_consume_valid_zwnj contextual 118"  "calt_consume_valid_zwnj contextual 117"  "calt_consume_valid_zwnj contextual 116"  "calt_consume_valid_zwnj contextual 115"  "calt_consume_valid_zwnj contextual 114"  "calt_consume_valid_zwnj contextual 113"  "calt_consume_valid_zwnj contextual 112"  "calt_consume_valid_zwnj contextual 111"  "calt_consume_valid_zwnj contextual 110"  "calt_consume_valid_zwnj contextual 109"  "calt_consume_valid_zwnj contextual 108"  "calt_consume_valid_zwnj contextual 107"  "calt_consume_valid_zwnj contextual 106"  "calt_consume_valid_zwnj contextual 105"  "calt_consume_valid_zwnj contextual 104"  "calt_consume_valid_zwnj contextual 103"  "calt_consume_valid_zwnj contextual 102"  "calt_consume_valid_zwnj contextual 101"  "calt_consume_valid_zwnj contextual 100"  "calt_consume_valid_zwnj contextual 99"  "calt_consume_valid_zwnj contextual 98"  "calt_consume_valid_zwnj contextual 97"  "calt_consume_valid_zwnj contextual 96"  "calt_consume_valid_zwnj contextual 95"  "calt_consume_valid_zwnj contextual 94"  "calt_consume_valid_zwnj contextual 93"  "calt_consume_valid_zwnj contextual 92"  "calt_consume_valid_zwnj contextual 91"  "calt_consume_valid_zwnj contextual 90"  "calt_consume_valid_zwnj contextual 89"  "calt_consume_valid_zwnj contextual 88"  "calt_consume_valid_zwnj contextual 87"  "calt_consume_valid_zwnj contextual 86"  "calt_consume_valid_zwnj contextual 85"  "calt_consume_valid_zwnj contextual 84"  "calt_consume_valid_zwnj contextual 83"  "calt_consume_valid_zwnj contextual 82"  "calt_consume_valid_zwnj contextual 81"  "calt_consume_valid_zwnj contextual 80"  "calt_consume_valid_zwnj contextual 79"  "calt_consume_valid_zwnj contextual 78"  "calt_consume_valid_zwnj contextual 77"  "calt_consume_valid_zwnj contextual 76"  "calt_consume_valid_zwnj contextual 75"  "calt_consume_valid_zwnj contextual 74"  "calt_consume_valid_zwnj contextual 73"  "calt_consume_valid_zwnj contextual 72"  "calt_consume_valid_zwnj contextual 71"  "calt_consume_valid_zwnj contextual 70"  "calt_consume_valid_zwnj contextual 69"  "calt_consume_valid_zwnj contextual 68"  "calt_consume_valid_zwnj contextual 67"  "calt_consume_valid_zwnj contextual 66"  "calt_consume_valid_zwnj contextual 65"  "calt_consume_valid_zwnj contextual 64"  "calt_consume_valid_zwnj contextual 63"  "calt_consume_valid_zwnj contextual 62"  "calt_consume_valid_zwnj contextual 61"  "calt_consume_valid_zwnj contextual 60"  "calt_consume_valid_zwnj contextual 59"  "calt_consume_valid_zwnj contextual 58"  "calt_consume_valid_zwnj contextual 57"  "calt_consume_valid_zwnj contextual 56"  "calt_consume_valid_zwnj contextual 55"  "calt_consume_valid_zwnj contextual 54"  "calt_consume_valid_zwnj contextual 53"  "calt_consume_valid_zwnj contextual 52"  "calt_consume_valid_zwnj contextual 51"  "calt_consume_valid_zwnj contextual 50"  "calt_consume_valid_zwnj contextual 49"  "calt_consume_valid_zwnj contextual 48"  "calt_consume_valid_zwnj contextual 47"  "calt_consume_valid_zwnj contextual 46"  "calt_consume_valid_zwnj contextual 45"  "calt_consume_valid_zwnj contextual 44"  "calt_consume_valid_zwnj contextual 43"  "calt_consume_valid_zwnj contextual 42"  "calt_consume_valid_zwnj contextual 41"  "calt_consume_valid_zwnj contextual 40"  "calt_consume_valid_zwnj contextual 39"  "calt_consume_valid_zwnj contextual 38"  "calt_consume_valid_zwnj contextual 37"  "calt_consume_valid_zwnj contextual 36"  "calt_consume_valid_zwnj contextual 35"  "calt_consume_valid_zwnj contextual 34"  "calt_consume_valid_zwnj contextual 33"  "calt_consume_valid_zwnj contextual 32"  "calt_consume_valid_zwnj contextual 31"  "calt_consume_valid_zwnj contextual 30"  "calt_consume_valid_zwnj contextual 29"  "calt_consume_valid_zwnj contextual 28"  "calt_consume_valid_zwnj contextual 27"  "calt_consume_valid_zwnj contextual 26"  "calt_consume_valid_zwnj contextual 25"  "calt_consume_valid_zwnj contextual 24"  "calt_consume_valid_zwnj contextual 23"  "calt_consume_valid_zwnj contextual 22"  "calt_consume_valid_zwnj contextual 21"  "calt_consume_valid_zwnj contextual 20"  "calt_consume_valid_zwnj contextual 19"  "calt_consume_valid_zwnj contextual 18"  "calt_consume_valid_zwnj contextual 17"  "calt_consume_valid_zwnj contextual 16"  "calt_consume_valid_zwnj contextual 15"  "calt_consume_valid_zwnj contextual 14"  "calt_consume_valid_zwnj contextual 13"  "calt_consume_valid_zwnj contextual 12"  "calt_consume_valid_zwnj contextual 11"  "calt_consume_valid_zwnj contextual 10"  "calt_consume_valid_zwnj contextual 9"  "calt_consume_valid_zwnj contextual 8"  "calt_consume_valid_zwnj contextual 7"  "calt_consume_valid_zwnj contextual 6"  "calt_consume_valid_zwnj contextual 5"  "calt_consume_valid_zwnj contextual 4"  "calt_consume_valid_zwnj contextual 3"  "calt_consume_valid_zwnj contextual 2"  "calt_consume_valid_zwnj contextual 1"  "calt_consume_valid_zwnj contextual 0"  } ['calt' ('mlym' <'dflt' > 'mlm2' <'dflt' > 'MAL ' <'dflt' > 'DFLT' <'dflt' > 'latn' <'dflt' > ) ]
 Lookup: 1 0 0 "calt_vis_joiners" { "calt_vis_joiners subtable"  } ['calt' ('mlym' <'dflt' > 'mlm2' <'dflt' > 'MAL ' <'dflt' > 'DFLT' <'dflt' > 'latn' <'dflt' > ) ]
 Lookup: 260 0 0 "abvm_marks" { "abvm_marks subtable"  } ['abvm' ('mlym' <'dflt' > 'mlm2' <'dflt' > 'MAL ' <'dflt' > 'DFLT' <'dflt' > ) ]
 Lookup: 260 0 0 "blwm_u_marks" { "blwm_u_marks subtable"  } ['blwm' ('mlym' <'dflt' > 'mlm2' <'dflt' > 'MAL ' <'dflt' > 'DFLT' <'dflt' > ) ]
@@ -140,47 +140,1546 @@ KernClass2: 2 2 "kern_i_signs subtable"
  4 n1rh
  5 i1 i2
  0 {} 0 {} 0 {} 150 {}
-ChainSub2: coverage "calt_consume_valid_zwnj contextual 8" 0 0 0 1
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 156" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 z1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 272 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 z1 z1ch1 z1ch1r1 z1ch1r3 z1ch1u1 z1ch1u2 z1l3 z1r1 z1r3 z1r3u1 z1r3u2 z1u1 z1u2 z1z1 z1z1u1 z1z1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 155" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 z1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 8 nullmark
+  FCoverage: 272 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 z1 z1ch1 z1ch1r1 z1ch1r3 z1ch1u1 z1ch1u2 z1l3 z1r1 z1r3 z1r3u1 z1r3u2 z1u1 z1u2 z1z1 z1z1u1 z1z1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 154" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 z1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 272 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 z1 z1ch1 z1ch1r1 z1ch1r3 z1ch1u1 z1ch1u2 z1l3 z1r1 z1r3 z1r3u1 z1r3u2 z1u1 z1u2 z1z1 z1z1u1 z1z1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 153" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 z1
+  FCoverage: 8 nullmark
+  FCoverage: 272 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 z1 z1ch1 z1ch1r1 z1ch1r3 z1ch1u1 z1ch1u2 z1l3 z1r1 z1r3 z1r3u1 z1r3u2 z1u1 z1u2 z1z1 z1z1u1 z1z1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 152" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 z1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 272 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 z1 z1ch1 z1ch1r1 z1ch1r3 z1ch1u1 z1ch1u2 z1l3 z1r1 z1r3 z1r3u1 z1r3u2 z1u1 z1u2 z1z1 z1z1u1 z1z1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 151" 0 0 0 1
+ 1 2 1
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 z1
+  FCoverage: 272 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 z1 z1ch1 z1ch1r1 z1ch1r3 z1ch1u1 z1ch1u2 z1l3 z1r1 z1r3 z1r3u1 z1r3u2 z1u1 z1u2 z1z1 z1z1u1 z1z1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 150" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 3 th3
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 146 th3 th3r1 th3r3 th3r3u1 th3r3u2 th3th3 th3th3u1 th3th3u2 th3th4 th3th4r3 th3th4u1 th3th4u2 th3u1 th3u2 th4 th4r1 th4r3 th4r3u1 th4r3u2 th4u1 th4u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 149" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 3 th3
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 8 nullmark
+  FCoverage: 146 th3 th3r1 th3r3 th3r3u1 th3r3u2 th3th3 th3th3u1 th3th3u2 th3th4 th3th4r3 th3th4u1 th3th4u2 th3u1 th3u2 th4 th4r1 th4r3 th4r3u1 th4r3u2 th4u1 th4u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 148" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 3 th3
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 146 th3 th3r1 th3r3 th3r3u1 th3r3u2 th3th3 th3th3u1 th3th3u2 th3th4 th3th4r3 th3th4u1 th3th4u2 th3u1 th3u2 th4 th4r1 th4r3 th4r3u1 th4r3u2 th4u1 th4u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 147" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 3 th3
+  FCoverage: 8 nullmark
+  FCoverage: 146 th3 th3r1 th3r3 th3r3u1 th3r3u2 th3th3 th3th3u1 th3th3u2 th3th4 th3th4r3 th3th4u1 th3th4u2 th3u1 th3u2 th4 th4r1 th4r3 th4r3u1 th4r3u2 th4u1 th4u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 146" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 3 th3
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 146 th3 th3r1 th3r3 th3r3u1 th3r3u2 th3th3 th3th3u1 th3th3u2 th3th4 th3th4r3 th3th4u1 th3th4u2 th3u1 th3u2 th4 th4r1 th4r3 th4r3u1 th4r3u2 th4u1 th4u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 145" 0 0 0 1
+ 1 2 1
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 3 th3
+  FCoverage: 146 th3 th3r1 th3r3 th3r3u1 th3r3u2 th3th3 th3th3u1 th3th3u2 th3th4 th3th4r3 th3th4u1 th3th4u2 th3u1 th3u2 th4 th4r1 th4r3 th4r3u1 th4r3u2 th4u1 th4u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 144" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 3 th1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 876 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2 p4 p4r1 p4r3 p4r3u1 p4r3u2 p4u1 p4u2 s1 s1l3 s1l3u1 s1l3u2 s1r1 s1r3 s1r3u1 s1r3u2 s1s1 s1s1u1 s1s1u2 s1th2 s1th2r3 s1th2u1 s1th2u2 s1u1 s1u2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2 th2 th2r3 th2r3u1 th2r3u2 th2u1 th2u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 143" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 3 th1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 8 nullmark
+  FCoverage: 876 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2 p4 p4r1 p4r3 p4r3u1 p4r3u2 p4u1 p4u2 s1 s1l3 s1l3u1 s1l3u2 s1r1 s1r3 s1r3u1 s1r3u2 s1s1 s1s1u1 s1s1u2 s1th2 s1th2r3 s1th2u1 s1th2u2 s1u1 s1u2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2 th2 th2r3 th2r3u1 th2r3u2 th2u1 th2u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 142" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 3 th1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 876 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2 p4 p4r1 p4r3 p4r3u1 p4r3u2 p4u1 p4u2 s1 s1l3 s1l3u1 s1l3u2 s1r1 s1r3 s1r3u1 s1r3u2 s1s1 s1s1u1 s1s1u2 s1th2 s1th2r3 s1th2u1 s1th2u2 s1u1 s1u2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2 th2 th2r3 th2r3u1 th2r3u2 th2u1 th2u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 141" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 3 th1
+  FCoverage: 8 nullmark
+  FCoverage: 876 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2 p4 p4r1 p4r3 p4r3u1 p4r3u2 p4u1 p4u2 s1 s1l3 s1l3u1 s1l3u2 s1r1 s1r3 s1r3u1 s1r3u2 s1s1 s1s1u1 s1s1u2 s1th2 s1th2r3 s1th2u1 s1th2u2 s1u1 s1u2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2 th2 th2r3 th2r3u1 th2r3u2 th2u1 th2u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 140" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 3 th1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 876 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2 p4 p4r1 p4r3 p4r3u1 p4r3u2 p4u1 p4u2 s1 s1l3 s1l3u1 s1l3u2 s1r1 s1r3 s1r3u1 s1r3u2 s1s1 s1s1u1 s1s1u2 s1th2 s1th2r3 s1th2u1 s1th2u2 s1u1 s1u2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2 th2 th2r3 th2r3u1 th2r3u2 th2u1 th2u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 139" 0 0 0 1
+ 1 2 1
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 3 th1
+  FCoverage: 876 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2 p4 p4r1 p4r3 p4r3u1 p4r3u2 p4u1 p4u2 s1 s1l3 s1l3u1 s1l3u2 s1r1 s1r3 s1r3u1 s1r3u2 s1s1 s1s1u1 s1s1u2 s1th2 s1th2r3 s1th2u1 s1th2u2 s1u1 s1u2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2 th2 th2r3 th2r3u1 th2r3u2 th2u1 th2u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 138" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 t3
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 66 t3 t3r3 t3r3u1 t3r3u2 t3t3 t3t3u1 t3t4 t3u1 t3u2 t4 t4r3 t4u1 t4u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 137" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 t3
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 8 nullmark
+  FCoverage: 66 t3 t3r3 t3r3u1 t3r3u2 t3t3 t3t3u1 t3t4 t3u1 t3u2 t4 t4r3 t4u1 t4u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 136" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 t3
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 66 t3 t3r3 t3r3u1 t3r3u2 t3t3 t3t3u1 t3t4 t3u1 t3u2 t4 t4r3 t4u1 t4u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 135" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 t3
+  FCoverage: 8 nullmark
+  FCoverage: 66 t3 t3r3 t3r3u1 t3r3u2 t3t3 t3t3u1 t3t4 t3u1 t3u2 t4 t4r3 t4u1 t4u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 134" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 t3
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 66 t3 t3r3 t3r3u1 t3r3u2 t3t3 t3t3u1 t3t4 t3u1 t3u2 t4 t4r3 t4u1 t4u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 133" 0 0 0 1
+ 1 2 1
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 t3
+  FCoverage: 66 t3 t3r3 t3r3u1 t3r3u2 t3t3 t3t3u1 t3t4 t3u1 t3u2 t4 t4r3 t4u1 t4u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 132" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 t1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 50 t1 t1r3 t1r3u1 t1r3u2 t1t1 t1t1u1 t1t1u2 t1u1 t1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 131" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 t1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 8 nullmark
+  FCoverage: 50 t1 t1r3 t1r3u1 t1r3u2 t1t1 t1t1u1 t1t1u2 t1u1 t1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 130" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 t1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 50 t1 t1r3 t1r3u1 t1r3u2 t1t1 t1t1u1 t1t1u2 t1u1 t1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 129" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 t1
+  FCoverage: 8 nullmark
+  FCoverage: 50 t1 t1r3 t1r3u1 t1r3u2 t1t1 t1t1u1 t1t1u2 t1u1 t1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 128" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 t1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 50 t1 t1r3 t1r3u1 t1r3u2 t1t1 t1t1u1 t1t1u2 t1u1 t1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 127" 0 0 0 1
+ 1 2 1
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 t1
+  FCoverage: 50 t1 t1r3 t1r3u1 t1r3u2 t1t1 t1t1u1 t1t1u2 t1u1 t1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 126" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 s1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 246 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 s1 s1l3 s1l3u1 s1l3u2 s1r1 s1r3 s1r3u1 s1r3u2 s1s1 s1s1u1 s1s1u2 s1th2 s1th2r3 s1th2u1 s1th2u2 s1u1 s1u2 th2 th2r3 th2r3u1 th2r3u2 th2u1 th2u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 125" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 s1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 8 nullmark
+  FCoverage: 246 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 s1 s1l3 s1l3u1 s1l3u2 s1r1 s1r3 s1r3u1 s1r3u2 s1s1 s1s1u1 s1s1u2 s1th2 s1th2r3 s1th2u1 s1th2u2 s1u1 s1u2 th2 th2r3 th2r3u1 th2r3u2 th2u1 th2u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 124" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 s1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 246 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 s1 s1l3 s1l3u1 s1l3u2 s1r1 s1r3 s1r3u1 s1r3u2 s1s1 s1s1u1 s1s1u2 s1th2 s1th2r3 s1th2u1 s1th2u2 s1u1 s1u2 th2 th2r3 th2r3u1 th2r3u2 th2u1 th2u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 123" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 s1
+  FCoverage: 8 nullmark
+  FCoverage: 246 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 s1 s1l3 s1l3u1 s1l3u2 s1r1 s1r3 s1r3u1 s1r3u2 s1s1 s1s1u1 s1s1u2 s1th2 s1th2r3 s1th2u1 s1th2u2 s1u1 s1u2 th2 th2r3 th2r3u1 th2r3u2 th2u1 th2u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 122" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 s1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 246 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 s1 s1l3 s1l3u1 s1l3u2 s1r1 s1r3 s1r3u1 s1r3u2 s1s1 s1s1u1 s1s1u2 s1th2 s1th2r3 s1th2u1 s1th2u2 s1u1 s1u2 th2 th2r3 th2r3u1 th2r3u2 th2u1 th2u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 121" 0 0 0 1
+ 1 2 1
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 s1
+  FCoverage: 246 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 s1 s1l3 s1l3u1 s1l3u2 s1r1 s1r3 s1r3u1 s1r3u2 s1s1 s1s1u1 s1s1u2 s1th2 s1th2r3 s1th2u1 s1th2u2 s1u1 s1u2 th2 th2r3 th2r3u1 th2r3u2 th2u1 th2u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 120" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 rh
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 64 rh rhr3 rhr3u1 rhr3u2 rhrh rhrh_horiz_r3 rhrhu1 rhrhu2 rhu1 rhu2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 119" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 rh
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 8 nullmark
+  FCoverage: 64 rh rhr3 rhr3u1 rhr3u2 rhrh rhrh_horiz_r3 rhrhu1 rhrhu2 rhu1 rhu2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 118" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 rh
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 64 rh rhr3 rhr3u1 rhr3u2 rhrh rhrh_horiz_r3 rhrhu1 rhrhu2 rhu1 rhu2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 117" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 rh
+  FCoverage: 8 nullmark
+  FCoverage: 64 rh rhr3 rhr3u1 rhr3u2 rhrh rhrh_horiz_r3 rhrhu1 rhrhu2 rhu1 rhu2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 116" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 rh
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 64 rh rhr3 rhr3u1 rhr3u2 rhrh rhrh_horiz_r3 rhrhu1 rhrhu2 rhu1 rhu2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 115" 0 0 0 1
+ 1 2 1
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 rh
+  FCoverage: 64 rh rhr3 rhr3u1 rhr3u2 rhrh rhrh_horiz_r3 rhrhu1 rhrhu2 rhu1 rhu2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 114" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 p3
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 178 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 p3 p3l3 p3l3u1 p3l3u2 p3p3 p3p3u1 p3p3u2 p3r1 p3r3 p3r3u1 p3r3u2 p3u1 p3u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 113" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 p3
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 8 nullmark
+  FCoverage: 178 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 p3 p3l3 p3l3u1 p3l3u2 p3p3 p3p3u1 p3p3u2 p3r1 p3r3 p3r3u1 p3r3u2 p3u1 p3u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 112" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 p3
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 178 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 p3 p3l3 p3l3u1 p3l3u2 p3p3 p3p3u1 p3p3u2 p3r1 p3r3 p3r3u1 p3r3u2 p3u1 p3u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 111" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 p3
+  FCoverage: 8 nullmark
+  FCoverage: 178 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 p3 p3l3 p3l3u1 p3l3u2 p3p3 p3p3u1 p3p3u2 p3r1 p3r3 p3r3u1 p3r3u2 p3u1 p3u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 110" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 p3
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 178 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 p3 p3l3 p3l3u1 p3l3u2 p3p3 p3p3u1 p3p3u2 p3r1 p3r3 p3r3u1 p3r3u2 p3u1 p3u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 109" 0 0 0 1
+ 1 2 1
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 p3
+  FCoverage: 178 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 p3 p3l3 p3l3u1 p3l3u2 p3p3 p3p3u1 p3p3u2 p3r1 p3r3 p3r3u1 p3r3u2 p3u1 p3u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 108" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 p1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 185 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 p1 p1l3 p1l3u1 p1l3u2 p1p1 p1p1r3 p1p1u1 p1p1u2 p1r1 p1r3 p1r3u1 p1r3u2 p1u1 p1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 107" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 p1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 8 nullmark
+  FCoverage: 185 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 p1 p1l3 p1l3u1 p1l3u2 p1p1 p1p1r3 p1p1u1 p1p1u2 p1r1 p1r3 p1r3u1 p1r3u2 p1u1 p1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 106" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 p1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 185 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 p1 p1l3 p1l3u1 p1l3u2 p1p1 p1p1r3 p1p1u1 p1p1u2 p1r1 p1r3 p1r3u1 p1r3u2 p1u1 p1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 105" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 p1
+  FCoverage: 8 nullmark
+  FCoverage: 185 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 p1 p1l3 p1l3u1 p1l3u2 p1p1 p1p1r3 p1p1u1 p1p1u2 p1r1 p1r3 p1r3u1 p1r3u2 p1u1 p1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 104" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 p1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 185 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 p1 p1l3 p1l3u1 p1l3u2 p1p1 p1p1r3 p1p1u1 p1p1u2 p1r1 p1r3 p1r3u1 p1r3u2 p1u1 p1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 103" 0 0 0 1
+ 1 2 1
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 p1
+  FCoverage: 185 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 p1 p1l3 p1l3u1 p1l3u2 p1p1 p1p1r3 p1p1u1 p1p1u2 p1r1 p1r3 p1r3u1 p1r3u2 p1u1 p1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 102" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 nj
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 330 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 ch2 ch2r1 ch2r3 ch2r3u1 ch2r3u2 ch2u1 ch2u2 ch3 ch3ch3 ch3ch3r1 ch3ch3r3 ch3ch3u1 ch3ch3u2 ch3nj ch3njr3 ch3r1 ch3r3 ch3u1 ch3u2 nj njch1 njch1r3 njch1u1 njch1u2 njch2 njch2r3 njch3 njch3r3 njch3u1 njch3u2 njnj njnjr3 njnju1 njnju2 njr3 njr3u1 njr3u2 nju1 nju2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 101" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 nj
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 8 nullmark
+  FCoverage: 330 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 ch2 ch2r1 ch2r3 ch2r3u1 ch2r3u2 ch2u1 ch2u2 ch3 ch3ch3 ch3ch3r1 ch3ch3r3 ch3ch3u1 ch3ch3u2 ch3nj ch3njr3 ch3r1 ch3r3 ch3u1 ch3u2 nj njch1 njch1r3 njch1u1 njch1u2 njch2 njch2r3 njch3 njch3r3 njch3u1 njch3u2 njnj njnjr3 njnju1 njnju2 njr3 njr3u1 njr3u2 nju1 nju2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 100" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 nj
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 330 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 ch2 ch2r1 ch2r3 ch2r3u1 ch2r3u2 ch2u1 ch2u2 ch3 ch3ch3 ch3ch3r1 ch3ch3r3 ch3ch3u1 ch3ch3u2 ch3nj ch3njr3 ch3r1 ch3r3 ch3u1 ch3u2 nj njch1 njch1r3 njch1u1 njch1u2 njch2 njch2r3 njch3 njch3r3 njch3u1 njch3u2 njnj njnjr3 njnju1 njnju2 njr3 njr3u1 njr3u2 nju1 nju2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 99" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 nj
+  FCoverage: 8 nullmark
+  FCoverage: 330 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 ch2 ch2r1 ch2r3 ch2r3u1 ch2r3u2 ch2u1 ch2u2 ch3 ch3ch3 ch3ch3r1 ch3ch3r3 ch3ch3u1 ch3ch3u2 ch3nj ch3njr3 ch3r1 ch3r3 ch3u1 ch3u2 nj njch1 njch1r3 njch1u1 njch1u2 njch2 njch2r3 njch3 njch3r3 njch3u1 njch3u2 njnj njnjr3 njnju1 njnju2 njr3 njr3u1 njr3u2 nju1 nju2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 98" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 nj
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 330 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 ch2 ch2r1 ch2r3 ch2r3u1 ch2r3u2 ch2u1 ch2u2 ch3 ch3ch3 ch3ch3r1 ch3ch3r3 ch3ch3u1 ch3ch3u2 ch3nj ch3njr3 ch3r1 ch3r3 ch3u1 ch3u2 nj njch1 njch1r3 njch1u1 njch1u2 njch2 njch2r3 njch3 njch3r3 njch3u1 njch3u2 njnj njnjr3 njnju1 njnju2 njr3 njr3u1 njr3u2 nju1 nju2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 97" 0 0 0 1
+ 1 2 1
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 nj
+  FCoverage: 330 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 ch2 ch2r1 ch2r3 ch2r3u1 ch2r3u2 ch2u1 ch2u2 ch3 ch3ch3 ch3ch3r1 ch3ch3r3 ch3ch3u1 ch3ch3u2 ch3nj ch3njr3 ch3r1 ch3r3 ch3u1 ch3u2 nj njch1 njch1r3 njch1u1 njch1u2 njch2 njch2r3 njch3 njch3r3 njch3u1 njch3u2 njnj njnjr3 njnju1 njnju2 njr3 njr3u1 njr3u2 nju1 nju2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 96" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 nh
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 333 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 nh nhm1 nhm1r3 nhm1u1 nhm1u2 nhnh nhnhu1 nhnhu2 nhr3 nhr3u1 nhr3u2 nht1 nht1r3 nht1u1 nht1u2 nht3 nht3r3 nht3u1 nht3u2 nhu1 nhu2 t1 t1r3 t1r3u1 t1r3u2 t1t1 t1t1u1 t1t1u2 t1u1 t1u2 t3 t3r3 t3r3u1 t3r3u2 t3t3 t3t3u1 t3t4 t3u1 t3u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 95" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 nh
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 8 nullmark
+  FCoverage: 333 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 nh nhm1 nhm1r3 nhm1u1 nhm1u2 nhnh nhnhu1 nhnhu2 nhr3 nhr3u1 nhr3u2 nht1 nht1r3 nht1u1 nht1u2 nht3 nht3r3 nht3u1 nht3u2 nhu1 nhu2 t1 t1r3 t1r3u1 t1r3u2 t1t1 t1t1u1 t1t1u2 t1u1 t1u2 t3 t3r3 t3r3u1 t3r3u2 t3t3 t3t3u1 t3t4 t3u1 t3u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 94" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 nh
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 333 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 nh nhm1 nhm1r3 nhm1u1 nhm1u2 nhnh nhnhu1 nhnhu2 nhr3 nhr3u1 nhr3u2 nht1 nht1r3 nht1u1 nht1u2 nht3 nht3r3 nht3u1 nht3u2 nhu1 nhu2 t1 t1r3 t1r3u1 t1r3u2 t1t1 t1t1u1 t1t1u2 t1u1 t1u2 t3 t3r3 t3r3u1 t3r3u2 t3t3 t3t3u1 t3t4 t3u1 t3u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 93" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 nh
+  FCoverage: 8 nullmark
+  FCoverage: 333 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 nh nhm1 nhm1r3 nhm1u1 nhm1u2 nhnh nhnhu1 nhnhu2 nhr3 nhr3u1 nhr3u2 nht1 nht1r3 nht1u1 nht1u2 nht3 nht3r3 nht3u1 nht3u2 nhu1 nhu2 t1 t1r3 t1r3u1 t1r3u2 t1t1 t1t1u1 t1t1u2 t1u1 t1u2 t3 t3r3 t3r3u1 t3r3u2 t3t3 t3t3u1 t3t4 t3u1 t3u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 92" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 nh
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 333 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 nh nhm1 nhm1r3 nhm1u1 nhm1u2 nhnh nhnhu1 nhnhu2 nhr3 nhr3u1 nhr3u2 nht1 nht1r3 nht1u1 nht1u2 nht3 nht3r3 nht3u1 nht3u2 nhu1 nhu2 t1 t1r3 t1r3u1 t1r3u2 t1t1 t1t1u1 t1t1u2 t1u1 t1u2 t3 t3r3 t3r3u1 t3r3u2 t3t3 t3t3u1 t3t4 t3u1 t3u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 91" 0 0 0 1
+ 1 2 1
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 nh
+  FCoverage: 333 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 nh nhm1 nhm1r3 nhm1u1 nhm1u2 nhnh nhnhu1 nhnhu2 nhr3 nhr3u1 nhr3u2 nht1 nht1r3 nht1u1 nht1u2 nht3 nht3r3 nht3u1 nht3u2 nhu1 nhu2 t1 t1r3 t1r3u1 t1r3u2 t1t1 t1t1u1 t1t1u2 t1u1 t1u2 t3 t3r3 t3r3u1 t3r3u2 t3t3 t3t3u1 t3t4 t3u1 t3u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 90" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 ng
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 245 k1 k1k1 k1k1r1 k1k1r3 k1k1r3u1 k1k1r3u2 k1k1u1 k1k1u2 k1l3 k1l3u1 k1l3u2 k1r1 k1r3 k1r3u1 k1r3u2 k1sh k1shr3 k1shu1 k1shu2 k1th1 k1th1r1 k1th1r3 k1u1 k1u2 ng ngk1 ngk1r1 ngk1r3 ngk1u1 ngk1u2 ngng ngngr3 ngngu1 ngngu2 ngr3 ngr3u1 ngr3u2 ngu1 ngu2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 89" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 ng
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 8 nullmark
+  FCoverage: 245 k1 k1k1 k1k1r1 k1k1r3 k1k1r3u1 k1k1r3u2 k1k1u1 k1k1u2 k1l3 k1l3u1 k1l3u2 k1r1 k1r3 k1r3u1 k1r3u2 k1sh k1shr3 k1shu1 k1shu2 k1th1 k1th1r1 k1th1r3 k1u1 k1u2 ng ngk1 ngk1r1 ngk1r3 ngk1u1 ngk1u2 ngng ngngr3 ngngu1 ngngu2 ngr3 ngr3u1 ngr3u2 ngu1 ngu2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 88" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 ng
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 245 k1 k1k1 k1k1r1 k1k1r3 k1k1r3u1 k1k1r3u2 k1k1u1 k1k1u2 k1l3 k1l3u1 k1l3u2 k1r1 k1r3 k1r3u1 k1r3u2 k1sh k1shr3 k1shu1 k1shu2 k1th1 k1th1r1 k1th1r3 k1u1 k1u2 ng ngk1 ngk1r1 ngk1r3 ngk1u1 ngk1u2 ngng ngngr3 ngngu1 ngngu2 ngr3 ngr3u1 ngr3u2 ngu1 ngu2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 87" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 ng
+  FCoverage: 8 nullmark
+  FCoverage: 245 k1 k1k1 k1k1r1 k1k1r3 k1k1r3u1 k1k1r3u2 k1k1u1 k1k1u2 k1l3 k1l3u1 k1l3u2 k1r1 k1r3 k1r3u1 k1r3u2 k1sh k1shr3 k1shu1 k1shu2 k1th1 k1th1r1 k1th1r3 k1u1 k1u2 ng ngk1 ngk1r1 ngk1r3 ngk1u1 ngk1u2 ngng ngngr3 ngngu1 ngngu2 ngr3 ngr3u1 ngr3u2 ngu1 ngu2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 86" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 ng
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 245 k1 k1k1 k1k1r1 k1k1r3 k1k1r3u1 k1k1r3u2 k1k1u1 k1k1u2 k1l3 k1l3u1 k1l3u2 k1r1 k1r3 k1r3u1 k1r3u2 k1sh k1shr3 k1shu1 k1shu2 k1th1 k1th1r1 k1th1r3 k1u1 k1u2 ng ngk1 ngk1r1 ngk1r3 ngk1u1 ngk1u2 ngng ngngr3 ngngu1 ngngu2 ngr3 ngr3u1 ngr3u2 ngu1 ngu2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 85" 0 0 0 1
+ 1 2 1
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 ng
+  FCoverage: 245 k1 k1k1 k1k1r1 k1k1r3 k1k1r3u1 k1k1r3u2 k1k1u1 k1k1u2 k1l3 k1l3u1 k1l3u2 k1r1 k1r3 k1r3u1 k1r3u2 k1sh k1shr3 k1shu1 k1shu2 k1th1 k1th1r1 k1th1r3 k1u1 k1u2 ng ngk1 ngk1r1 ngk1r3 ngk1u1 ngk1u2 ngng ngngr3 ngngu1 ngngu2 ngr3 ngr3u1 ngr3u2 ngu1 ngu2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 84" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 n1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 777 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2 th2 th2r3 th2r3u1 th2r3u2 th2u1 th2u2 th3 th3r1 th3r3 th3r3u1 th3r3u2 th3th3 th3th3u1 th3th3u2 th3th4 th3th4r3 th3th4u1 th3th4u2 th3u1 th3u2 th4 th4r1 th4r3 th4r3u1 th4r3u2 th4u1 th4u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 83" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 n1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 8 nullmark
+  FCoverage: 777 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2 th2 th2r3 th2r3u1 th2r3u2 th2u1 th2u2 th3 th3r1 th3r3 th3r3u1 th3r3u2 th3th3 th3th3u1 th3th3u2 th3th4 th3th4r3 th3th4u1 th3th4u2 th3u1 th3u2 th4 th4r1 th4r3 th4r3u1 th4r3u2 th4u1 th4u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 82" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 n1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 777 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2 th2 th2r3 th2r3u1 th2r3u2 th2u1 th2u2 th3 th3r1 th3r3 th3r3u1 th3r3u2 th3th3 th3th3u1 th3th3u2 th3th4 th3th4r3 th3th4u1 th3th4u2 th3u1 th3u2 th4 th4r1 th4r3 th4r3u1 th4r3u2 th4u1 th4u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 81" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 n1
+  FCoverage: 8 nullmark
+  FCoverage: 777 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2 th2 th2r3 th2r3u1 th2r3u2 th2u1 th2u2 th3 th3r1 th3r3 th3r3u1 th3r3u2 th3th3 th3th3u1 th3th3u2 th3th4 th3th4r3 th3th4u1 th3th4u2 th3u1 th3u2 th4 th4r1 th4r3 th4r3u1 th4r3u2 th4u1 th4u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 80" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 n1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 777 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2 th2 th2r3 th2r3u1 th2r3u2 th2u1 th2u2 th3 th3r1 th3r3 th3r3u1 th3r3u2 th3th3 th3th3u1 th3th3u2 th3th4 th3th4r3 th3th4u1 th3th4u2 th3u1 th3u2 th4 th4r1 th4r3 th4r3u1 th4r3u2 th4u1 th4u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 79" 0 0 0 1
+ 1 2 1
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 n1
+  FCoverage: 777 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2 th2 th2r3 th2r3u1 th2r3u2 th2u1 th2u2 th3 th3r1 th3r3 th3r3u1 th3r3u2 th3th3 th3th3u1 th3th3u2 th3th4 th3th4r3 th3th4u1 th3th4u2 th3u1 th3u2 th4 th4r1 th4r3 th4r3u1 th4r3u2 th4u1 th4u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 78" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 10 m1p1 p2 v1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 103 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 77" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 10 m1p1 p2 v1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 8 nullmark
+  FCoverage: 103 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 76" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 10 m1p1 p2 v1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 103 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 75" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 10 m1p1 p2 v1
+  FCoverage: 8 nullmark
+  FCoverage: 103 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 74" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 10 m1p1 p2 v1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 103 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 73" 0 0 0 1
+ 1 2 1
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 10 m1p1 p2 v1
+  FCoverage: 103 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 72" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 m1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 290 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 p1 p1l3 p1l3u1 p1l3u2 p1p1 p1p1r3 p1p1u1 p1p1u2 p1r1 p1r3 p1r3u1 p1r3u2 p1u1 p1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 71" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 m1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 8 nullmark
+  FCoverage: 290 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 p1 p1l3 p1l3u1 p1l3u2 p1p1 p1p1r3 p1p1u1 p1p1u2 p1r1 p1r3 p1r3u1 p1r3u2 p1u1 p1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 70" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 m1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 290 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 p1 p1l3 p1l3u1 p1l3u2 p1p1 p1p1r3 p1p1u1 p1p1u2 p1r1 p1r3 p1r3u1 p1r3u2 p1u1 p1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 69" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 m1
+  FCoverage: 8 nullmark
+  FCoverage: 290 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 p1 p1l3 p1l3u1 p1l3u2 p1p1 p1p1r3 p1p1u1 p1p1u2 p1r1 p1r3 p1r3u1 p1r3u2 p1u1 p1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 68" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 m1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 290 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 p1 p1l3 p1l3u1 p1l3u2 p1p1 p1p1r3 p1p1u1 p1p1u2 p1r1 p1r3 p1r3u1 p1r3u2 p1u1 p1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 67" 0 0 0 1
+ 1 2 1
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 m1
+  FCoverage: 290 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 p1 p1l3 p1l3u1 p1l3u2 p1p1 p1p1r3 p1p1u1 p1p1u2 p1r1 p1r3 p1r3u1 p1r3u2 p1u1 p1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 66" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 lh
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 50 lh lhlh lhlhu1 lhlhu2 lhr3 lhr3u1 lhr3u2 lhu1 lhu2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 65" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 lh
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 8 nullmark
+  FCoverage: 50 lh lhlh lhlhu1 lhlhu2 lhr3 lhr3u1 lhr3u2 lhu1 lhu2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 64" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 lh
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 50 lh lhlh lhlhu1 lhlhu2 lhr3 lhr3u1 lhr3u2 lhu1 lhu2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 63" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 lh
+  FCoverage: 8 nullmark
+  FCoverage: 50 lh lhlh lhlhu1 lhlhu2 lhr3 lhr3u1 lhr3u2 lhu1 lhu2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 62" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 lh
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 50 lh lhlh lhlhu1 lhlhu2 lhr3 lhr3u1 lhr3u2 lhu1 lhu2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 61" 0 0 0 1
+ 1 2 1
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 lh
+  FCoverage: 50 lh lhlh lhlhu1 lhlhu2 lhr3 lhr3u1 lhr3u2 lhu1 lhu2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 60" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 l3
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 1020 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 k1 k1k1 k1k1r1 k1k1r3 k1k1r3u1 k1k1r3u2 k1k1u1 k1k1u2 k1l3 k1l3u1 k1l3u2 k1r1 k1r3 k1r3u1 k1r3u2 k1sh k1shr3 k1shu1 k1shu2 k1th1 k1th1r1 k1th1r3 k1u1 k1u2 k3 k3k3 k3k3u1 k3k3u2 k3l3 k3l3u1 k3l3u2 k3m1 k3m1r3 k3n1 k3n1r3 k3n1u1 k3r1 k3r3 k3r3u1 k3r3u2 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k3u1 k3u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 p1 p1l3 p1l3u1 p1l3u2 p1p1 p1p1r3 p1p1u1 p1p1u2 p1r1 p1r3 p1r3u1 p1r3u2 p1u1 p1u2 p2 p2l3 p2l3u1 p2l3u2 p2r3 p2r3u1 p2r3u2 p2u1 p2u2 p3 p3l3 p3l3u1 p3l3u2 p3p3 p3p3u1 p3p3u2 p3r1 p3r3 p3r3u1 p3r3u2 p3u1 p3u2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 59" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 l3
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 8 nullmark
+  FCoverage: 1020 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 k1 k1k1 k1k1r1 k1k1r3 k1k1r3u1 k1k1r3u2 k1k1u1 k1k1u2 k1l3 k1l3u1 k1l3u2 k1r1 k1r3 k1r3u1 k1r3u2 k1sh k1shr3 k1shu1 k1shu2 k1th1 k1th1r1 k1th1r3 k1u1 k1u2 k3 k3k3 k3k3u1 k3k3u2 k3l3 k3l3u1 k3l3u2 k3m1 k3m1r3 k3n1 k3n1r3 k3n1u1 k3r1 k3r3 k3r3u1 k3r3u2 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k3u1 k3u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 p1 p1l3 p1l3u1 p1l3u2 p1p1 p1p1r3 p1p1u1 p1p1u2 p1r1 p1r3 p1r3u1 p1r3u2 p1u1 p1u2 p2 p2l3 p2l3u1 p2l3u2 p2r3 p2r3u1 p2r3u2 p2u1 p2u2 p3 p3l3 p3l3u1 p3l3u2 p3p3 p3p3u1 p3p3u2 p3r1 p3r3 p3r3u1 p3r3u2 p3u1 p3u2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 58" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 l3
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 1020 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 k1 k1k1 k1k1r1 k1k1r3 k1k1r3u1 k1k1r3u2 k1k1u1 k1k1u2 k1l3 k1l3u1 k1l3u2 k1r1 k1r3 k1r3u1 k1r3u2 k1sh k1shr3 k1shu1 k1shu2 k1th1 k1th1r1 k1th1r3 k1u1 k1u2 k3 k3k3 k3k3u1 k3k3u2 k3l3 k3l3u1 k3l3u2 k3m1 k3m1r3 k3n1 k3n1r3 k3n1u1 k3r1 k3r3 k3r3u1 k3r3u2 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k3u1 k3u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 p1 p1l3 p1l3u1 p1l3u2 p1p1 p1p1r3 p1p1u1 p1p1u2 p1r1 p1r3 p1r3u1 p1r3u2 p1u1 p1u2 p2 p2l3 p2l3u1 p2l3u2 p2r3 p2r3u1 p2r3u2 p2u1 p2u2 p3 p3l3 p3l3u1 p3l3u2 p3p3 p3p3u1 p3p3u2 p3r1 p3r3 p3r3u1 p3r3u2 p3u1 p3u2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 57" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 l3
+  FCoverage: 8 nullmark
+  FCoverage: 1020 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 k1 k1k1 k1k1r1 k1k1r3 k1k1r3u1 k1k1r3u2 k1k1u1 k1k1u2 k1l3 k1l3u1 k1l3u2 k1r1 k1r3 k1r3u1 k1r3u2 k1sh k1shr3 k1shu1 k1shu2 k1th1 k1th1r1 k1th1r3 k1u1 k1u2 k3 k3k3 k3k3u1 k3k3u2 k3l3 k3l3u1 k3l3u2 k3m1 k3m1r3 k3n1 k3n1r3 k3n1u1 k3r1 k3r3 k3r3u1 k3r3u2 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k3u1 k3u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 p1 p1l3 p1l3u1 p1l3u2 p1p1 p1p1r3 p1p1u1 p1p1u2 p1r1 p1r3 p1r3u1 p1r3u2 p1u1 p1u2 p2 p2l3 p2l3u1 p2l3u2 p2r3 p2r3u1 p2r3u2 p2u1 p2u2 p3 p3l3 p3l3u1 p3l3u2 p3p3 p3p3u1 p3p3u2 p3r1 p3r3 p3r3u1 p3r3u2 p3u1 p3u2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 56" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 l3
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 1020 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 k1 k1k1 k1k1r1 k1k1r3 k1k1r3u1 k1k1r3u2 k1k1u1 k1k1u2 k1l3 k1l3u1 k1l3u2 k1r1 k1r3 k1r3u1 k1r3u2 k1sh k1shr3 k1shu1 k1shu2 k1th1 k1th1r1 k1th1r3 k1u1 k1u2 k3 k3k3 k3k3u1 k3k3u2 k3l3 k3l3u1 k3l3u2 k3m1 k3m1r3 k3n1 k3n1r3 k3n1u1 k3r1 k3r3 k3r3u1 k3r3u2 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k3u1 k3u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 p1 p1l3 p1l3u1 p1l3u2 p1p1 p1p1r3 p1p1u1 p1p1u2 p1r1 p1r3 p1r3u1 p1r3u2 p1u1 p1u2 p2 p2l3 p2l3u1 p2l3u2 p2r3 p2r3u1 p2r3u2 p2u1 p2u2 p3 p3l3 p3l3u1 p3l3u2 p3p3 p3p3u1 p3p3u2 p3r1 p3r3 p3r3u1 p3r3u2 p3u1 p3u2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 55" 0 0 0 1
+ 1 2 1
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 l3
+  FCoverage: 1020 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 k1 k1k1 k1k1r1 k1k1r3 k1k1r3u1 k1k1r3u2 k1k1u1 k1k1u2 k1l3 k1l3u1 k1l3u2 k1r1 k1r3 k1r3u1 k1r3u2 k1sh k1shr3 k1shu1 k1shu2 k1th1 k1th1r1 k1th1r3 k1u1 k1u2 k3 k3k3 k3k3u1 k3k3u2 k3l3 k3l3u1 k3l3u2 k3m1 k3m1r3 k3n1 k3n1r3 k3n1u1 k3r1 k3r3 k3r3u1 k3r3u2 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k3u1 k3u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 p1 p1l3 p1l3u1 p1l3u2 p1p1 p1p1r3 p1p1u1 p1p1u2 p1r1 p1r3 p1r3u1 p1r3u2 p1u1 p1u2 p2 p2l3 p2l3u1 p2l3u2 p2r3 p2r3u1 p2r3u2 p2u1 p2u2 p3 p3l3 p3l3u1 p3l3u2 p3p3 p3p3u1 p3p3u2 p3r1 p3r3 p3r3u1 p3r3u2 p3u1 p3u2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 54" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 5 k3th3
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 43 th4 th4r1 th4r3 th4r3u1 th4r3u2 th4u1 th4u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 53" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 5 k3th3
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 8 nullmark
+  FCoverage: 43 th4 th4r1 th4r3 th4r3u1 th4r3u2 th4u1 th4u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 52" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 5 k3th3
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 43 th4 th4r1 th4r3 th4r3u1 th4r3u2 th4u1 th4u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 51" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 5 k3th3
+  FCoverage: 8 nullmark
+  FCoverage: 43 th4 th4r1 th4r3 th4r3u1 th4r3u2 th4u1 th4u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 50" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 5 k3th3
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 43 th4 th4r1 th4r3 th4r3u1 th4r3u2 th4u1 th4u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 49" 0 0 0 1
+ 1 2 1
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 5 k3th3
+  FCoverage: 43 th4 th4r1 th4r3 th4r3u1 th4r3u2 th4u1 th4u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 48" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 k3
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 700 k3 k3k3 k3k3u1 k3k3u2 k3l3 k3l3u1 k3l3u2 k3m1 k3m1r3 k3n1 k3n1r3 k3n1u1 k3r1 k3r3 k3r3u1 k3r3u2 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k3u1 k3u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2 th3 th3r1 th3r3 th3r3u1 th3r3u2 th3th3 th3th3u1 th3th3u2 th3th4 th3th4r3 th3th4u1 th3th4u2 th3u1 th3u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 47" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 k3
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 8 nullmark
+  FCoverage: 700 k3 k3k3 k3k3u1 k3k3u2 k3l3 k3l3u1 k3l3u2 k3m1 k3m1r3 k3n1 k3n1r3 k3n1u1 k3r1 k3r3 k3r3u1 k3r3u2 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k3u1 k3u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2 th3 th3r1 th3r3 th3r3u1 th3r3u2 th3th3 th3th3u1 th3th3u2 th3th4 th3th4r3 th3th4u1 th3th4u2 th3u1 th3u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 46" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 k3
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 700 k3 k3k3 k3k3u1 k3k3u2 k3l3 k3l3u1 k3l3u2 k3m1 k3m1r3 k3n1 k3n1r3 k3n1u1 k3r1 k3r3 k3r3u1 k3r3u2 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k3u1 k3u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2 th3 th3r1 th3r3 th3r3u1 th3r3u2 th3th3 th3th3u1 th3th3u2 th3th4 th3th4r3 th3th4u1 th3th4u2 th3u1 th3u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 45" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 k3
+  FCoverage: 8 nullmark
+  FCoverage: 700 k3 k3k3 k3k3u1 k3k3u2 k3l3 k3l3u1 k3l3u2 k3m1 k3m1r3 k3n1 k3n1r3 k3n1u1 k3r1 k3r3 k3r3u1 k3r3u2 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k3u1 k3u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2 th3 th3r1 th3r3 th3r3u1 th3r3u2 th3th3 th3th3u1 th3th3u2 th3th4 th3th4r3 th3th4u1 th3th4u2 th3u1 th3u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 44" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 k3
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 700 k3 k3k3 k3k3u1 k3k3u2 k3l3 k3l3u1 k3l3u2 k3m1 k3m1r3 k3n1 k3n1r3 k3n1u1 k3r1 k3r3 k3r3u1 k3r3u2 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k3u1 k3u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2 th3 th3r1 th3r3 th3r3u1 th3r3u2 th3th3 th3th3u1 th3th3u2 th3th4 th3th4r3 th3th4u1 th3th4u2 th3u1 th3u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 43" 0 0 0 1
+ 1 2 1
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 k3
+  FCoverage: 700 k3 k3k3 k3k3u1 k3k3u2 k3l3 k3l3u1 k3l3u2 k3m1 k3m1r3 k3n1 k3n1r3 k3n1u1 k3r1 k3r3 k3r3u1 k3r3u2 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k3u1 k3u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2 th3 th3r1 th3r3 th3r3u1 th3r3u2 th3th3 th3th3u1 th3th3u2 th3th4 th3th4r3 th3th4u1 th3th4u2 th3u1 th3u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 42" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 k1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 515 k1 k1k1 k1k1r1 k1k1r3 k1k1r3u1 k1k1r3u2 k1k1u1 k1k1u2 k1l3 k1l3u1 k1l3u2 k1r1 k1r3 k1r3u1 k1r3u2 k1sh k1shr3 k1shu1 k1shu2 k1th1 k1th1r1 k1th1r3 k1u1 k1u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 sh shr3 shu1 shu2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 41" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 k1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 8 nullmark
+  FCoverage: 515 k1 k1k1 k1k1r1 k1k1r3 k1k1r3u1 k1k1r3u2 k1k1u1 k1k1u2 k1l3 k1l3u1 k1l3u2 k1r1 k1r3 k1r3u1 k1r3u2 k1sh k1shr3 k1shu1 k1shu2 k1th1 k1th1r1 k1th1r3 k1u1 k1u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 sh shr3 shu1 shu2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 40" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 k1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 515 k1 k1k1 k1k1r1 k1k1r3 k1k1r3u1 k1k1r3u2 k1k1u1 k1k1u2 k1l3 k1l3u1 k1l3u2 k1r1 k1r3 k1r3u1 k1r3u2 k1sh k1shr3 k1shu1 k1shu2 k1th1 k1th1r1 k1th1r3 k1u1 k1u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 sh shr3 shu1 shu2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 39" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 k1
+  FCoverage: 8 nullmark
+  FCoverage: 515 k1 k1k1 k1k1r1 k1k1r3 k1k1r3u1 k1k1r3u2 k1k1u1 k1k1u2 k1l3 k1l3u1 k1l3u2 k1r1 k1r3 k1r3u1 k1r3u2 k1sh k1shr3 k1shu1 k1shu2 k1th1 k1th1r1 k1th1r3 k1u1 k1u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 sh shr3 shu1 shu2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 38" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 k1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 515 k1 k1k1 k1k1r1 k1k1r3 k1k1r3u1 k1k1r3u2 k1k1u1 k1k1u2 k1l3 k1l3u1 k1l3u2 k1r1 k1r3 k1r3u1 k1r3u2 k1sh k1shr3 k1shu1 k1shu2 k1th1 k1th1r1 k1th1r3 k1u1 k1u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 sh shr3 shu1 shu2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 37" 0 0 0 1
+ 1 2 1
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 k1
+  FCoverage: 515 k1 k1k1 k1k1r1 k1k1r3 k1k1r3u1 k1k1r3u2 k1k1u1 k1k1u2 k1l3 k1l3u1 k1l3u2 k1r1 k1r3 k1r3u1 k1r3u2 k1sh k1shr3 k1shu1 k1shu2 k1th1 k1th1r1 k1th1r3 k1u1 k1u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 sh shr3 shu1 shu2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 36" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 h1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 457 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 35" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 h1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 8 nullmark
+  FCoverage: 457 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 34" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 h1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 457 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 33" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 h1
+  FCoverage: 8 nullmark
+  FCoverage: 457 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 32" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 h1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 457 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 31" 0 0 0 1
+ 1 2 1
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 2 h1
+  FCoverage: 457 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 l4 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 30" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 3 ch3
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 216 ch3 ch3ch3 ch3ch3r1 ch3ch3r3 ch3ch3u1 ch3ch3u2 ch3nj ch3njr3 ch3r1 ch3r3 ch3u1 ch3u2 nj njch1 njch1r3 njch1u1 njch1u2 njch2 njch2r3 njch3 njch3r3 njch3u1 njch3u2 njnj njnjr3 njnju1 njnju2 njr3 njr3u1 njr3u2 nju1 nju2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 29" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 3 ch3
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 8 nullmark
+  FCoverage: 216 ch3 ch3ch3 ch3ch3r1 ch3ch3r3 ch3ch3u1 ch3ch3u2 ch3nj ch3njr3 ch3r1 ch3r3 ch3u1 ch3u2 nj njch1 njch1r3 njch1u1 njch1u2 njch2 njch2r3 njch3 njch3r3 njch3u1 njch3u2 njnj njnjr3 njnju1 njnju2 njr3 njr3u1 njr3u2 nju1 nju2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 28" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 3 ch3
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 216 ch3 ch3ch3 ch3ch3r1 ch3ch3r3 ch3ch3u1 ch3ch3u2 ch3nj ch3njr3 ch3r1 ch3r3 ch3u1 ch3u2 nj njch1 njch1r3 njch1u1 njch1u2 njch2 njch2r3 njch3 njch3r3 njch3u1 njch3u2 njnj njnjr3 njnju1 njnju2 njr3 njr3u1 njr3u2 nju1 nju2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 27" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 3 ch3
+  FCoverage: 8 nullmark
+  FCoverage: 216 ch3 ch3ch3 ch3ch3r1 ch3ch3r3 ch3ch3u1 ch3ch3u2 ch3nj ch3njr3 ch3r1 ch3r3 ch3u1 ch3u2 nj njch1 njch1r3 njch1u1 njch1u2 njch2 njch2r3 njch3 njch3r3 njch3u1 njch3u2 njnj njnjr3 njnju1 njnju2 njr3 njr3u1 njr3u2 nju1 nju2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 26" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 3 ch3
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 216 ch3 ch3ch3 ch3ch3r1 ch3ch3r3 ch3ch3u1 ch3ch3u2 ch3nj ch3njr3 ch3r1 ch3r3 ch3u1 ch3u2 nj njch1 njch1r3 njch1u1 njch1u2 njch2 njch2r3 njch3 njch3r3 njch3u1 njch3u2 njnj njnjr3 njnju1 njnju2 njr3 njr3u1 njr3u2 nju1 nju2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 25" 0 0 0 1
+ 1 2 1
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 3 ch3
+  FCoverage: 216 ch3 ch3ch3 ch3ch3r1 ch3ch3r3 ch3ch3u1 ch3ch3u2 ch3nj ch3njr3 ch3r1 ch3r3 ch3u1 ch3u2 nj njch1 njch1r3 njch1u1 njch1u2 njch2 njch2r3 njch3 njch3r3 njch3u1 njch3u2 njnj njnjr3 njnju1 njnju2 njr3 njr3u1 njr3u2 nju1 nju2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 24" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 3 ch1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 113 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 ch2 ch2r1 ch2r3 ch2r3u1 ch2r3u2 ch2u1 ch2u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 23" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 3 ch1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 8 nullmark
+  FCoverage: 113 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 ch2 ch2r1 ch2r3 ch2r3u1 ch2r3u2 ch2u1 ch2u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 22" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 3 ch1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 113 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 ch2 ch2r1 ch2r3 ch2r3u1 ch2r3u2 ch2u1 ch2u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 21" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 3 ch1
+  FCoverage: 8 nullmark
+  FCoverage: 113 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 ch2 ch2r1 ch2r3 ch2r3u1 ch2r3u2 ch2u1 ch2u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 20" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 3 ch1
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 113 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 ch2 ch2r1 ch2r3 ch2r3u1 ch2r3u2 ch2u1 ch2u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 19" 0 0 0 1
+ 1 2 1
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 3 ch1
+  FCoverage: 113 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 ch2 ch2r1 ch2r3 ch2r3u1 ch2r3u2 ch2u1 ch2u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 18" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 53 k1cil l3cil lhcil m1cil n1cil nhcil r3cil y1cil zhcil
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 2883 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 ch2 ch2r1 ch2r3 ch2r3u1 ch2r3u2 ch2u1 ch2u2 ch3 ch3ch3 ch3ch3r1 ch3ch3r3 ch3ch3u1 ch3ch3u2 ch3nj ch3njr3 ch3r1 ch3r3 ch3u1 ch3u2 ch4 ch4r1 ch4r3 ch4r3u1 ch4r3u2 ch4u1 ch4u2 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r1 h1r3 h1r3u1 h1r3u2 h1u1 h1u2 k1 k1k1 k1k1r1 k1k1r3 k1k1r3u1 k1k1r3u2 k1k1u1 k1k1u2 k1l3 k1l3u1 k1l3u2 k1r1 k1r3 k1r3u1 k1r3u2 k1sh k1shr3 k1shu1 k1shu2 k1th1 k1th1r1 k1th1r3 k1u1 k1u2 k2 k2r3 k2r3u1 k2r3u2 k2u1 k2u2 k3 k3k3 k3k3u1 k3k3u2 k3l3 k3l3u1 k3l3u2 k3m1 k3m1r3 k3n1 k3n1r3 k3n1u1 k3r1 k3r3 k3r3u1 k3r3u2 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k3u1 k3u2 k4 k4r1 k4r3 k4u1 k4u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 lh lhlh lhlhu1 lhlhu2 lhr3 lhr3u1 lhr3u2 lhu1 lhu2 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1rh n1rhu1 n1rhu2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2 n2 n2r3 n2r3u1 n2r3u2 ng ngk1 ngk1r1 ngk1r3 ngk1u1 ngk1u2 ngng ngngr3 ngngu1 ngngu2 ngr3 ngr3u1 ngr3u2 ngu1 ngu2 nh nhm1 nhm1r3 nhm1u1 nhm1u2 nhnh nhnhu1 nhnhu2 nhr3 nhr3u1 nhr3u2 nht1 nht1r3 nht1u1 nht1u2 nht3 nht3r3 nht3u1 nht3u2 nhu1 nhu2 nj njch1 njch1r3 njch1u1 njch1u2 njch2 njch2r3 njch3 njch3r3 njch3u1 njch3u2 njnj njnjr3 njnju1 njnju2 njr3 njr3u1 njr3u2 nju1 nju2 p1 p1l3 p1l3u1 p1l3u2 p1p1 p1p1r3 p1p1u1 p1p1u2 p1r1 p1r3 p1r3u1 p1r3u2 p1u1 p1u2 p2 p2l3 p2l3u1 p2l3u2 p2r3 p2r3u1 p2r3u2 p2u1 p2u2 p3 p3l3 p3l3u1 p3l3u2 p3p3 p3p3u1 p3p3u2 p3r1 p3r3 p3r3u1 p3r3u2 p3u1 p3u2 p4 p4r1 p4r3 p4r3u1 p4r3u2 p4u1 p4u2 r3 r3r3 r3r3u1 r3r3u2 r3u1 r3u2 r4 r4.disc rh rh_half rh_halfr3 rh_halfr3u1 rh_halfr3u2 rhr3 rhr3u1 rhr3u2 rhrh rhrh_horiz_r3 rhrhu1 rhrhu2 rhu1 rhu2 s1 s1l3 s1l3u1 s1l3u2 s1r1 s1r3 s1r3u1 s1r3u2 s1s1 s1s1u1 s1s1u2 s1th2 s1th2r3 s1th2u1 s1th2u2 s1u1 s1u2 sh shr3 shu1 shu2 t1 t1r3 t1r3u1 t1r3u2 t1t1 t1t1u1 t1t1u2 t1u1 t1u2 t2 t2r3 t2r3u1 t2r3u2 t2u1 t2u2 t3 t3r3 t3r3u1 t3r3u2 t3t3 t3t3u1 t3t4 t3u1 t3u2 t4 t4r3 t4u1 t4u2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2 th2 th2r3 th2r3u1 th2r3u2 th2u1 th2u2 th3 th3r1 th3r3 th3r3u1 th3r3u2 th3th3 th3th3u1 th3th3u2 th3th4 th3th4r3 th3th4u1 th3th4u2 th3u1 th3u2 th4 th4r1 th4r3 th4r3u1 th4r3u2 th4u1 th4u2 v1 v1l3 v1r1 v1r3 v1u1 v1u2 v1v1 v1v1u1 v1v1u2 y1 y1r3 y1r3u1 y1r3u2 y1u1 y1u2 y1y1 y1y1u1 y1y1u2 z1 z1ch1 z1ch1r1 z1ch1r3 z1ch1u1 z1ch1u2 z1l3 z1r1 z1r3 z1r3u1 z1r3u2 z1u1 z1u2 z1z1 z1z1u1 z1z1u2 zh zhr3 zhr3u1 zhr3u2 zhu1 zhu2 zhv1
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 17" 0 0 0 1
+ 1 2 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 53 k1cil l3cil lhcil m1cil n1cil nhcil r3cil y1cil zhcil
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 8 nullmark
+  FCoverage: 2883 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 ch2 ch2r1 ch2r3 ch2r3u1 ch2r3u2 ch2u1 ch2u2 ch3 ch3ch3 ch3ch3r1 ch3ch3r3 ch3ch3u1 ch3ch3u2 ch3nj ch3njr3 ch3r1 ch3r3 ch3u1 ch3u2 ch4 ch4r1 ch4r3 ch4r3u1 ch4r3u2 ch4u1 ch4u2 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r1 h1r3 h1r3u1 h1r3u2 h1u1 h1u2 k1 k1k1 k1k1r1 k1k1r3 k1k1r3u1 k1k1r3u2 k1k1u1 k1k1u2 k1l3 k1l3u1 k1l3u2 k1r1 k1r3 k1r3u1 k1r3u2 k1sh k1shr3 k1shu1 k1shu2 k1th1 k1th1r1 k1th1r3 k1u1 k1u2 k2 k2r3 k2r3u1 k2r3u2 k2u1 k2u2 k3 k3k3 k3k3u1 k3k3u2 k3l3 k3l3u1 k3l3u2 k3m1 k3m1r3 k3n1 k3n1r3 k3n1u1 k3r1 k3r3 k3r3u1 k3r3u2 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k3u1 k3u2 k4 k4r1 k4r3 k4u1 k4u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 lh lhlh lhlhu1 lhlhu2 lhr3 lhr3u1 lhr3u2 lhu1 lhu2 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1rh n1rhu1 n1rhu2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2 n2 n2r3 n2r3u1 n2r3u2 ng ngk1 ngk1r1 ngk1r3 ngk1u1 ngk1u2 ngng ngngr3 ngngu1 ngngu2 ngr3 ngr3u1 ngr3u2 ngu1 ngu2 nh nhm1 nhm1r3 nhm1u1 nhm1u2 nhnh nhnhu1 nhnhu2 nhr3 nhr3u1 nhr3u2 nht1 nht1r3 nht1u1 nht1u2 nht3 nht3r3 nht3u1 nht3u2 nhu1 nhu2 nj njch1 njch1r3 njch1u1 njch1u2 njch2 njch2r3 njch3 njch3r3 njch3u1 njch3u2 njnj njnjr3 njnju1 njnju2 njr3 njr3u1 njr3u2 nju1 nju2 p1 p1l3 p1l3u1 p1l3u2 p1p1 p1p1r3 p1p1u1 p1p1u2 p1r1 p1r3 p1r3u1 p1r3u2 p1u1 p1u2 p2 p2l3 p2l3u1 p2l3u2 p2r3 p2r3u1 p2r3u2 p2u1 p2u2 p3 p3l3 p3l3u1 p3l3u2 p3p3 p3p3u1 p3p3u2 p3r1 p3r3 p3r3u1 p3r3u2 p3u1 p3u2 p4 p4r1 p4r3 p4r3u1 p4r3u2 p4u1 p4u2 r3 r3r3 r3r3u1 r3r3u2 r3u1 r3u2 r4 r4.disc rh rh_half rh_halfr3 rh_halfr3u1 rh_halfr3u2 rhr3 rhr3u1 rhr3u2 rhrh rhrh_horiz_r3 rhrhu1 rhrhu2 rhu1 rhu2 s1 s1l3 s1l3u1 s1l3u2 s1r1 s1r3 s1r3u1 s1r3u2 s1s1 s1s1u1 s1s1u2 s1th2 s1th2r3 s1th2u1 s1th2u2 s1u1 s1u2 sh shr3 shu1 shu2 t1 t1r3 t1r3u1 t1r3u2 t1t1 t1t1u1 t1t1u2 t1u1 t1u2 t2 t2r3 t2r3u1 t2r3u2 t2u1 t2u2 t3 t3r3 t3r3u1 t3r3u2 t3t3 t3t3u1 t3t4 t3u1 t3u2 t4 t4r3 t4u1 t4u2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2 th2 th2r3 th2r3u1 th2r3u2 th2u1 th2u2 th3 th3r1 th3r3 th3r3u1 th3r3u2 th3th3 th3th3u1 th3th3u2 th3th4 th3th4r3 th3th4u1 th3th4u2 th3u1 th3u2 th4 th4r1 th4r3 th4r3u1 th4r3u2 th4u1 th4u2 v1 v1l3 v1r1 v1r3 v1u1 v1u2 v1v1 v1v1u1 v1v1u2 y1 y1r3 y1r3u1 y1r3u2 y1u1 y1u2 y1y1 y1y1u1 y1y1u2 z1 z1ch1 z1ch1r1 z1ch1r3 z1ch1u1 z1ch1u2 z1l3 z1r1 z1r3 z1r3u1 z1r3u2 z1u1 z1u2 z1z1 z1z1u1 z1z1u2 zh zhr3 zhr3u1 zhr3u2 zhu1 zhu2 zhv1
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 16" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 53 k1cil l3cil lhcil m1cil n1cil nhcil r3cil y1cil zhcil
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 2883 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 ch2 ch2r1 ch2r3 ch2r3u1 ch2r3u2 ch2u1 ch2u2 ch3 ch3ch3 ch3ch3r1 ch3ch3r3 ch3ch3u1 ch3ch3u2 ch3nj ch3njr3 ch3r1 ch3r3 ch3u1 ch3u2 ch4 ch4r1 ch4r3 ch4r3u1 ch4r3u2 ch4u1 ch4u2 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r1 h1r3 h1r3u1 h1r3u2 h1u1 h1u2 k1 k1k1 k1k1r1 k1k1r3 k1k1r3u1 k1k1r3u2 k1k1u1 k1k1u2 k1l3 k1l3u1 k1l3u2 k1r1 k1r3 k1r3u1 k1r3u2 k1sh k1shr3 k1shu1 k1shu2 k1th1 k1th1r1 k1th1r3 k1u1 k1u2 k2 k2r3 k2r3u1 k2r3u2 k2u1 k2u2 k3 k3k3 k3k3u1 k3k3u2 k3l3 k3l3u1 k3l3u2 k3m1 k3m1r3 k3n1 k3n1r3 k3n1u1 k3r1 k3r3 k3r3u1 k3r3u2 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k3u1 k3u2 k4 k4r1 k4r3 k4u1 k4u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 lh lhlh lhlhu1 lhlhu2 lhr3 lhr3u1 lhr3u2 lhu1 lhu2 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1rh n1rhu1 n1rhu2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2 n2 n2r3 n2r3u1 n2r3u2 ng ngk1 ngk1r1 ngk1r3 ngk1u1 ngk1u2 ngng ngngr3 ngngu1 ngngu2 ngr3 ngr3u1 ngr3u2 ngu1 ngu2 nh nhm1 nhm1r3 nhm1u1 nhm1u2 nhnh nhnhu1 nhnhu2 nhr3 nhr3u1 nhr3u2 nht1 nht1r3 nht1u1 nht1u2 nht3 nht3r3 nht3u1 nht3u2 nhu1 nhu2 nj njch1 njch1r3 njch1u1 njch1u2 njch2 njch2r3 njch3 njch3r3 njch3u1 njch3u2 njnj njnjr3 njnju1 njnju2 njr3 njr3u1 njr3u2 nju1 nju2 p1 p1l3 p1l3u1 p1l3u2 p1p1 p1p1r3 p1p1u1 p1p1u2 p1r1 p1r3 p1r3u1 p1r3u2 p1u1 p1u2 p2 p2l3 p2l3u1 p2l3u2 p2r3 p2r3u1 p2r3u2 p2u1 p2u2 p3 p3l3 p3l3u1 p3l3u2 p3p3 p3p3u1 p3p3u2 p3r1 p3r3 p3r3u1 p3r3u2 p3u1 p3u2 p4 p4r1 p4r3 p4r3u1 p4r3u2 p4u1 p4u2 r3 r3r3 r3r3u1 r3r3u2 r3u1 r3u2 r4 r4.disc rh rh_half rh_halfr3 rh_halfr3u1 rh_halfr3u2 rhr3 rhr3u1 rhr3u2 rhrh rhrh_horiz_r3 rhrhu1 rhrhu2 rhu1 rhu2 s1 s1l3 s1l3u1 s1l3u2 s1r1 s1r3 s1r3u1 s1r3u2 s1s1 s1s1u1 s1s1u2 s1th2 s1th2r3 s1th2u1 s1th2u2 s1u1 s1u2 sh shr3 shu1 shu2 t1 t1r3 t1r3u1 t1r3u2 t1t1 t1t1u1 t1t1u2 t1u1 t1u2 t2 t2r3 t2r3u1 t2r3u2 t2u1 t2u2 t3 t3r3 t3r3u1 t3r3u2 t3t3 t3t3u1 t3t4 t3u1 t3u2 t4 t4r3 t4u1 t4u2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2 th2 th2r3 th2r3u1 th2r3u2 th2u1 th2u2 th3 th3r1 th3r3 th3r3u1 th3r3u2 th3th3 th3th3u1 th3th3u2 th3th4 th3th4r3 th3th4u1 th3th4u2 th3u1 th3u2 th4 th4r1 th4r3 th4r3u1 th4r3u2 th4u1 th4u2 v1 v1l3 v1r1 v1r3 v1u1 v1u2 v1v1 v1v1u1 v1v1u2 y1 y1r3 y1r3u1 y1r3u2 y1u1 y1u2 y1y1 y1y1u1 y1y1u2 z1 z1ch1 z1ch1r1 z1ch1r3 z1ch1u1 z1ch1u2 z1l3 z1r1 z1r3 z1r3u1 z1r3u2 z1u1 z1u2 z1z1 z1z1u1 z1z1u2 zh zhr3 zhr3u1 zhr3u2 zhu1 zhu2 zhv1
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 15" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 53 k1cil l3cil lhcil m1cil n1cil nhcil r3cil y1cil zhcil
+  FCoverage: 8 nullmark
+  FCoverage: 2883 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 ch2 ch2r1 ch2r3 ch2r3u1 ch2r3u2 ch2u1 ch2u2 ch3 ch3ch3 ch3ch3r1 ch3ch3r3 ch3ch3u1 ch3ch3u2 ch3nj ch3njr3 ch3r1 ch3r3 ch3u1 ch3u2 ch4 ch4r1 ch4r3 ch4r3u1 ch4r3u2 ch4u1 ch4u2 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r1 h1r3 h1r3u1 h1r3u2 h1u1 h1u2 k1 k1k1 k1k1r1 k1k1r3 k1k1r3u1 k1k1r3u2 k1k1u1 k1k1u2 k1l3 k1l3u1 k1l3u2 k1r1 k1r3 k1r3u1 k1r3u2 k1sh k1shr3 k1shu1 k1shu2 k1th1 k1th1r1 k1th1r3 k1u1 k1u2 k2 k2r3 k2r3u1 k2r3u2 k2u1 k2u2 k3 k3k3 k3k3u1 k3k3u2 k3l3 k3l3u1 k3l3u2 k3m1 k3m1r3 k3n1 k3n1r3 k3n1u1 k3r1 k3r3 k3r3u1 k3r3u2 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k3u1 k3u2 k4 k4r1 k4r3 k4u1 k4u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 lh lhlh lhlhu1 lhlhu2 lhr3 lhr3u1 lhr3u2 lhu1 lhu2 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1rh n1rhu1 n1rhu2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2 n2 n2r3 n2r3u1 n2r3u2 ng ngk1 ngk1r1 ngk1r3 ngk1u1 ngk1u2 ngng ngngr3 ngngu1 ngngu2 ngr3 ngr3u1 ngr3u2 ngu1 ngu2 nh nhm1 nhm1r3 nhm1u1 nhm1u2 nhnh nhnhu1 nhnhu2 nhr3 nhr3u1 nhr3u2 nht1 nht1r3 nht1u1 nht1u2 nht3 nht3r3 nht3u1 nht3u2 nhu1 nhu2 nj njch1 njch1r3 njch1u1 njch1u2 njch2 njch2r3 njch3 njch3r3 njch3u1 njch3u2 njnj njnjr3 njnju1 njnju2 njr3 njr3u1 njr3u2 nju1 nju2 p1 p1l3 p1l3u1 p1l3u2 p1p1 p1p1r3 p1p1u1 p1p1u2 p1r1 p1r3 p1r3u1 p1r3u2 p1u1 p1u2 p2 p2l3 p2l3u1 p2l3u2 p2r3 p2r3u1 p2r3u2 p2u1 p2u2 p3 p3l3 p3l3u1 p3l3u2 p3p3 p3p3u1 p3p3u2 p3r1 p3r3 p3r3u1 p3r3u2 p3u1 p3u2 p4 p4r1 p4r3 p4r3u1 p4r3u2 p4u1 p4u2 r3 r3r3 r3r3u1 r3r3u2 r3u1 r3u2 r4 r4.disc rh rh_half rh_halfr3 rh_halfr3u1 rh_halfr3u2 rhr3 rhr3u1 rhr3u2 rhrh rhrh_horiz_r3 rhrhu1 rhrhu2 rhu1 rhu2 s1 s1l3 s1l3u1 s1l3u2 s1r1 s1r3 s1r3u1 s1r3u2 s1s1 s1s1u1 s1s1u2 s1th2 s1th2r3 s1th2u1 s1th2u2 s1u1 s1u2 sh shr3 shu1 shu2 t1 t1r3 t1r3u1 t1r3u2 t1t1 t1t1u1 t1t1u2 t1u1 t1u2 t2 t2r3 t2r3u1 t2r3u2 t2u1 t2u2 t3 t3r3 t3r3u1 t3r3u2 t3t3 t3t3u1 t3t4 t3u1 t3u2 t4 t4r3 t4u1 t4u2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2 th2 th2r3 th2r3u1 th2r3u2 th2u1 th2u2 th3 th3r1 th3r3 th3r3u1 th3r3u2 th3th3 th3th3u1 th3th3u2 th3th4 th3th4r3 th3th4u1 th3th4u2 th3u1 th3u2 th4 th4r1 th4r3 th4r3u1 th4r3u2 th4u1 th4u2 v1 v1l3 v1r1 v1r3 v1u1 v1u2 v1v1 v1v1u1 v1v1u2 y1 y1r3 y1r3u1 y1r3u2 y1u1 y1u2 y1y1 y1y1u1 y1y1u2 z1 z1ch1 z1ch1r1 z1ch1r3 z1ch1u1 z1ch1u2 z1l3 z1r1 z1r3 z1r3u1 z1r3u2 z1u1 z1u2 z1z1 z1z1u1 z1z1u2 zh zhr3 zhr3u1 zhr3u2 zhu1 zhu2 zhv1
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 14" 0 0 0 1
+ 1 2 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 53 k1cil l3cil lhcil m1cil n1cil nhcil r3cil y1cil zhcil
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 2883 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 ch2 ch2r1 ch2r3 ch2r3u1 ch2r3u2 ch2u1 ch2u2 ch3 ch3ch3 ch3ch3r1 ch3ch3r3 ch3ch3u1 ch3ch3u2 ch3nj ch3njr3 ch3r1 ch3r3 ch3u1 ch3u2 ch4 ch4r1 ch4r3 ch4r3u1 ch4r3u2 ch4u1 ch4u2 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r1 h1r3 h1r3u1 h1r3u2 h1u1 h1u2 k1 k1k1 k1k1r1 k1k1r3 k1k1r3u1 k1k1r3u2 k1k1u1 k1k1u2 k1l3 k1l3u1 k1l3u2 k1r1 k1r3 k1r3u1 k1r3u2 k1sh k1shr3 k1shu1 k1shu2 k1th1 k1th1r1 k1th1r3 k1u1 k1u2 k2 k2r3 k2r3u1 k2r3u2 k2u1 k2u2 k3 k3k3 k3k3u1 k3k3u2 k3l3 k3l3u1 k3l3u2 k3m1 k3m1r3 k3n1 k3n1r3 k3n1u1 k3r1 k3r3 k3r3u1 k3r3u2 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k3u1 k3u2 k4 k4r1 k4r3 k4u1 k4u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 lh lhlh lhlhu1 lhlhu2 lhr3 lhr3u1 lhr3u2 lhu1 lhu2 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1rh n1rhu1 n1rhu2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2 n2 n2r3 n2r3u1 n2r3u2 ng ngk1 ngk1r1 ngk1r3 ngk1u1 ngk1u2 ngng ngngr3 ngngu1 ngngu2 ngr3 ngr3u1 ngr3u2 ngu1 ngu2 nh nhm1 nhm1r3 nhm1u1 nhm1u2 nhnh nhnhu1 nhnhu2 nhr3 nhr3u1 nhr3u2 nht1 nht1r3 nht1u1 nht1u2 nht3 nht3r3 nht3u1 nht3u2 nhu1 nhu2 nj njch1 njch1r3 njch1u1 njch1u2 njch2 njch2r3 njch3 njch3r3 njch3u1 njch3u2 njnj njnjr3 njnju1 njnju2 njr3 njr3u1 njr3u2 nju1 nju2 p1 p1l3 p1l3u1 p1l3u2 p1p1 p1p1r3 p1p1u1 p1p1u2 p1r1 p1r3 p1r3u1 p1r3u2 p1u1 p1u2 p2 p2l3 p2l3u1 p2l3u2 p2r3 p2r3u1 p2r3u2 p2u1 p2u2 p3 p3l3 p3l3u1 p3l3u2 p3p3 p3p3u1 p3p3u2 p3r1 p3r3 p3r3u1 p3r3u2 p3u1 p3u2 p4 p4r1 p4r3 p4r3u1 p4r3u2 p4u1 p4u2 r3 r3r3 r3r3u1 r3r3u2 r3u1 r3u2 r4 r4.disc rh rh_half rh_halfr3 rh_halfr3u1 rh_halfr3u2 rhr3 rhr3u1 rhr3u2 rhrh rhrh_horiz_r3 rhrhu1 rhrhu2 rhu1 rhu2 s1 s1l3 s1l3u1 s1l3u2 s1r1 s1r3 s1r3u1 s1r3u2 s1s1 s1s1u1 s1s1u2 s1th2 s1th2r3 s1th2u1 s1th2u2 s1u1 s1u2 sh shr3 shu1 shu2 t1 t1r3 t1r3u1 t1r3u2 t1t1 t1t1u1 t1t1u2 t1u1 t1u2 t2 t2r3 t2r3u1 t2r3u2 t2u1 t2u2 t3 t3r3 t3r3u1 t3r3u2 t3t3 t3t3u1 t3t4 t3u1 t3u2 t4 t4r3 t4u1 t4u2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2 th2 th2r3 th2r3u1 th2r3u2 th2u1 th2u2 th3 th3r1 th3r3 th3r3u1 th3r3u2 th3th3 th3th3u1 th3th3u2 th3th4 th3th4r3 th3th4u1 th3th4u2 th3u1 th3u2 th4 th4r1 th4r3 th4r3u1 th4r3u2 th4u1 th4u2 v1 v1l3 v1r1 v1r3 v1u1 v1u2 v1v1 v1v1u1 v1v1u2 y1 y1r3 y1r3u1 y1r3u2 y1u1 y1u2 y1y1 y1y1u1 y1y1u2 z1 z1ch1 z1ch1r1 z1ch1r3 z1ch1u1 z1ch1u2 z1l3 z1r1 z1r3 z1r3u1 z1r3u2 z1u1 z1u2 z1z1 z1z1u1 z1z1u2 zh zhr3 zhr3u1 zhr3u2 zhu1 zhu2 zhv1
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 13" 0 0 0 1
+ 1 2 1
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  BCoverage: 53 k1cil l3cil lhcil m1cil n1cil nhcil r3cil y1cil zhcil
+  FCoverage: 2883 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 ch2 ch2r1 ch2r3 ch2r3u1 ch2r3u2 ch2u1 ch2u2 ch3 ch3ch3 ch3ch3r1 ch3ch3r3 ch3ch3u1 ch3ch3u2 ch3nj ch3njr3 ch3r1 ch3r3 ch3u1 ch3u2 ch4 ch4r1 ch4r3 ch4r3u1 ch4r3u2 ch4u1 ch4u2 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r1 h1r3 h1r3u1 h1r3u2 h1u1 h1u2 k1 k1k1 k1k1r1 k1k1r3 k1k1r3u1 k1k1r3u2 k1k1u1 k1k1u2 k1l3 k1l3u1 k1l3u2 k1r1 k1r3 k1r3u1 k1r3u2 k1sh k1shr3 k1shu1 k1shu2 k1th1 k1th1r1 k1th1r3 k1u1 k1u2 k2 k2r3 k2r3u1 k2r3u2 k2u1 k2u2 k3 k3k3 k3k3u1 k3k3u2 k3l3 k3l3u1 k3l3u2 k3m1 k3m1r3 k3n1 k3n1r3 k3n1u1 k3r1 k3r3 k3r3u1 k3r3u2 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k3u1 k3u2 k4 k4r1 k4r3 k4u1 k4u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 lh lhlh lhlhu1 lhlhu2 lhr3 lhr3u1 lhr3u2 lhu1 lhu2 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1rh n1rhu1 n1rhu2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2 n2 n2r3 n2r3u1 n2r3u2 ng ngk1 ngk1r1 ngk1r3 ngk1u1 ngk1u2 ngng ngngr3 ngngu1 ngngu2 ngr3 ngr3u1 ngr3u2 ngu1 ngu2 nh nhm1 nhm1r3 nhm1u1 nhm1u2 nhnh nhnhu1 nhnhu2 nhr3 nhr3u1 nhr3u2 nht1 nht1r3 nht1u1 nht1u2 nht3 nht3r3 nht3u1 nht3u2 nhu1 nhu2 nj njch1 njch1r3 njch1u1 njch1u2 njch2 njch2r3 njch3 njch3r3 njch3u1 njch3u2 njnj njnjr3 njnju1 njnju2 njr3 njr3u1 njr3u2 nju1 nju2 p1 p1l3 p1l3u1 p1l3u2 p1p1 p1p1r3 p1p1u1 p1p1u2 p1r1 p1r3 p1r3u1 p1r3u2 p1u1 p1u2 p2 p2l3 p2l3u1 p2l3u2 p2r3 p2r3u1 p2r3u2 p2u1 p2u2 p3 p3l3 p3l3u1 p3l3u2 p3p3 p3p3u1 p3p3u2 p3r1 p3r3 p3r3u1 p3r3u2 p3u1 p3u2 p4 p4r1 p4r3 p4r3u1 p4r3u2 p4u1 p4u2 r3 r3r3 r3r3u1 r3r3u2 r3u1 r3u2 r4 r4.disc rh rh_half rh_halfr3 rh_halfr3u1 rh_halfr3u2 rhr3 rhr3u1 rhr3u2 rhrh rhrh_horiz_r3 rhrhu1 rhrhu2 rhu1 rhu2 s1 s1l3 s1l3u1 s1l3u2 s1r1 s1r3 s1r3u1 s1r3u2 s1s1 s1s1u1 s1s1u2 s1th2 s1th2r3 s1th2u1 s1th2u2 s1u1 s1u2 sh shr3 shu1 shu2 t1 t1r3 t1r3u1 t1r3u2 t1t1 t1t1u1 t1t1u2 t1u1 t1u2 t2 t2r3 t2r3u1 t2r3u2 t2u1 t2u2 t3 t3r3 t3r3u1 t3r3u2 t3t3 t3t3u1 t3t4 t3u1 t3u2 t4 t4r3 t4u1 t4u2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2 th2 th2r3 th2r3u1 th2r3u2 th2u1 th2u2 th3 th3r1 th3r3 th3r3u1 th3r3u2 th3th3 th3th3u1 th3th3u2 th3th4 th3th4r3 th3th4u1 th3th4u2 th3u1 th3u2 th4 th4r1 th4r3 th4r3u1 th4r3u2 th4u1 th4u2 v1 v1l3 v1r1 v1r3 v1u1 v1u2 v1v1 v1v1u1 v1v1u2 y1 y1r3 y1r3u1 y1r3u2 y1u1 y1u2 y1y1 y1y1u1 y1y1u2 z1 z1ch1 z1ch1r1 z1ch1r3 z1ch1u1 z1ch1u2 z1l3 z1r1 z1r3 z1r3u1 z1r3u2 z1u1 z1u2 z1z1 z1z1u1 z1z1u2 zh zhr3 zhr3u1 zhr3u2 zhu1 zhu2 zhv1
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 12" 0 0 0 1
+ 1 1 3
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  FCoverage: 9 e1 e2 ai1
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 156 r3 r3r3 r3r3u1 r3r3u2 r3u1 r3u2 r4 r4.disc v1 v1l3 v1r1 v1r3 v1u1 v1u2 v1v1 v1v1u1 v1v1u2 v2 y1 y1r3 y1r3u1 y1r3u2 y1u1 y1u2 y1y1 y1y1u1 y1y1u2 y2 y2u1 y2u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 11" 0 0 0 1
  1 1 3
   Coverage: 4 ZWNJ
   BCoverage: 2 xx
   FCoverage: 9 e1 e2 ai1
   FCoverage: 8 nullmark
-  FCoverage: 2883 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 ch2 ch2r1 ch2r3 ch2r3u1 ch2r3u2 ch2u1 ch2u2 ch3 ch3ch3 ch3ch3r1 ch3ch3r3 ch3ch3u1 ch3ch3u2 ch3nj ch3njr3 ch3r1 ch3r3 ch3u1 ch3u2 ch4 ch4r1 ch4r3 ch4r3u1 ch4r3u2 ch4u1 ch4u2 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r1 h1r3 h1r3u1 h1r3u2 h1u1 h1u2 k1 k1k1 k1k1r1 k1k1r3 k1k1r3u1 k1k1r3u2 k1k1u1 k1k1u2 k1l3 k1l3u1 k1l3u2 k1r1 k1r3 k1r3u1 k1r3u2 k1sh k1shr3 k1shu1 k1shu2 k1th1 k1th1r1 k1th1r3 k1u1 k1u2 k2 k2r3 k2r3u1 k2r3u2 k2u1 k2u2 k3 k3k3 k3k3u1 k3k3u2 k3l3 k3l3u1 k3l3u2 k3m1 k3m1r3 k3n1 k3n1r3 k3n1u1 k3r1 k3r3 k3r3u1 k3r3u2 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k3u1 k3u2 k4 k4r1 k4r3 k4u1 k4u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 lh lhlh lhlhu1 lhlhu2 lhr3 lhr3u1 lhr3u2 lhu1 lhu2 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1rh n1rhu1 n1rhu2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2 n2 n2r3 n2r3u1 n2r3u2 ng ngk1 ngk1r1 ngk1r3 ngk1u1 ngk1u2 ngng ngngr3 ngngu1 ngngu2 ngr3 ngr3u1 ngr3u2 ngu1 ngu2 nh nhm1 nhm1r3 nhm1u1 nhm1u2 nhnh nhnhu1 nhnhu2 nhr3 nhr3u1 nhr3u2 nht1 nht1r3 nht1u1 nht1u2 nht3 nht3r3 nht3u1 nht3u2 nhu1 nhu2 nj njch1 njch1r3 njch1u1 njch1u2 njch2 njch2r3 njch3 njch3r3 njch3u1 njch3u2 njnj njnjr3 njnju1 njnju2 njr3 njr3u1 njr3u2 nju1 nju2 p1 p1l3 p1l3u1 p1l3u2 p1p1 p1p1r3 p1p1u1 p1p1u2 p1r1 p1r3 p1r3u1 p1r3u2 p1u1 p1u2 p2 p2l3 p2l3u1 p2l3u2 p2r3 p2r3u1 p2r3u2 p2u1 p2u2 p3 p3l3 p3l3u1 p3l3u2 p3p3 p3p3u1 p3p3u2 p3r1 p3r3 p3r3u1 p3r3u2 p3u1 p3u2 p4 p4r1 p4r3 p4r3u1 p4r3u2 p4u1 p4u2 r3 r3r3 r3r3u1 r3r3u2 r3u1 r3u2 r4 r4.disc rh rh_half rh_halfr3 rh_halfr3u1 rh_halfr3u2 rhr3 rhr3u1 rhr3u2 rhrh rhrh_horiz_r3 rhrhu1 rhrhu2 rhu1 rhu2 s1 s1l3 s1l3u1 s1l3u2 s1r1 s1r3 s1r3u1 s1r3u2 s1s1 s1s1u1 s1s1u2 s1th2 s1th2r3 s1th2u1 s1th2u2 s1u1 s1u2 sh shr3 shu1 shu2 t1 t1r3 t1r3u1 t1r3u2 t1t1 t1t1u1 t1t1u2 t1u1 t1u2 t2 t2r3 t2r3u1 t2r3u2 t2u1 t2u2 t3 t3r3 t3r3u1 t3r3u2 t3t3 t3t3u1 t3t4 t3u1 t3u2 t4 t4r3 t4u1 t4u2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2 th2 th2r3 th2r3u1 th2r3u2 th2u1 th2u2 th3 th3r1 th3r3 th3r3u1 th3r3u2 th3th3 th3th3u1 th3th3u2 th3th4 th3th4r3 th3th4u1 th3th4u2 th3u1 th3u2 th4 th4r1 th4r3 th4r3u1 th4r3u2 th4u1 th4u2 v1 v1l3 v1r1 v1r3 v1u1 v1u2 v1v1 v1v1u1 v1v1u2 y1 y1r3 y1r3u1 y1r3u2 y1u1 y1u2 y1y1 y1y1u1 y1y1u2 z1 z1ch1 z1ch1r1 z1ch1r3 z1ch1u1 z1ch1u2 z1l3 z1r1 z1r3 z1r3u1 z1r3u2 z1u1 z1u2 z1z1 z1z1u1 z1z1u2 zh zhr3 zhr3u1 zhr3u2 zhu1 zhu2 zhv1
+  FCoverage: 156 r3 r3r3 r3r3u1 r3r3u2 r3u1 r3u2 r4 r4.disc v1 v1l3 v1r1 v1r3 v1u1 v1u2 v1v1 v1v1u1 v1v1u2 v2 y1 y1r3 y1r3u1 y1r3u2 y1u1 y1u2 y1y1 y1y1u1 y1y1u2 y2 y2u1 y2u2
  1
   SeqLookup: 0 "to_null_joiner"
 EndFPST
-ChainSub2: coverage "calt_consume_valid_zwnj contextual 7" 0 0 0 1
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 10" 0 0 0 1
+ 1 1 2
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  FCoverage: 10 r4 r4.disc
+  FCoverage: 156 r3 r3r3 r3r3u1 r3r3u2 r3u1 r3u2 r4 r4.disc v1 v1l3 v1r1 v1r3 v1u1 v1u2 v1v1 v1v1u1 v1v1u2 v2 y1 y1r3 y1r3u1 y1r3u2 y1u1 y1u2 y1y1 y1y1u1 y1y1u2 y2 y2u1 y2u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 9" 0 0 0 1
  1 1 2
   Coverage: 4 ZWNJ
   BCoverage: 2 xx
   FCoverage: 8 nullmark
-  FCoverage: 2883 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 ch2 ch2r1 ch2r3 ch2r3u1 ch2r3u2 ch2u1 ch2u2 ch3 ch3ch3 ch3ch3r1 ch3ch3r3 ch3ch3u1 ch3ch3u2 ch3nj ch3njr3 ch3r1 ch3r3 ch3u1 ch3u2 ch4 ch4r1 ch4r3 ch4r3u1 ch4r3u2 ch4u1 ch4u2 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r1 h1r3 h1r3u1 h1r3u2 h1u1 h1u2 k1 k1k1 k1k1r1 k1k1r3 k1k1r3u1 k1k1r3u2 k1k1u1 k1k1u2 k1l3 k1l3u1 k1l3u2 k1r1 k1r3 k1r3u1 k1r3u2 k1sh k1shr3 k1shu1 k1shu2 k1th1 k1th1r1 k1th1r3 k1u1 k1u2 k2 k2r3 k2r3u1 k2r3u2 k2u1 k2u2 k3 k3k3 k3k3u1 k3k3u2 k3l3 k3l3u1 k3l3u2 k3m1 k3m1r3 k3n1 k3n1r3 k3n1u1 k3r1 k3r3 k3r3u1 k3r3u2 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k3u1 k3u2 k4 k4r1 k4r3 k4u1 k4u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 lh lhlh lhlhu1 lhlhu2 lhr3 lhr3u1 lhr3u2 lhu1 lhu2 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1rh n1rhu1 n1rhu2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2 n2 n2r3 n2r3u1 n2r3u2 ng ngk1 ngk1r1 ngk1r3 ngk1u1 ngk1u2 ngng ngngr3 ngngu1 ngngu2 ngr3 ngr3u1 ngr3u2 ngu1 ngu2 nh nhm1 nhm1r3 nhm1u1 nhm1u2 nhnh nhnhu1 nhnhu2 nhr3 nhr3u1 nhr3u2 nht1 nht1r3 nht1u1 nht1u2 nht3 nht3r3 nht3u1 nht3u2 nhu1 nhu2 nj njch1 njch1r3 njch1u1 njch1u2 njch2 njch2r3 njch3 njch3r3 njch3u1 njch3u2 njnj njnjr3 njnju1 njnju2 njr3 njr3u1 njr3u2 nju1 nju2 p1 p1l3 p1l3u1 p1l3u2 p1p1 p1p1r3 p1p1u1 p1p1u2 p1r1 p1r3 p1r3u1 p1r3u2 p1u1 p1u2 p2 p2l3 p2l3u1 p2l3u2 p2r3 p2r3u1 p2r3u2 p2u1 p2u2 p3 p3l3 p3l3u1 p3l3u2 p3p3 p3p3u1 p3p3u2 p3r1 p3r3 p3r3u1 p3r3u2 p3u1 p3u2 p4 p4r1 p4r3 p4r3u1 p4r3u2 p4u1 p4u2 r3 r3r3 r3r3u1 r3r3u2 r3u1 r3u2 r4 r4.disc rh rh_half rh_halfr3 rh_halfr3u1 rh_halfr3u2 rhr3 rhr3u1 rhr3u2 rhrh rhrh_horiz_r3 rhrhu1 rhrhu2 rhu1 rhu2 s1 s1l3 s1l3u1 s1l3u2 s1r1 s1r3 s1r3u1 s1r3u2 s1s1 s1s1u1 s1s1u2 s1th2 s1th2r3 s1th2u1 s1th2u2 s1u1 s1u2 sh shr3 shu1 shu2 t1 t1r3 t1r3u1 t1r3u2 t1t1 t1t1u1 t1t1u2 t1u1 t1u2 t2 t2r3 t2r3u1 t2r3u2 t2u1 t2u2 t3 t3r3 t3r3u1 t3r3u2 t3t3 t3t3u1 t3t4 t3u1 t3u2 t4 t4r3 t4u1 t4u2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2 th2 th2r3 th2r3u1 th2r3u2 th2u1 th2u2 th3 th3r1 th3r3 th3r3u1 th3r3u2 th3th3 th3th3u1 th3th3u2 th3th4 th3th4r3 th3th4u1 th3th4u2 th3u1 th3u2 th4 th4r1 th4r3 th4r3u1 th4r3u2 th4u1 th4u2 v1 v1l3 v1r1 v1r3 v1u1 v1u2 v1v1 v1v1u1 v1v1u2 y1 y1r3 y1r3u1 y1r3u2 y1u1 y1u2 y1y1 y1y1u1 y1y1u2 z1 z1ch1 z1ch1r1 z1ch1r3 z1ch1u1 z1ch1u2 z1l3 z1r1 z1r3 z1r3u1 z1r3u2 z1u1 z1u2 z1z1 z1z1u1 z1z1u2 zh zhr3 zhr3u1 zhr3u2 zhu1 zhu2 zhv1
+  FCoverage: 156 r3 r3r3 r3r3u1 r3r3u2 r3u1 r3u2 r4 r4.disc v1 v1l3 v1r1 v1r3 v1u1 v1u2 v1v1 v1v1u1 v1v1u2 v2 y1 y1r3 y1r3u1 y1r3u2 y1u1 y1u2 y1y1 y1y1u1 y1y1u2 y2 y2u1 y2u2
  1
   SeqLookup: 0 "to_null_joiner"
 EndFPST
-ChainSub2: coverage "calt_consume_valid_zwnj contextual 6" 0 0 0 1
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 8" 0 0 0 1
  1 1 2
   Coverage: 4 ZWNJ
   BCoverage: 2 xx
   FCoverage: 9 e1 e2 ai1
-  FCoverage: 2883 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 ch2 ch2r1 ch2r3 ch2r3u1 ch2r3u2 ch2u1 ch2u2 ch3 ch3ch3 ch3ch3r1 ch3ch3r3 ch3ch3u1 ch3ch3u2 ch3nj ch3njr3 ch3r1 ch3r3 ch3u1 ch3u2 ch4 ch4r1 ch4r3 ch4r3u1 ch4r3u2 ch4u1 ch4u2 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r1 h1r3 h1r3u1 h1r3u2 h1u1 h1u2 k1 k1k1 k1k1r1 k1k1r3 k1k1r3u1 k1k1r3u2 k1k1u1 k1k1u2 k1l3 k1l3u1 k1l3u2 k1r1 k1r3 k1r3u1 k1r3u2 k1sh k1shr3 k1shu1 k1shu2 k1th1 k1th1r1 k1th1r3 k1u1 k1u2 k2 k2r3 k2r3u1 k2r3u2 k2u1 k2u2 k3 k3k3 k3k3u1 k3k3u2 k3l3 k3l3u1 k3l3u2 k3m1 k3m1r3 k3n1 k3n1r3 k3n1u1 k3r1 k3r3 k3r3u1 k3r3u2 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k3u1 k3u2 k4 k4r1 k4r3 k4u1 k4u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 lh lhlh lhlhu1 lhlhu2 lhr3 lhr3u1 lhr3u2 lhu1 lhu2 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1rh n1rhu1 n1rhu2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2 n2 n2r3 n2r3u1 n2r3u2 ng ngk1 ngk1r1 ngk1r3 ngk1u1 ngk1u2 ngng ngngr3 ngngu1 ngngu2 ngr3 ngr3u1 ngr3u2 ngu1 ngu2 nh nhm1 nhm1r3 nhm1u1 nhm1u2 nhnh nhnhu1 nhnhu2 nhr3 nhr3u1 nhr3u2 nht1 nht1r3 nht1u1 nht1u2 nht3 nht3r3 nht3u1 nht3u2 nhu1 nhu2 nj njch1 njch1r3 njch1u1 njch1u2 njch2 njch2r3 njch3 njch3r3 njch3u1 njch3u2 njnj njnjr3 njnju1 njnju2 njr3 njr3u1 njr3u2 nju1 nju2 p1 p1l3 p1l3u1 p1l3u2 p1p1 p1p1r3 p1p1u1 p1p1u2 p1r1 p1r3 p1r3u1 p1r3u2 p1u1 p1u2 p2 p2l3 p2l3u1 p2l3u2 p2r3 p2r3u1 p2r3u2 p2u1 p2u2 p3 p3l3 p3l3u1 p3l3u2 p3p3 p3p3u1 p3p3u2 p3r1 p3r3 p3r3u1 p3r3u2 p3u1 p3u2 p4 p4r1 p4r3 p4r3u1 p4r3u2 p4u1 p4u2 r3 r3r3 r3r3u1 r3r3u2 r3u1 r3u2 r4 r4.disc rh rh_half rh_halfr3 rh_halfr3u1 rh_halfr3u2 rhr3 rhr3u1 rhr3u2 rhrh rhrh_horiz_r3 rhrhu1 rhrhu2 rhu1 rhu2 s1 s1l3 s1l3u1 s1l3u2 s1r1 s1r3 s1r3u1 s1r3u2 s1s1 s1s1u1 s1s1u2 s1th2 s1th2r3 s1th2u1 s1th2u2 s1u1 s1u2 sh shr3 shu1 shu2 t1 t1r3 t1r3u1 t1r3u2 t1t1 t1t1u1 t1t1u2 t1u1 t1u2 t2 t2r3 t2r3u1 t2r3u2 t2u1 t2u2 t3 t3r3 t3r3u1 t3r3u2 t3t3 t3t3u1 t3t4 t3u1 t3u2 t4 t4r3 t4u1 t4u2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2 th2 th2r3 th2r3u1 th2r3u2 th2u1 th2u2 th3 th3r1 th3r3 th3r3u1 th3r3u2 th3th3 th3th3u1 th3th3u2 th3th4 th3th4r3 th3th4u1 th3th4u2 th3u1 th3u2 th4 th4r1 th4r3 th4r3u1 th4r3u2 th4u1 th4u2 v1 v1l3 v1r1 v1r3 v1u1 v1u2 v1v1 v1v1u1 v1v1u2 y1 y1r3 y1r3u1 y1r3u2 y1u1 y1u2 y1y1 y1y1u1 y1y1u2 z1 z1ch1 z1ch1r1 z1ch1r3 z1ch1u1 z1ch1u2 z1l3 z1r1 z1r3 z1r3u1 z1r3u2 z1u1 z1u2 z1z1 z1z1u1 z1z1u2 zh zhr3 zhr3u1 zhr3u2 zhu1 zhu2 zhv1
+  FCoverage: 156 r3 r3r3 r3r3u1 r3r3u2 r3u1 r3u2 r4 r4.disc v1 v1l3 v1r1 v1r3 v1u1 v1u2 v1v1 v1v1u1 v1v1u2 v2 y1 y1r3 y1r3u1 y1r3u2 y1u1 y1u2 y1y1 y1y1u1 y1y1u2 y2 y2u1 y2u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 7" 0 0 0 1
+ 1 1 1
+  Coverage: 4 ZWNJ
+  BCoverage: 2 xx
+  FCoverage: 156 r3 r3r3 r3r3u1 r3r3u2 r3u1 r3u2 r4 r4.disc v1 v1l3 v1r1 v1r3 v1u1 v1u2 v1v1 v1v1u1 v1v1u2 v2 y1 y1r3 y1r3u1 y1r3u2 y1u1 y1u2 y1y1 y1y1u1 y1y1u2 y2 y2u1 y2u2
+ 1
+  SeqLookup: 0 "to_null_joiner"
+EndFPST
+ChainSub2: coverage "calt_consume_valid_zwnj contextual 6" 0 0 0 1
+ 1 1 1
+  Coverage: 4 ZWNJ
+  BCoverage: 95 ch2 ch3 ch3ch3 ch4 h1 k1 k1k1 k1th1 k3 k4 m1 n1 ngk1 p1 p3 p4 s1 th1 th1th1 th3 th4 v1 z1 z1ch1
+  FCoverage: 5 r1 r2
  1
   SeqLookup: 0 "to_null_joiner"
 EndFPST
 ChainSub2: coverage "calt_consume_valid_zwnj contextual 5" 0 0 0 1
  1 1 1
   Coverage: 4 ZWNJ
-  BCoverage: 2 xx
-  FCoverage: 2883 ch1 ch1ch1 ch1ch1u1 ch1ch1u2 ch1ch2 ch1r3 ch1r3u1 ch1r3u2 ch1u1 ch1u2 ch2 ch2r1 ch2r3 ch2r3u1 ch2r3u2 ch2u1 ch2u2 ch3 ch3ch3 ch3ch3r1 ch3ch3r3 ch3ch3u1 ch3ch3u2 ch3nj ch3njr3 ch3r1 ch3r3 ch3u1 ch3u2 ch4 ch4r1 ch4r3 ch4r3u1 ch4r3u2 ch4u1 ch4u2 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r1 h1r3 h1r3u1 h1r3u2 h1u1 h1u2 k1 k1k1 k1k1r1 k1k1r3 k1k1r3u1 k1k1r3u2 k1k1u1 k1k1u2 k1l3 k1l3u1 k1l3u2 k1r1 k1r3 k1r3u1 k1r3u2 k1sh k1shr3 k1shu1 k1shu2 k1th1 k1th1r1 k1th1r3 k1u1 k1u2 k2 k2r3 k2r3u1 k2r3u2 k2u1 k2u2 k3 k3k3 k3k3u1 k3k3u2 k3l3 k3l3u1 k3l3u2 k3m1 k3m1r3 k3n1 k3n1r3 k3n1u1 k3r1 k3r3 k3r3u1 k3r3u2 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k3u1 k3u2 k4 k4r1 k4r3 k4u1 k4u2 l3 l3ch1 l3k1 l3k3 l3l3 l3l3u1 l3l3u2 l3m1 l3p1 l3p2 l3p3 l3r3 l3r3u1 l3r3u2 l3th1 l3th1u1 l3u1 l3u2 lh lhlh lhlhu1 lhlhu2 lhr3 lhr3u1 lhr3u2 lhu1 lhu2 m1 m1l3 m1m1 m1m1r3 m1m1u1 m1m1u2 m1p1 m1p1l3 m1p1r3 m1p1r3u1 m1p1r3u2 m1p1u1 m1p1u2 m1r1 m1r3 m1u1 m1u2 n1 n1m1 n1m1r3 n1m1u1 n1m1u2 n1n1 n1n1r3 n1n1u1 n1n1u2 n1r1 n1r3 n1r3u1 n1r3u2 n1rh n1rhu1 n1rhu2 n1th1 n1th1r3 n1th1r3u1 n1th1r3u2 n1th1u1 n1th1u2 n1th2 n1th2r3 n1th2u1 n1th2u2 n1th3 n1th3r3 n1th3r3u1 n1th3r3u2 n1th3u1 n1th3u2 n1th4 n1th4r3 n1th4u1 n1th4u2 n1u1 n1u2 n2 n2r3 n2r3u1 n2r3u2 ng ngk1 ngk1r1 ngk1r3 ngk1u1 ngk1u2 ngng ngngr3 ngngu1 ngngu2 ngr3 ngr3u1 ngr3u2 ngu1 ngu2 nh nhm1 nhm1r3 nhm1u1 nhm1u2 nhnh nhnhu1 nhnhu2 nhr3 nhr3u1 nhr3u2 nht1 nht1r3 nht1u1 nht1u2 nht3 nht3r3 nht3u1 nht3u2 nhu1 nhu2 nj njch1 njch1r3 njch1u1 njch1u2 njch2 njch2r3 njch3 njch3r3 njch3u1 njch3u2 njnj njnjr3 njnju1 njnju2 njr3 njr3u1 njr3u2 nju1 nju2 p1 p1l3 p1l3u1 p1l3u2 p1p1 p1p1r3 p1p1u1 p1p1u2 p1r1 p1r3 p1r3u1 p1r3u2 p1u1 p1u2 p2 p2l3 p2l3u1 p2l3u2 p2r3 p2r3u1 p2r3u2 p2u1 p2u2 p3 p3l3 p3l3u1 p3l3u2 p3p3 p3p3u1 p3p3u2 p3r1 p3r3 p3r3u1 p3r3u2 p3u1 p3u2 p4 p4r1 p4r3 p4r3u1 p4r3u2 p4u1 p4u2 r3 r3r3 r3r3u1 r3r3u2 r3u1 r3u2 r4 r4.disc rh rh_half rh_halfr3 rh_halfr3u1 rh_halfr3u2 rhr3 rhr3u1 rhr3u2 rhrh rhrh_horiz_r3 rhrhu1 rhrhu2 rhu1 rhu2 s1 s1l3 s1l3u1 s1l3u2 s1r1 s1r3 s1r3u1 s1r3u2 s1s1 s1s1u1 s1s1u2 s1th2 s1th2r3 s1th2u1 s1th2u2 s1u1 s1u2 sh shr3 shu1 shu2 t1 t1r3 t1r3u1 t1r3u2 t1t1 t1t1u1 t1t1u2 t1u1 t1u2 t2 t2r3 t2r3u1 t2r3u2 t2u1 t2u2 t3 t3r3 t3r3u1 t3r3u2 t3t3 t3t3u1 t3t4 t3u1 t3u2 t4 t4r3 t4u1 t4u2 th1 th1l3 th1l3u1 th1m1 th1m1r3 th1m1u1 th1m1u2 th1n1 th1n1r3 th1p4 th1p4r3 th1p4u1 th1p4u2 th1r1 th1r3 th1r3u1 th1r3u2 th1s1 th1s1r3 th1s1u1 th1s1u2 th1th1 th1th1r1 th1th1r3 th1th1u1 th1th1u2 th1th2 th1th2r3 th1th2u1 th1th2u2 th1u1 th1u2 th2 th2r3 th2r3u1 th2r3u2 th2u1 th2u2 th3 th3r1 th3r3 th3r3u1 th3r3u2 th3th3 th3th3u1 th3th3u2 th3th4 th3th4r3 th3th4u1 th3th4u2 th3u1 th3u2 th4 th4r1 th4r3 th4r3u1 th4r3u2 th4u1 th4u2 v1 v1l3 v1r1 v1r3 v1u1 v1u2 v1v1 v1v1u1 v1v1u2 y1 y1r3 y1r3u1 y1r3u2 y1u1 y1u2 y1y1 y1y1u1 y1y1u2 z1 z1ch1 z1ch1r1 z1ch1r3 z1ch1u1 z1ch1u2 z1l3 z1r1 z1r3 z1r3u1 z1r3u2 z1u1 z1u2 z1z1 z1z1u1 z1z1u2 zh zhr3 zhr3u1 zhr3u2 zhu1 zhu2 zhv1
+  BCoverage: 583 ch1 ch1ch1 ch1r3 ch2 ch2r3 ch3 ch3ch3 ch4 ch4r3 h1 h1r3 k1 k1k1 k1k1r3 k1l3 k1r3 k1sh k2 k2r3 k3 k3k3 k3l3 k3r3 k4 l3 l3l3 l3r3 lh lhlh lhr3 m1 m1m1 m1p1 m1p1r3 n1 n1m1 n1n1 n1r3 n1rh n1th1 n1th1r3 n1th2 n1th3 n1th3r3 n1th4 n2r3 ng ngk1 ngng ngr3 nh nhm1 nhnh nhr3 nht1 nht3 nj njch1 njch3 njnj njr3 p1 p1l3 p1p1 p1r3 p2 p2l3 p2r3 p3 p3l3 p3p3 p3r3 p4 p4r3 r3 r3r3 rh rh_halfr3 rhr3 rhrh s1 s1l3 s1r3 s1s1 s1th2 sh t1 t1r3 t1t1 t2 t2r3 t3 t3r3 t4 th1 th1m1 th1p4 th1r3 th1s1 th1th1 th1th2 th2 th2r3 th3 th3r3 th3th3 th3th4 th4 th4r3 v1 v1v1 y1 y1r3 y1y1 y2 z1 z1ch1 z1r3 z1z1 zh zhr3
+  FCoverage: 2 u2
  1
   SeqLookup: 0 "to_null_joiner"
 EndFPST
 ChainSub2: coverage "calt_consume_valid_zwnj contextual 4" 0 0 0 1
  1 1 1
   Coverage: 4 ZWNJ
-  BCoverage: 1062 ch1 ch1ch1 ch1ch2 ch1r3 ch2 ch2r3 ch3 ch3ch3 ch3ch3r3 ch3nj ch3njr3 ch3r3 ch4 ch4r3 h1 h1l3 h1m1 h1m1r3 h1n1 h1n1r3 h1r3 k1 k1k1 k1k1r3 k1l3 k1r3 k1sh k1shr3 k1th1 k1th1r3 k2 k2r3 k3 k3k3 k3l3 k3m1 k3m1r3 k3n1 k3n1r3 k3r3 k3th3 k3th3r3 k3th3th4 k3th3th4r3 k4 k4r3 l3 l3ch1 l3k1 l3k3 l3l3 l3m1 l3p1 l3p2 l3p3 l3r3 l3th1 lh lhlh lhr3 m1 m1l3 m1m1 m1m1r3 m1p1 m1p1l3 m1p1r3 m1r3 n1 n1m1 n1m1r3 n1n1 n1n1r3 n1r3 n1rh n1th1 n1th1r3 n1th2 n1th2r3 n1th3 n1th3r3 n1th4 n1th4r3 n2 n2r3 ng ngk1 ngk1r3 ngng ngngr3 ngr3 nh nhm1 nhm1r3 nhnh nhr3 nht1 nht1r3 nht3 nht3r3 nj njch1 njch1r3 njch2 njch2r3 njch3 njch3r3 njnj njnjr3 njr3 p1 p1l3 p1p1 p1p1r3 p1r3 p2 p2l3 p2r3 p3 p3l3 p3p3 p3r3 p4 p4r3 r3 r3r3 rh rh_half rh_halfr3 rhr3 rhrh rhrh_horiz_r3 s1 s1l3 s1r3 s1s1 s1th2 s1th2r3 sh shr3 t1 t1r3 t1t1 t2 t2r3 t3 t3r3 t3t3 t3t4 t4 t4r3 th1 th1l3 th1m1 th1m1r3 th1n1 th1n1r3 th1p4 th1p4r3 th1r3 th1s1 th1s1r3 th1th1 th1th1r3 th1th2 th1th2r3 th2 th2r3 th3 th3r3 th3th3 th3th4 th3th4r3 th4 th4r3 v1 v1l3 v1r3 v1v1 v2 y1 y1r3 y1y1 y2 z1 z1ch1 z1ch1r3 z1l3 z1r3 z1z1 zh zhr3 zhv1
-  FCoverage: 11 u1 u2 r1 r2
+  BCoverage: 605 ch1 ch1ch1 ch1r3 ch2 ch2r3 ch3 ch3ch3 ch4 ch4r3 h1 h1r3 k1 k1k1 k1k1r3 k1l3 k1r3 k1sh k2 k2r3 k3 k3k3 k3l3 k3n1 k3r3 k4 l3 l3l3 l3r3 l3th1 lh lhlh lhr3 m1 m1m1 m1p1 m1p1r3 n1 n1m1 n1n1 n1r3 n1rh n1th1 n1th1r3 n1th2 n1th3 n1th3r3 n1th4 n2r3 ng ngk1 ngng ngr3 nh nhm1 nhnh nhr3 nht1 nht3 nj njch1 njch3 njnj njr3 p1 p1l3 p1p1 p1r3 p2 p2l3 p2r3 p3 p3l3 p3p3 p3r3 p4 p4r3 r3 r3r3 rh rh_halfr3 rhr3 rhrh s1 s1l3 s1r3 s1s1 s1th2 sh t1 t1r3 t1t1 t2 t2r3 t3 t3r3 t3t3 t4 th1 th1l3 th1m1 th1p4 th1r3 th1s1 th1th1 th1th2 th2 th2r3 th3 th3r3 th3th3 th3th4 th4 th4r3 v1 v1v1 y1 y1r3 y1y1 y2 z1 z1ch1 z1r3 z1z1 zh zhr3
+  FCoverage: 2 u1
  1
   SeqLookup: 0 "to_null_joiner"
 EndFPST
@@ -26091,369 +27590,356 @@ LayerCount: 2
 EndChar
 StartChar: zwj.vis
 Encoding: 1165 -1 812
-Width: 1024
+Width: 420
+VWidth: 1000
 GlyphClass: 2
-Flags: H
+Flags: W
 LayerCount: 2
 Fore
 SplineSet
-182 164 m 0
- 294 164 l 0
- 294 36 l 0
- 274 16 l 0
- 166 16 l 0
- 146 36 l 0
- 146 69 l 0
- 176 69 l 0
- 176 46 l 0
- 264 46 l 0
- 264 134 l 0
- 182 134 l 0
- 182 164 l 0
-113 364 m 0
- 143 364 l 0
- 171 258 l 0
- 206 334 l 0
- 234 334 l 0
- 269 258 l 0
- 297 364 l 0
- 327 364 l 0
- 284 216 l 0
- 255 216 l 0
- 220 291 l 0
- 185 216 l 0
- 156 216 l 0
- 113 364 l 0
-136 564 m 0
- 304 564 l 0
- 304 534 l 0
- 170 446 l 0
- 304 446 l 0
- 304 416 l 0
- 136 416 l 0
- 136 446 l 0
- 270 534 l 0
- 136 534 l 0
- 136 564 l 0
-355 520 m 0
- 355 550 l 0
- 385 550 l 0
- 385 520 l 0
- 355 520 l 0
-55 520 m 0
- 55 550 l 0
- 85 550 l 0
- 85 520 l 0
- 55 520 l 0
-355 450 m 0
- 355 480 l 0
- 385 480 l 0
- 385 450 l 0
- 355 450 l 0
-55 450 m 0
- 55 480 l 0
- 85 480 l 0
- 85 450 l 0
- 55 450 l 0
-355 380 m 0
- 355 410 l 0
- 385 410 l 0
- 385 380 l 0
- 355 380 l 0
-55 380 m 0
- 55 410 l 0
- 85 410 l 0
- 85 380 l 0
- 55 380 l 0
-355 310 m 0
- 355 340 l 0
- 385 340 l 0
- 385 310 l 0
- 355 310 l 0
-55 310 m 0
- 55 340 l 0
- 85 340 l 0
- 85 310 l 0
- 55 310 l 0
-355 240 m 0
- 355 270 l 0
- 385 270 l 0
- 385 240 l 0
- 355 240 l 0
-55 240 m 0
- 55 270 l 0
- 85 270 l 0
- 85 240 l 0
- 55 240 l 0
-355 170 m 0
- 355 200 l 0
- 385 200 l 0
- 385 170 l 0
- 355 170 l 0
-55 170 m 0
- 55 200 l 0
- 85 200 l 0
- 85 170 l 0
- 55 170 l 0
-355 100 m 0
- 355 130 l 0
- 385 130 l 0
- 385 100 l 0
- 355 100 l 0
-55 100 m 0
- 55 130 l 0
- 85 130 l 0
- 85 100 l 0
- 55 100 l 0
-355 30 m 0
- 355 60 l 0
- 385 60 l 0
- 385 30 l 0
- 355 30 l 0
-55 30 m 0
- 55 60 l 0
- 85 60 l 0
- 85 30 l 0
- 55 30 l 0
-355 590 m 0
- 355 620 l 0
- 385 620 l 0
- 385 590 l 0
- 355 590 l 0
-355 -40 m 0
- 355 -10 l 0
- 385 -10 l 0
- 385 -40 l 0
- 355 -40 l 0
-280 590 m 0
- 280 620 l 0
- 310 620 l 0
- 310 590 l 0
- 280 590 l 0
-280 -40 m 0
- 280 -10 l 0
- 310 -10 l 0
- 310 -40 l 0
- 280 -40 l 0
-205 590 m 0
- 205 620 l 0
- 235 620 l 0
- 235 590 l 0
- 205 590 l 0
-205 -40 m 0
- 205 -10 l 0
- 235 -10 l 0
- 235 -40 l 0
- 205 -40 l 0
-130 590 m 0
- 130 620 l 0
- 160 620 l 0
- 160 590 l 0
- 130 590 l 0
-130 -40 m 0
- 130 -10 l 0
- 160 -10 l 0
- 160 -40 l 0
- 130 -40 l 0
-55 590 m 0
- 55 620 l 0
- 85 620 l 0
- 85 590 l 0
- 55 590 l 0
-55 -40 m 0
- 55 -10 l 0
- 85 -10 l 0
- 85 -40 l 0
- 55 -40 l 0
+40 556 m 0
+ 40 580 l 0
+ 64 580 l 0
+ 64 556 l 0
+ 40 556 l 0
+40 -20 m 0
+ 40 4 l 0
+ 64 4 l 0
+ 64 -20 l 0
+ 40 -20 l 0
+103 556 m 0
+ 103 580 l 0
+ 127 580 l 0
+ 127 556 l 0
+ 103 556 l 0
+103 -20 m 0
+ 103 4 l 0
+ 127 4 l 0
+ 127 -20 l 0
+ 103 -20 l 0
+166 556 m 0
+ 166 580 l 0
+ 190 580 l 0
+ 190 556 l 0
+ 166 556 l 0
+166 -20 m 0
+ 166 4 l 0
+ 190 4 l 0
+ 190 -20 l 0
+ 166 -20 l 0
+230 556 m 0
+ 230 580 l 0
+ 254 580 l 0
+ 254 556 l 0
+ 230 556 l 0
+230 -20 m 0
+ 230 4 l 0
+ 254 4 l 0
+ 254 -20 l 0
+ 230 -20 l 0
+293 556 m 0
+ 293 580 l 0
+ 317 580 l 0
+ 317 556 l 0
+ 293 556 l 0
+293 -20 m 0
+ 293 4 l 0
+ 317 4 l 0
+ 317 -20 l 0
+ 293 -20 l 0
+356 556 m 0
+ 356 580 l 0
+ 380 580 l 0
+ 380 556 l 0
+ 356 556 l 0
+356 -20 m 0
+ 356 4 l 0
+ 380 4 l 0
+ 380 -20 l 0
+ 356 -20 l 0
+40 44 m 0
+ 40 68 l 0
+ 64 68 l 0
+ 64 44 l 0
+ 40 44 l 0
+356 44 m 0
+ 356 68 l 0
+ 380 68 l 0
+ 380 44 l 0
+ 356 44 l 0
+40 108 m 0
+ 40 132 l 0
+ 64 132 l 0
+ 64 108 l 0
+ 40 108 l 0
+356 108 m 0
+ 356 132 l 0
+ 380 132 l 0
+ 380 108 l 0
+ 356 108 l 0
+40 172 m 0
+ 40 196 l 0
+ 64 196 l 0
+ 64 172 l 0
+ 40 172 l 0
+356 172 m 0
+ 356 196 l 0
+ 380 196 l 0
+ 380 172 l 0
+ 356 172 l 0
+40 236 m 0
+ 40 260 l 0
+ 64 260 l 0
+ 64 236 l 0
+ 40 236 l 0
+356 236 m 0
+ 356 260 l 0
+ 380 260 l 0
+ 380 236 l 0
+ 356 236 l 0
+40 300 m 0
+ 40 324 l 0
+ 64 324 l 0
+ 64 300 l 0
+ 40 300 l 0
+356 300 m 0
+ 356 324 l 0
+ 380 324 l 0
+ 380 300 l 0
+ 356 300 l 0
+40 364 m 0
+ 40 388 l 0
+ 64 388 l 0
+ 64 364 l 0
+ 40 364 l 0
+356 364 m 0
+ 356 388 l 0
+ 380 388 l 0
+ 380 364 l 0
+ 356 364 l 0
+40 428 m 0
+ 40 452 l 0
+ 64 452 l 0
+ 64 428 l 0
+ 40 428 l 0
+356 428 m 0
+ 356 452 l 0
+ 380 452 l 0
+ 380 428 l 0
+ 356 428 l 0
+40 492 m 0
+ 40 516 l 0
+ 64 516 l 0
+ 64 492 l 0
+ 40 492 l 0
+356 492 m 0
+ 356 516 l 0
+ 380 516 l 0
+ 380 492 l 0
+ 356 492 l 0
+188 496 m 0
+ 232 496 l 0
+ 232 426 l 0
+ 302 426 l 0
+ 302 382 l 0
+ 232 382 l 0
+ 232 312 l 0
+ 188 312 l 0
+ 188 382 l 0
+ 118 382 l 0
+ 118 426 l 0
+ 188 426 l 0
+ 188 496 l 0
+152 256 m 0
+ 286 256 l 0
+ 286 82 l 0
+ 258 54 l 0
+ 164 54 l 0
+ 136 82 l 0
+ 136 134 l 0
+ 180 134 l 0
+ 180 102 l 0
+ 186 96 l 0
+ 236 96 l 0
+ 242 102 l 0
+ 242 214 l 0
+ 152 214 l 0
+ 152 256 l 0
 EndSplineSet
 EndChar
 StartChar: zwnj.vis
 Encoding: 1166 -1 813
-Width: 1024
+Width: 420
+VWidth: 1000
 GlyphClass: 2
-Flags: H
+Flags: W
 LayerCount: 2
 Fore
 SplineSet
-183 130 m 0
- 291 130 l 0
- 291 34 l 0
- 273 16 l 0
- 167 16 l 0
- 149 34 l 0
- 149 57 l 0
- 176 57 l 0
- 176 43 l 0
- 264 43 l 0
- 264 104 l 0
- 183 104 l 0
- 183 130 l 0
-139 160 m 0
- 139 275 l 0
- 166 275 l 0
- 274 197 l 0
- 274 275 l 0
- 301 275 l 0
- 301 160 l 0
- 274 160 l 0
- 166 239 l 0
- 166 160 l 0
- 139 160 l 0
-115 420 m 0
- 142 420 l 0
- 172 343 l 0
- 208 397 l 0
- 232 397 l 0
- 268 343 l 0
- 298 420 l 0
- 325 420 l 0
- 281 305 l 0
- 255 305 l 0
- 220 357 l 0
- 185 305 l 0
- 159 305 l 0
- 115 420 l 0
-139 564 m 0
- 301 564 l 0
- 301 537 l 0
- 170 476 l 0
- 301 476 l 0
- 301 450 l 0
- 139 450 l 0
- 139 476 l 0
- 270 537 l 0
- 139 537 l 0
- 139 564 l 0
-355 520 m 0
- 355 550 l 0
- 385 550 l 0
- 385 520 l 0
- 355 520 l 0
-55 520 m 0
- 55 550 l 0
- 85 550 l 0
- 85 520 l 0
- 55 520 l 0
-355 450 m 0
- 355 480 l 0
- 385 480 l 0
- 385 450 l 0
- 355 450 l 0
-55 450 m 0
- 55 480 l 0
- 85 480 l 0
- 85 450 l 0
- 55 450 l 0
-355 380 m 0
- 355 410 l 0
- 385 410 l 0
- 385 380 l 0
- 355 380 l 0
-55 380 m 0
- 55 410 l 0
- 85 410 l 0
- 85 380 l 0
- 55 380 l 0
-355 310 m 0
- 355 340 l 0
- 385 340 l 0
- 385 310 l 0
- 355 310 l 0
-55 310 m 0
- 55 340 l 0
- 85 340 l 0
- 85 310 l 0
- 55 310 l 0
-355 240 m 0
- 355 270 l 0
- 385 270 l 0
- 385 240 l 0
- 355 240 l 0
-55 240 m 0
- 55 270 l 0
- 85 270 l 0
- 85 240 l 0
- 55 240 l 0
-355 170 m 0
- 355 200 l 0
- 385 200 l 0
- 385 170 l 0
- 355 170 l 0
-55 170 m 0
- 55 200 l 0
- 85 200 l 0
- 85 170 l 0
- 55 170 l 0
-355 100 m 0
- 355 130 l 0
- 385 130 l 0
- 385 100 l 0
- 355 100 l 0
-55 100 m 0
- 55 130 l 0
- 85 130 l 0
- 85 100 l 0
- 55 100 l 0
-355 30 m 0
- 355 60 l 0
- 385 60 l 0
- 385 30 l 0
- 355 30 l 0
-55 30 m 0
- 55 60 l 0
- 85 60 l 0
- 85 30 l 0
- 55 30 l 0
-355 590 m 0
- 355 620 l 0
- 385 620 l 0
- 385 590 l 0
- 355 590 l 0
-355 -40 m 0
- 355 -10 l 0
- 385 -10 l 0
- 385 -40 l 0
- 355 -40 l 0
-280 590 m 0
- 280 620 l 0
- 310 620 l 0
- 310 590 l 0
- 280 590 l 0
-280 -40 m 0
- 280 -10 l 0
- 310 -10 l 0
- 310 -40 l 0
- 280 -40 l 0
-205 590 m 0
- 205 620 l 0
- 235 620 l 0
- 235 590 l 0
- 205 590 l 0
-205 -40 m 0
- 205 -10 l 0
- 235 -10 l 0
- 235 -40 l 0
- 205 -40 l 0
-130 590 m 0
- 130 620 l 0
- 160 620 l 0
- 160 590 l 0
- 130 590 l 0
-130 -40 m 0
- 130 -10 l 0
- 160 -10 l 0
- 160 -40 l 0
- 130 -40 l 0
-55 590 m 0
- 55 620 l 0
- 85 620 l 0
- 85 590 l 0
- 55 590 l 0
-55 -40 m 0
- 55 -10 l 0
- 85 -10 l 0
- 85 -40 l 0
- 55 -40 l 0
+40 556 m 0
+ 40 580 l 0
+ 64 580 l 0
+ 64 556 l 0
+ 40 556 l 0
+40 -20 m 0
+ 40 4 l 0
+ 64 4 l 0
+ 64 -20 l 0
+ 40 -20 l 0
+103 556 m 0
+ 103 580 l 0
+ 127 580 l 0
+ 127 556 l 0
+ 103 556 l 0
+103 -20 m 0
+ 103 4 l 0
+ 127 4 l 0
+ 127 -20 l 0
+ 103 -20 l 0
+166 556 m 0
+ 166 580 l 0
+ 190 580 l 0
+ 190 556 l 0
+ 166 556 l 0
+166 -20 m 0
+ 166 4 l 0
+ 190 4 l 0
+ 190 -20 l 0
+ 166 -20 l 0
+230 556 m 0
+ 230 580 l 0
+ 254 580 l 0
+ 254 556 l 0
+ 230 556 l 0
+230 -20 m 0
+ 230 4 l 0
+ 254 4 l 0
+ 254 -20 l 0
+ 230 -20 l 0
+293 556 m 0
+ 293 580 l 0
+ 317 580 l 0
+ 317 556 l 0
+ 293 556 l 0
+293 -20 m 0
+ 293 4 l 0
+ 317 4 l 0
+ 317 -20 l 0
+ 293 -20 l 0
+356 556 m 0
+ 356 580 l 0
+ 380 580 l 0
+ 380 556 l 0
+ 356 556 l 0
+356 -20 m 0
+ 356 4 l 0
+ 380 4 l 0
+ 380 -20 l 0
+ 356 -20 l 0
+40 44 m 0
+ 40 68 l 0
+ 64 68 l 0
+ 64 44 l 0
+ 40 44 l 0
+356 44 m 0
+ 356 68 l 0
+ 380 68 l 0
+ 380 44 l 0
+ 356 44 l 0
+40 108 m 0
+ 40 132 l 0
+ 64 132 l 0
+ 64 108 l 0
+ 40 108 l 0
+356 108 m 0
+ 356 132 l 0
+ 380 132 l 0
+ 380 108 l 0
+ 356 108 l 0
+40 172 m 0
+ 40 196 l 0
+ 64 196 l 0
+ 64 172 l 0
+ 40 172 l 0
+356 172 m 0
+ 356 196 l 0
+ 380 196 l 0
+ 380 172 l 0
+ 356 172 l 0
+40 236 m 0
+ 40 260 l 0
+ 64 260 l 0
+ 64 236 l 0
+ 40 236 l 0
+356 236 m 0
+ 356 260 l 0
+ 380 260 l 0
+ 380 236 l 0
+ 356 236 l 0
+40 300 m 0
+ 40 324 l 0
+ 64 324 l 0
+ 64 300 l 0
+ 40 300 l 0
+356 300 m 0
+ 356 324 l 0
+ 380 324 l 0
+ 380 300 l 0
+ 356 300 l 0
+40 364 m 0
+ 40 388 l 0
+ 64 388 l 0
+ 64 364 l 0
+ 40 364 l 0
+356 364 m 0
+ 356 388 l 0
+ 380 388 l 0
+ 380 364 l 0
+ 356 364 l 0
+40 428 m 0
+ 40 452 l 0
+ 64 452 l 0
+ 64 428 l 0
+ 40 428 l 0
+356 428 m 0
+ 356 452 l 0
+ 380 452 l 0
+ 380 428 l 0
+ 356 428 l 0
+40 492 m 0
+ 40 516 l 0
+ 64 516 l 0
+ 64 492 l 0
+ 40 492 l 0
+356 492 m 0
+ 356 516 l 0
+ 380 516 l 0
+ 380 492 l 0
+ 356 492 l 0
+155 490 m 0
+ 210 435 l 0
+ 265 490 l 0
+ 296 459 l 0
+ 241 404 l 0
+ 296 349 l 0
+ 265 318 l 0
+ 210 373 l 0
+ 155 318 l 0
+ 124 349 l 0
+ 179 404 l 0
+ 124 459 l 0
+ 155 490 l 0
+124 256 m 0
+ 168 256 l 0
+ 256 128 l 0
+ 256 256 l 0
+ 296 256 l 0
+ 296 54 l 0
+ 252 54 l 0
+ 164 182 l 0
+ 164 54 l 0
+ 124 54 l 0
+ 124 256 l 0
 EndSplineSet
 EndChar
 EndChars

@@ -106,7 +106,10 @@ def main():
             assert g1[-2:] == ["xx", "l3"], f"Non-traditional plain LA not explicit virama for {c}: {g1}"
         assert len(g2) == 2 and g2[-1] == "l4.sub", f"ZWNJ+V+LA not l4.sub for {c}: {g2}"
         assert len(g3) == 2 and g3[-1] == "l3.sub", f"ZWJ+V+LA not l3.sub for {c}: {g3}"
-        assert g4[-3:] == ["xx", "nullmark", "l3"], f"V+ZWNJ+LA not explicit virama for {c}: {g4}"
+        if c in trad12:
+            assert g4[-3:] == ["xx", "nullmark", "l3"], f"V+ZWNJ+LA not explicit virama for {c}: {g4}"
+        else:
+            assert g4[-3:] == ["xx", "zwnj.vis", "l3"], f"Spurious V+ZWNJ+LA should show zwnj.vis for {c}: {g4}"
 
     ch_q = []
     ch_meta = []
@@ -198,9 +201,23 @@ def main():
         "ആണ" + V + ZWNJ,
         "ക" + V + ZWNJ + ZWNJ + "ക",
         "ൻ" + ZWNJ + "\u0d41",
+        "ഹ" + V + ZWNJ + "ഹ",
+        "ക" + V + ZWNJ + "പ",
+        "ട" + V + ZWNJ + "ല",
+        "ട" + ZWNJ + "\u0d43",
     ]
     for s, got in zip(spurious_zwnj, shape_batch(spurious_zwnj)):
         assert "zwnj.vis" in got, f"Spurious ZWNJ failed to render zwnj.vis for {s!r}: {got}"
+
+    # Compact symmetric bearings on zwj.vis / zwnj.vis (no excessive right gap!)
+    for vg in ("zwj.vis", "zwnj.vis"):
+        adv, lsb = tt["hmtx"][vg]
+        gl = tt["glyf"][vg]
+        gl.recalcBounds(tt["glyf"])
+        rsb = adv - gl.xMax
+        assert 350 <= adv <= 460 and 20 <= lsb <= 60 and 20 <= rsb <= 60, (
+            f"Bad metrics on {vg}: adv={adv}, lsb={lsb}, rsb={rsb}"
+        )
 
     valid_joiner_clean = [
         "ക" + ZWNJ + V + RA,
@@ -218,6 +235,11 @@ def main():
         "ക" + ZWNJ + "\u0d43",
         "ക" + ZWNJ + "\u0d44",
         "ക" + V + ZWNJ + "ക",
+        "ക" + V + ZWNJ + "കെ",
+        "ക" + V + ZWNJ + "കു",
+        "ഹ" + V + ZWNJ + "മ",
+        "ഹ" + V + ZWNJ + "ല",
+        "ഹ" + V + ZWNJ + "ന",
         "ക" + V + ZWNJ + RA,
         "ക" + V + ZWNJ + "രെ",
         "ക" + V + ZWNJ + "ക" + ZWJ + V + "രെ",

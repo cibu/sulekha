@@ -72,9 +72,10 @@ published `fonts/Sulekha.ttf` directly in the browser:
     *   Chillus require atomic Unicode 5.1+ code points (`ൺ` to `ൿ`, `ൔ`, `ൕ`,
         `ൖ`); legacy `C + ◌് [U+0D4D] + ZWJ [U+200D]` sequences do not ligate.
     *   Any spurious `ZWJ [U+200D]` or `ZWNJ [U+200C]` that does not participate
-        in a valid GSUB or explicit-virama rule renders visibly as a compact
-        vertical dotted box containing stacked `Z W J` (`zwj.vis`) or `Z W N J`
-        (`zwnj.vis`), turning Sulekha into a live sequence-inspection font.
+        in a valid GSUB or ligature-breaking rule renders visibly as a compact
+        vertical dotted box (`+` over `J` in `zwj.vis` for `ZWJ`, `×` over `N`
+        in `zwnj.vis` for `ZWNJ`), turning Sulekha into a live sequence-inspection
+        font.
 *   **Lipi 22 orthography + standard `mlm2` shaping**: `58` Lipi 22 conjuncts,
     `mlm2` `pref` pre-base `◌്ര` reordering, `psts` vowel-sign ligatures
     (including `ഛ്രു`, `ഛ്രൂ`, `ന്ര`, `ന്രു`, `ന്രൂ`, `പ്ലു`, `ലൂ`, `ക്ക്രു`,
