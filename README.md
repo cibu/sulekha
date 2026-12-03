@@ -19,8 +19,8 @@ no external Python patches or network fetches are required.
 | :-------------------- | :-------------------------------------------------- |
 | `index.html` + `web/` | Live dynamic OpenType font guide & verifier web app |
 :                       : (GitHub Pages: https://cibu.github.io/sulekha/)     :
-| `Sulekha.sfd`         | Self-contained FontForge spline-font source (`812`  |
-:                       : glyphs, `48` GSUB and `8` GPOS lookups, OFL 1.1)    :
+| `Sulekha.sfd`         | Self-contained FontForge spline-font source (`814`  |
+:                       : glyphs, `50` GSUB and `8` GPOS lookups, OFL 1.1)    :
 | `build.sh`            | Thin offline wrapper exporting `fonts/Sulekha.ttf`  |
 :                       : via FontForge and compressing `fonts/Sulekha.woff2` :
 | `conjuncts.py`        | Generates Malayalam conjunct × `{, ◌്ര}` × `{◌ു,    |
@@ -45,10 +45,10 @@ published `fonts/Sulekha.ttf` directly in the browser:
     `112` Latin, digits, and symbols), all `425` dynamically discovered
     conjuncts and ligatures, joiner forms (all `38` subscripts, `47` curled and
     `47` full subscript `ല` forms across consonants and chillus, chillu
-    subscripts, legacy `ZWJ` chillus, disconnected/standalone signs, above-base
-    mark samples, and the `130`-row 4-way `+ ര [U+0D30]` matrix), a complete
-    `0..812` `glyf` SVG glyph atlas with computed metrics, and a live free-text
-    waterfall.
+    subscripts, strict sequence inspection samples, disconnected/standalone
+    signs, above-base mark samples, and the `130`-row 4-way `+ ര [U+0D30]`
+    matrix), a complete `0..814` `glyf` SVG glyph atlas with computed metrics,
+    and a live free-text waterfall.
 *   Includes an `Open local .ttf` picker (and `?font=<url>` query hook) for
     inspecting local builds before pushing.
 
@@ -58,13 +58,23 @@ published `fonts/Sulekha.ttf` directly in the browser:
     assigned characters, including archaic consonants (`ഩ [U+0D29]`,
     `ഺ [U+0D3A]`), virama and anusvara marks (`◌ഀ [U+0D00]`, `◌ഁ [U+0D01]`,
     `ഄ [U+0D04]`, `◌഻ [U+0D3B]`, `◌഼ [U+0D3C]`, `◌ൎ [U+0D4E]`), avagraha
-    (`ഽ [U+0D3D]`), archaic chillus (`ൔ [U+0D54]`, `ൕ [U+0D55]`, `ൖ [U+0D56]`
-    plus legacy `ZWJ [U+200D]` chillu rules for all 9 chillus), vocalic letters
+    (`ഽ [U+0D3D]`), atomic chillus (`ൺ [U+0D7A]` to `ൿ [U+0D7F]`,
+    `ൔ [U+0D54]`, `ൕ [U+0D55]`, `ൖ [U+0D56]`), vocalic letters
     and below-base signs (`ഌ [U+0D0C]`, `ൠ [U+0D60]`, `ൡ [U+0D61]`,
     `◌ൄ [U+0D44]`, `◌ൢ [U+0D62]`, `◌ൣ [U+0D63]`, `◌ൌ [U+0D4C]`, `൏ [U+0D4F]`,
     `ൟ [U+0D5F]`), archaic numerals (`൰ [U+0D70]` to `൲ [U+0D72]`), traditional
     fractions (`൳ [U+0D73]` to `൸ [U+0D78]`, `൘ [U+0D58]` to `൞ [U+0D5E]`), and
     `₨ [U+20A8]` / `₹ [U+20B9]`.
+*   **Strict Unicode primary encoding & sequence inspection**:
+    *   `ൻ്റ` (`NTA`) ligates only from its primary Unicode sequence
+        `ൻ [U+0D7B] + ◌് [U+0D4D] + റ [U+0D31]`; legacy `ന [U+0D28] + ◌് [U+0D4D] + റ [U+0D31]`
+        stays unligated (`ന്` + `റ`).
+    *   Chillus require atomic Unicode 5.1+ code points (`ൺ` to `ൿ`, `ൔ`, `ൕ`,
+        `ൖ`); legacy `C + ◌് [U+0D4D] + ZWJ [U+200D]` sequences do not ligate.
+    *   Any spurious `ZWJ [U+200D]` or `ZWNJ [U+200C]` that does not participate
+        in a valid GSUB or explicit-virama rule renders visibly as a compact
+        vertical dotted box containing stacked `Z W J` (`zwj.vis`) or `Z W N J`
+        (`zwnj.vis`), turning Sulekha into a live sequence-inspection font.
 *   **Lipi 22 orthography + standard `mlm2` shaping**: `58` Lipi 22 conjuncts,
     `mlm2` `pref` pre-base `◌്ര` reordering, `psts` vowel-sign ligatures
     (including `ഛ്രു`, `ഛ്രൂ`, `ന്ര`, `ന്രു`, `ന്രൂ`, `പ്ലു`, `ലൂ`, `ക്ക്രു`,
@@ -72,7 +82,7 @@ published `fonts/Sulekha.ttf` directly in the browser:
     `blwm`/`dist`/`kern` tables.
 *   **4-way Consonant / Cluster + `ര [U+0D30]` distinction (beyond Unicode
     17.0)**: supported across all `38` Malayalam consonants, all `76` ligated
-    conjuncts (`77` input spellings including both `ന്റ` and `ൻ്റ`, keeping
+    conjuncts (keeping
     conjuncts intact rather than splitting them), all unligated clusters (`സ്ക`,
     `സ്റ്റ`, `ക്ഷ്മ`, `ക്വ`, `ക്യ`), chillus (`ൻ`), and horizontal
     `റ + ZWJ + റ`:
@@ -110,7 +120,7 @@ published `fonts/Sulekha.ttf` directly in the browser:
             `ല` (`ത്‌ല`, `ൻ്‌ല`).
     *   Full untransformed subscript stacking via `blwm` + `mkmk` for
         `A + ZWJ + ◌് + B`, `CHILLU + ZWJ + ◌് + B`, and bare `CHILLU + ◌് + B`
-        across all consonants (except standard `ൻ + ◌് + റ` → `ന്റ`, while
+        across all consonants (except primary `ൻ + ◌് + റ` → `ൻ്റ`, while
         `ൻ + ZWJ + ◌് + റ` stacks subscript `റ`), including `ത‍്പ`, `പ്പ‍്പ`,
         `ൽ്മ`/`ൽ‍്മ`, `ൻ്സ`/`ൻ‍്സ`, `ൻ്ര`/`ൻ‍്ര`, pre-base vowel hoisting for
         `ത‍്പെ`/`ത‍്പൊ`/`ൻ്ലെ`, and 3-level stacks such as `ക‍്ര‍്യ` and `ള‌്ല‍്ര`.

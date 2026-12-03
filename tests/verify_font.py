@@ -106,7 +106,7 @@ def main():
             assert g1[-2:] == ["xx", "l3"], f"Non-traditional plain LA not explicit virama for {c}: {g1}"
         assert len(g2) == 2 and g2[-1] == "l4.sub", f"ZWNJ+V+LA not l4.sub for {c}: {g2}"
         assert len(g3) == 2 and g3[-1] == "l3.sub", f"ZWJ+V+LA not l3.sub for {c}: {g3}"
-        assert g4[-3:] == ["xx", "space", "l3"], f"V+ZWNJ+LA not explicit virama for {c}: {g4}"
+        assert g4[-3:] == ["xx", "nullmark", "l3"], f"V+ZWNJ+LA not explicit virama for {c}: {g4}"
 
     ch_q = []
     ch_meta = []
@@ -134,7 +134,7 @@ def main():
             gb_c = [t for t in gb if t != "nullmark"]
             gz_c = [t for t in gz if t != "nullmark"]
             assert gb_c == gz_c and gb_c[-1].endswith(".sub"), f"{ch}+V+{c} mismatch: {gb} vs {gz}"
-        assert "xx" in gn and "space" in gn, f"{ch}+V+ZWNJ+{c} not explicit virama: {gn}"
+        assert "xx" in gn and "nullmark" in gn, f"{ch}+V+ZWNJ+{c} not explicit virama: {gn}"
 
     # Vowel hoisting, y2u1/y2u2, uniform 38/38 ZWJ subscripts on VA & YA, and key real-word regressions
     va = "\u0d35"
@@ -152,20 +152,89 @@ def main():
         ("ള" + ZWNJ + V + la + "\u0d41", ["lh", "l4.sub", "u1"]),
         ("ൻ" + ZWNJ + V + la + "\u0d46", ["e1", "n1cil", "l4.sub"]),
         ("ൻ" + V + la + "\u0d46", ["e1", "n1cil", "l3.sub"]),
-        ("ൻ" + V + ZWNJ + la + "\u0d46", ["n1cil", "xx", "space", "e1", "l3"]),
-        ("ൻ" + V + ZWNJ + la + "\u0d41", ["n1cil", "xx", "space", "l3u1"]),
-        ("ൻ" + ZWNJ + V + ya, ["n1cil", "space", "y2.disc"]),
+        ("ൻ" + V + ZWNJ + la + "\u0d46", ["n1cil", "xx", "nullmark", "e1", "l3"]),
+        ("ൻ" + V + ZWNJ + la + "\u0d41", ["n1cil", "xx", "nullmark", "l3u1"]),
+        ("ൻ" + ZWNJ + V + ya, ["n1cil", "nullmark", "y2.disc"]),
         ("ക" + V + ya + "\u0d41", ["k1", "y2u1"]),
         ("ന" + V + ya + "\u0d42", ["n1", "y2u2"]),
         ("യ" + ZWJ + V + ya + "\u0d41", ["y1", "y1.sub", "u1"]),
         ("ഴ" + ZWJ + V + va + "\u0d46", ["e1", "zh", "v1.sub"]),
         ("ല" + ZWJ + V + va + "\u0d46", ["e1", "l3", "v1.sub"]),
         ("എൻ" + V + "റെ", ["ml_e", "e1", "n1rh"]),
+        # Strict Unicode primary encoding: NA+VIRAMA+RRA must NOT form n1rh
+        ("ന" + V + "റ", ["n1", "xx", "rh"]),
+        ("എന" + V + "റെ", ["ml_e", "n1", "xx", "e1", "rh"]),
     ]
     reg_g = shape_batch([s for s, _ in reg_cases])
     for (s, exp), got in zip(reg_cases, reg_g):
         assert got == exp, f"Shaping regression for {s!r}: got {got}, expected {exp}"
-    print(f"[PASS] Unified LA (38+9), CHILLU+V+C (9x38), vowel hoisting, and y2u1/y2u2 regressions")
+
+    # Strict primary-only chillus (no C+VIRAMA+ZWJ) & spurious ZWJ/ZWNJ visible boxes
+    legacy_chillu_bases = ["ണ", "ന", "ര", "ല", "ള", "ക", "മ", "യ", "ഴ"]
+    lc_g = shape_batch([b + V + ZWJ for b in legacy_chillu_bases])
+    for b, got in zip(legacy_chillu_bases, lc_g):
+        assert len(got) == 3 and got[1:] == ["xx", "zwj.vis"], (
+            f"Legacy chillu {b}+V+ZWJ must not form chillu and must show zwj.vis: {got}"
+        )
+
+    spurious_zwj = [
+        ZWJ,
+        "a" + ZWJ + "b",
+        "ക" + ZWJ + "ക",
+        "ക" + V + ZWJ + "ക",
+        "ന" + V + ZWJ + "റ",
+        "ക" + ZWJ + "\u0d41",
+        "ക" + ZWJ + ZWJ + V + RA,
+    ]
+    for s, got in zip(spurious_zwj, shape_batch(spurious_zwj)):
+        assert "zwj.vis" in got, f"Spurious ZWJ failed to render zwj.vis for {s!r}: {got}"
+
+    spurious_zwnj = [
+        ZWNJ,
+        "a" + ZWNJ + "b",
+        "ക" + ZWNJ + "ക",
+        "ക" + ZWNJ + "\u0d3e",
+        "ക" + ZWNJ + V + "ക",
+        "ആണ" + V + ZWNJ,
+        "ക" + V + ZWNJ + ZWNJ + "ക",
+        "ൻ" + ZWNJ + "\u0d41",
+    ]
+    for s, got in zip(spurious_zwnj, shape_batch(spurious_zwnj)):
+        assert "zwnj.vis" in got, f"Spurious ZWNJ failed to render zwnj.vis for {s!r}: {got}"
+
+    valid_joiner_clean = [
+        "ക" + ZWNJ + V + RA,
+        "ക" + ZWNJ + V + "ര്യ",
+        "ക" + ZWNJ + V + "ര്യു",
+        "ക" + ZWNJ + V + "രെ",
+        "ക" + ZWNJ + V + ya,
+        "ക" + ZWNJ + V + "യു",
+        "ക" + ZWNJ + V + va,
+        "ഴ" + ZWNJ + V + va,
+        "ര" + ZWNJ + V + la,
+        "ര" + ZWJ + V + la,
+        "ക" + ZWNJ + "\u0d41",
+        "ക" + ZWNJ + "\u0d42",
+        "ക" + ZWNJ + "\u0d43",
+        "ക" + ZWNJ + "\u0d44",
+        "ക" + V + ZWNJ + "ക",
+        "ക" + V + ZWNJ + RA,
+        "ക" + V + ZWNJ + "രെ",
+        "ക" + V + ZWNJ + "ക" + ZWJ + V + "രെ",
+        "ക" + V + ZWNJ + "ക" + ZWNJ + V + "രെ",
+        V + ZWNJ + RA,
+        ZWJ + V + RA,
+        "റ" + ZWJ + "റ" + V + RA,
+    ]
+    for s, got in zip(valid_joiner_clean, shape_batch(valid_joiner_clean)):
+        assert "zwj.vis" not in got and "zwnj.vis" not in got, (
+            f"Valid joiner unexpectedly showed inspection box for {s!r}: {got}"
+        )
+
+    print(
+        "[PASS] Unified LA (38+9), CHILLU+V+C (9x38), strict primary NTA & chillus, "
+        "and spurious ZWJ/ZWNJ boxes"
+    )
 
     # 7. Public-repo hygiene check (zero external CDN URLs or internal terms)
     bad_re = re.compile(

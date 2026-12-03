@@ -26,8 +26,8 @@
     mkmk: 'Mark-to-mark positioning (mkmk): stacks a second subscript beneath the first in 3-level clusters like ക‍്ര‍്യ.',
     dist: 'Distances (dist): mandatory spacing adjustments such as tightening ◌്ര next to vertically stacked conjuncts (ൻ്റ്ര).',
     kern: 'Kerning (kern): optical pair spacing after tall conjuncts before ◌്യ and ◌്വ.',
-    ZWJ: 'Zero width joiner (U+200D): invisible control requesting a joined or stacked form, e.g. ക + ZWJ + ◌് + ര -> ക‍്ര.',
-    ZWNJ: 'Zero width non-joiner (U+200C): invisible control requesting a separated or disconnected form, e.g. ക + ZWNJ + ◌് + ര -> ക‌്ര.'
+    ZWJ: 'Zero width joiner (U+200D): invisible when participating in GSUB (e.g. ക + ZWJ + ◌് + ര -> ക‍്ര); spurious ZWJ renders as a vertical dotted [ZWJ] box.',
+    ZWNJ: 'Zero width non-joiner (U+200C): invisible when participating in GSUB or ligature breaking (e.g. ക + ZWNJ + ◌് + ര -> ക‌്ര); spurious ZWNJ renders as a vertical dotted [ZWNJ] box.'
   };
 
   var TAB_ALIASES = {
@@ -578,6 +578,7 @@
   }
 
   function renderJoinerSection(title, items, q, gridClass) {
+    if (!items || items.length === 0) return '';
     var filtered = items.filter(function (it) { return matchesSearch(it, q); });
     if (q && filtered.length === 0) return '';
     var parts = ['<div class="section-block">'];
@@ -613,6 +614,7 @@
         renderJoinerSection('Full subscript ല (X + ZWJ + ◌് + ല)', j.laSubAll, q, 'is-lig'),
         renderJoinerSection('Chillu subscripts, vowel hoisting & 3-level stacks', j.zwjCases, q, 'is-tall-grid'),
         renderJoinerSection('Legacy ZWJ chillus', j.legacyChillus, q, 'is-lig'),
+        renderJoinerSection('Sequence inspection (non-primary & spurious joiners)', j.inspectionSamples, q, 'is-lig'),
         renderJoinerSection('Horizontal ല (ZWNJ)', j.laZwnj, q, 'is-lig'),
         renderJoinerSection('റ‍റ്ര with vowel signs', j.rhrhVowels, q, 'is-lig'),
         renderJoinerSection('ZWNJ disconnected & standalone signs', j.disconnectedAndStandalone, q, 'is-lig'),

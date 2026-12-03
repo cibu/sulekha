@@ -1248,6 +1248,10 @@
     if (v2DiscGid !== undefined) caltMeta.caltTargetSeq.set(v2DiscGid, '\u0D15\u200C\u0D4D\u0D35'); // ക‌്വ
     var l4Gid = nameToGid.get('l4');
     if (l4Gid !== undefined) caltMeta.caltTargetSeq.set(l4Gid, '\u0D4D\u0D32'); // ◌്ല standalone
+    var zwjVisGid = nameToGid.get('zwj.vis');
+    if (zwjVisGid !== undefined) caltMeta.caltTargetSeq.set(zwjVisGid, '\u200D'); // spurious ZWJ box
+    var zwnjVisGid = nameToGid.get('zwnj.vis');
+    if (zwnjVisGid !== undefined) caltMeta.caltTargetSeq.set(zwnjVisGid, '\u200C'); // spurious ZWNJ box
 
     // 4. Extract live GPOS coverage (abvm, blwm, mkmk, dist, kern)
     var gposMeta = {

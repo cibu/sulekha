@@ -330,7 +330,7 @@ async function main() {
       return { tiles, badges, truncated, hasGuides };
     })()`);
     console.log('[PASS] Glyphs SVG Atlas tiles:', glyphCheck.tiles);
-    assert.equal(glyphCheck.tiles, 813);
+    assert.equal(glyphCheck.tiles, 815);
     assert.equal(glyphCheck.badges, 0);
     assert.equal(glyphCheck.truncated, 0);
     assert.equal(glyphCheck.hasGuides, true, 'Glyphs atlas popover must draw true computed SVG guides');

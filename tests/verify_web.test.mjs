@@ -18,9 +18,9 @@ const data = Spec.build(font);
 test('SFNT binary metadata and table counts match Sulekha.ttf', () => {
   assert.equal(font.names.fontFamily, 'Sulekha');
   assert.equal(font.head.unitsPerEm, 1024);
-  assert.equal(font.numGlyphs, 813);
+  assert.equal(font.numGlyphs, 815);
   assert.equal(font.cmap.cpToGid.size, 230);
-  assert.equal(font.gsub.lookups.length, 48);
+  assert.equal(font.gsub.lookups.length, 50);
   assert.equal(font.gpos.lookups.length, 8);
   assert.match(font.sha256, /^[0-9a-f]{64}$/);
   assert.ok(font.head.modified.endsWith('Z'));
@@ -33,11 +33,12 @@ test('Unicode 17.0 Malayalam coverage is 118/118 and total cmap matches 230 char
   assert.equal(font.cmap.cpToGid.has(0x25CC), false);
 });
 
-test('mlm2 GSUB DAG inversion decodes multi-hop ligatures cleanly without legacy mlym reversals', () => {
+test('mlm2 GSUB DAG inversion decodes multi-hop ligatures cleanly without legacy mlym reversals or legacy ZWJ chillus', () => {
   assert.ok(font.analysis.ligatures.length >= 420);
-  assert.equal(font.analysis.legacyChillus.length, 9);
+  assert.equal(font.analysis.legacyChillus.length, 0);
 
   const byName = new Map(font.analysis.ligatures.map((l) => [l.glyphName, l]));
+  assert.equal(byName.get('n1rh').seq, '\u0D7B\u0D4D\u0D31'); // primary ൻ്റ only (CHILLU N + VIRAMA + RRA)
   assert.equal(byName.get('k1k1r3u1').seq, '\u0D15\u0D4D\u0D15\u0D4D\u0D30\u0D41'); // ക്ക്രു
   assert.equal(byName.get('n1r3u1').seq, '\u0D28\u0D4D\u0D30\u0D41');               // ന്രു
   assert.equal(byName.get('k3th3th4r3').seq, '\u0D17\u0D4D\u0D26\u0D4D\u0D27\u0D4D\u0D30'); // ഗ്ദ്ധ്ര
@@ -45,13 +46,14 @@ test('mlm2 GSUB DAG inversion decodes multi-hop ligatures cleanly without legacy
   assert.equal(byName.get('r4').seq, '\u0D4D\u0D30'); // mlm2 order (VIRAMA + RA), never reversed RA + VIRAMA
 });
 
-test('Joiner datasets cover all 38 subscripts, 47 curled & full LA forms, 8 LA ZWNJ overrides, 9 legacy chillus, and 130 RA rows', () => {
+test('Joiner datasets cover all 38 subscripts, 47 curled & full LA forms, 8 LA ZWNJ overrides, inspection samples, and 130 RA rows', () => {
   assert.equal(data.summary.laBelowCount, 47);
   assert.equal(data.joiners.subscriptsAll.length, 38);
   assert.equal(data.joiners.laBelowAll.length, 47);
   assert.equal(data.joiners.laSubAll.length, 47);
   assert.equal(data.joiners.laZwnj.length, 8);
-  assert.equal(data.joiners.legacyChillus.length, 9);
+  assert.equal(data.joiners.legacyChillus.length, 0);
+  assert.equal(data.joiners.inspectionSamples.length, 12);
   assert.equal(data.joiners.abvmSamples.length, 10);
   assert.equal(data.fourWay.consonants.length, 38);
   assert.equal(data.fourWay.conjuncts.length, 76);
@@ -74,6 +76,10 @@ test('glyf composite flattener matches header bboxes, u1.alt has no false live p
   const u1Alt = data.allGlyphs.find((g) => g.glyphName === 'u1.alt');
   assert.ok(u1Alt);
   assert.equal(u1Alt.seq, null, 'u1.alt must not carry false ഖു preview');
+  const zwjVis = data.allGlyphs.find((g) => g.glyphName === 'zwj.vis');
+  const zwnjVis = data.allGlyphs.find((g) => g.glyphName === 'zwnj.vis');
+  assert.ok(zwjVis && zwjVis.role === 'contextual' && zwjVis.svgPath.length > 0);
+  assert.ok(zwnjVis && zwnjVis.role === 'contextual' && zwnjVis.svgPath.length > 0);
 
   for (let gid = 0; gid < font.numGlyphs; gid++) {
     const gl = font.glyf.getGlyph(gid);

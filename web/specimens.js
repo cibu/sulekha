@@ -428,6 +428,24 @@
       return { seq: x.seq, note: x.note, present: seqHasAllCmap(x.seq, cpToGid) };
     });
 
+    // Sequence inspection samples: non-primary NTA/chillus and spurious ZWJ/ZWNJ boxes
+    var inspectionSamples = [
+      { seq: '\u0D7B\u0D4D\u0D31', note: 'Primary Unicode ൻ്റ (CHILLU N + VIRAMA + RRA)' },
+      { seq: '\u0D28\u0D4D\u0D31', note: 'Disallowed legacy ന്റ (NA + VIRAMA + RRA stays unligated)' },
+      { seq: '\u0D28\u0D4D\u200D', note: 'Disallowed legacy chillu ന + ◌് + ZWJ (shows ZWJ box)' },
+      { seq: '\u0D32\u0D4D\u200D', note: 'Disallowed legacy chillu ല + ◌് + ZWJ (shows ZWJ box)' },
+      { seq: '\u0D30\u0D4D\u200D', note: 'Disallowed legacy chillu ര + ◌് + ZWJ (shows ZWJ box)' },
+      { seq: '\u0D33\u0D4D\u200D', note: 'Disallowed legacy chillu ള + ◌് + ZWJ (shows ZWJ box)' },
+      { seq: '\u0D23\u0D4D\u200D', note: 'Disallowed legacy chillu ണ + ◌് + ZWJ (shows ZWJ box)' },
+      { seq: '\u0D15\u0D4D\u200D', note: 'Disallowed legacy chillu ക + ◌് + ZWJ (shows ZWJ box)' },
+      { seq: '\u0D06\u0D23\u0D4D\u200C', note: 'Spurious word-final ZWNJ on ആണ്‌ (shows ZWNJ box)' },
+      { seq: '\u0D15\u200D\u0D15', note: 'Spurious ZWJ between consonants ക + ZWJ + ക' },
+      { seq: '\u0D15\u200C\u0D15', note: 'Spurious ZWNJ between consonants ക + ZWNJ + ക' },
+      { seq: '\u0D15\u200C\u0D3E', note: 'Spurious ZWNJ before non-ligating ◌ാ' }
+    ].map(function (x) {
+      return { seq: x.seq, note: x.note, present: seqHasAllCmap(x.seq, cpToGid) };
+    });
+
     // Above-base marks on sample non-popover hosts (deduplicates ക+mark and ഭാൎയ്യ)
     var abvmSamples = [];
     analysis.gposMeta.abvmMarks.forEach(function (mgid) {
@@ -583,7 +601,9 @@
           seq = analysis.caltMeta.subMarkExampleSeq.get(gid) || analysis.caltMeta.caltTargetSeq.get(gid) || null;
           provenance = gn.endsWith('.sub')
             ? 'Contextual subscript glyph'
-            : (gn.endsWith('.disc') ? 'Contextual disconnected sign' : 'GSUB contextual alternate');
+            : (gn.endsWith('.disc')
+              ? 'Contextual disconnected sign'
+              : (gn.endsWith('.vis') ? 'Spurious joiner inspection box' : 'GSUB contextual alternate'));
         }
       } else if (gdef === 4 || inComp) {
         role = 'component';
@@ -645,6 +665,7 @@
         laSubAll: laSubAll,
         zwjCases: zwjCases,
         legacyChillus: legacyChillus,
+        inspectionSamples: inspectionSamples,
         laZwnj: laZwnj,
         rhrhVowels: rhrhVowels,
         disconnectedAndStandalone: disconnectedAndStandalone,
