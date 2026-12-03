@@ -47,7 +47,7 @@ def main():
     assert not missing, f"Missing Malayalam code points: {missing}"
     print(f"[PASS] Unicode 17.0 Malayalam coverage: {len(assigned)}/{len(assigned)}")
 
-    # 3. Descender bounds check
+    # 3. Descender bounds & opposite-winding cutout check
     os2 = tt["OS/2"]
     glyf = tt["glyf"]
     for g in tt.getGlyphOrder():
@@ -57,6 +57,40 @@ def main():
         if gl.numberOfContours != 0:
             assert gl.yMin >= -os2.usWinDescent, f"{g} yMin={gl.yMin} < -winDescent={-os2.usWinDescent}"
     print(f"[PASS] Descender bounds within winDescent={os2.usWinDescent}")
+
+    try:
+        import pathops
+        from fontTools.pens.areaPen import AreaPen
+
+        gs = tt.getGlyphSet()
+        bad_winding = []
+        for gname in tt.getGlyphOrder():
+            gl = glyf[gname]
+            if gl.isComposite() or gl.numberOfContours <= 1:
+                continue
+            p = pathops.Path()
+            gs[gname].draw(p.getPen())
+            cs = list(p.contours)
+            areas = []
+            for c in cs:
+                ap = AreaPen()
+                c.draw(ap)
+                areas.append(ap.value)
+            for i in range(len(cs)):
+                for j in range(i + 1, len(cs)):
+                    if areas[i] * areas[j] < 0:
+                        u1 = pathops.Path(); u1.addPath(cs[i]); u1.simplify()
+                        u2 = pathops.Path(); u2.addPath(cs[j]); u2.simplify()
+                        ia = abs(pathops.op(u1, u2, pathops.PathOp.INTERSECTION).area)
+                        if ia > 20 and ia < min(abs(u1.area), abs(u2.area)) * 0.98:
+                            bad_winding.append(gname)
+                            break
+                if gname in bad_winding:
+                    break
+        assert not bad_winding, f"Opposite-winding cutout bugs in glyphs: {bad_winding}"
+        print(f"[PASS] Zero opposite-winding cutout defects across {len(tt.getGlyphOrder())} glyphs")
+    except ImportError:
+        pass
 
     # 4. 4-Way Consonant + RA (38/38 wrapped in Way 1)
     consonants = [chr(cp) for cp in range(0x0D15, 0x0D3B) if unicodedata.category(chr(cp)) == "Lo"]
@@ -167,6 +201,22 @@ def main():
         # Strict Unicode primary encoding: NA+VIRAMA+RRA must NOT form n1rh
         ("ന" + V + "റ", ["n1", "xx", "rh"]),
         ("എന" + V + "റെ", ["ml_e", "n1", "xx", "e1", "rh"]),
+        # Dropped base-LA vertical stacks: plain stays open, ZWJ stacks, ZWNJ flags spurious, ല്ല intact
+        (la + V + "ക", ["l3", "xx", "k1"]),
+        (la + V + "ഗ", ["l3", "xx", "k3"]),
+        (la + V + "ച", ["l3", "xx", "ch1"]),
+        (la + V + "ത", ["l3", "xx", "th1"]),
+        (la + V + "തു", ["l3", "xx", "th1u1"]),
+        (la + V + "പ", ["l3", "xx", "p1"]),
+        (la + V + "ഫ", ["l3", "xx", "p2"]),
+        (la + V + "ബ", ["l3", "xx", "p3"]),
+        (la + V + "മ", ["l3", "xx", "m1"]),
+        (la + ZWJ + V + "ക", ["l3", "k1.sub"]),
+        (la + ZWJ + V + "മ", ["l3", "m1.sub"]),
+        (la + V + ZWNJ + "ക", ["l3", "xx", "zwnj.vis", "k1"]),
+        (la + V + ZWNJ + "മ", ["l3", "xx", "zwnj.vis", "m1"]),
+        (la + V + la, ["l3l3"]),
+        (la + V + ZWNJ + la, ["l3", "xx", "nullmark", "l3"]),
     ]
     reg_g = shape_batch([s for s, _ in reg_cases])
     for (s, exp), got in zip(reg_cases, reg_g):

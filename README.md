@@ -19,7 +19,7 @@ no external Python patches or network fetches are required.
 | :-------------------- | :-------------------------------------------------- |
 | `index.html` + `web/` | Live dynamic OpenType font guide & verifier web app |
 :                       : (GitHub Pages: https://cibu.github.io/sulekha/)     :
-| `Sulekha.sfd`         | Self-contained FontForge spline-font source (`814`  |
+| `Sulekha.sfd`         | Self-contained FontForge spline-font source (`805`  |
 :                       : glyphs, `50` GSUB and `8` GPOS lookups, OFL 1.1)    :
 | `build.sh`            | Thin offline wrapper exporting `fonts/Sulekha.ttf`  |
 :                       : via FontForge and compressing `fonts/Sulekha.woff2` :
@@ -42,12 +42,12 @@ published `fonts/Sulekha.ttf` directly in the browser:
     (`cmap`, `GSUB`, `GPOS`, `GDEF`, `glyf`, `hmtx`, `head`, `name`) in pure
     JavaScript, and renders that exact buffer through `FontFace`.
 *   Covers all `230` mapped characters (`118/118` Unicode 17.0 Malayalam plus
-    `112` Latin, digits, and symbols), all `425` dynamically discovered
+    `112` Latin, digits, and symbols), all `416` dynamically discovered
     conjuncts and ligatures, joiner forms (all `38` subscripts, `47` curled and
     `47` full subscript `ല` forms across consonants and chillus, chillu
     subscripts, strict sequence inspection samples, disconnected/standalone
-    signs, above-base mark samples, and the `130`-row 4-way `+ ര [U+0D30]`
-    matrix), a complete `0..814` `glyf` SVG glyph atlas with computed metrics,
+    signs, above-base mark samples, and the `122`-row 4-way `+ ര [U+0D30]`
+    matrix), a complete `0..805` `glyf` SVG glyph atlas with computed metrics,
     and a live free-text waterfall.
 *   Includes an `Open local .ttf` picker (and `?font=<url>` query hook) for
     inspecting local builds before pushing.
@@ -76,13 +76,15 @@ published `fonts/Sulekha.ttf` directly in the browser:
         vertical dotted box (`+` over `J` in `zwj.vis` for `ZWJ`, `×` over `N`
         in `zwnj.vis` for `ZWNJ`), turning Sulekha into a live sequence-inspection
         font.
-*   **Lipi 22 orthography + standard `mlm2` shaping**: `58` Lipi 22 conjuncts,
-    `mlm2` `pref` pre-base `◌്ര` reordering, `psts` vowel-sign ligatures
+*   **Lipi 22 orthography + standard `mlm2` shaping**: `68` ligated conjuncts
+    (avoiding uncommon vertical stacking ligatures such as base-`ല` stacks,
+    keeping only common geminate `ല്ല`), `mlm2` `pref` pre-base `◌്ര`
+    reordering, `psts` vowel-sign ligatures
     (including `ഛ്രു`, `ഛ്രൂ`, `ന്ര`, `ന്രു`, `ന്രൂ`, `പ്ലു`, `ലൂ`, `ക്ക്രു`,
     `മ്പ്ല`, `ശ്ശു`), `abvm` anchors across bases and conjuncts, and embedded
     `blwm`/`dist`/`kern` tables.
 *   **4-way Consonant / Cluster + `ര [U+0D30]` distinction (beyond Unicode
-    17.0)**: supported across all `38` Malayalam consonants, all `76` ligated
+    17.0)**: supported across all `38` Malayalam consonants, all `68` ligated
     conjuncts (keeping
     conjuncts intact rather than splitting them), all unligated clusters (`സ്ക`,
     `സ്റ്റ`, `ക്ഷ്മ`, `ക്വ`, `ക്യ`), chillus (`ൻ`), and horizontal
@@ -102,8 +104,6 @@ published `fonts/Sulekha.ttf` directly in the browser:
         followed by full `ര` (`ക്‌ര`, `ന്‌ര`, `ക്ഷ്‌ര`, `ൻ്റ്‌ര`, `സ്ക്‌ര`).
 *   **Additional Mozhi 2 glyph shaping extensions**:
     *   Vertical `ഴ്വ` (`zhv1`) vs. disconnected post-base `ഴ‌്വ` (`ഴ + ZWNJ + ◌് + വ`) vs. full subscript `ഴ‍്വ` (`ഴ + ZWJ + ◌് + വ`); same uniform 3-way split on `വ്വ`/`വ‌്വ`/`വ‍്വ` and `യ്യ`/`യ‌്യ`/`യ‍്യ`.
-    *   All 8 `ല` vertical stacks (`ല്ക`, `ല്ഗ`, `ല്ച`, `ല്ത`, `ല്പ`, `ല്ഫ`,
-        `ല്ബ`, `ല്മ`) vs. horizontal `ല്‌ക` / `ല്‌മ` (`ZWNJ [U+200C]`).
     *   Unified `ല [U+0D32]` shaping across all `38` consonants and all `9`
         chillus:
         *   `C + ◌് + ല`: curled `◌്ല` ligature on the `12` traditional bases
@@ -156,7 +156,7 @@ Pass `./build.sh --install` to also copy `fonts/Sulekha.ttf` into
 Inspect shaping with HarfBuzz:
 
 ```bash
-hb-shape fonts/Sulekha.ttf "കു ക‌ു ക്യു ന്യൂ ഛ്രു ഛ്രൂ ന്ര ന‍്ര ന‌്ര ഴ്വ ള‌്ല ള‍്ല ൻ്ല ല്ക ല്‌ക റ‍റ്ര ഭാൎയ്യ"
+hb-shape fonts/Sulekha.ttf "കു ക‌ു ക്യു ന്യൂ ഛ്രു ഛ്രൂ ന്ര ന‍്ര ന‌്ര ഴ്വ ള‌്ല ള‍്ല ൻ്ല ല‍്ക ല്ല റ‍റ്ര ഭാൎയ്യ"
 hb-view --font-size 120 fonts/Sulekha.ttf "ന്ര ന‍്ര ന‌്ര ന്‌ര ൻര ൻ‍്ര ൻ‌്ര" | display
 ```
 

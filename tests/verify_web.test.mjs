@@ -18,7 +18,7 @@ const data = Spec.build(font);
 test('SFNT binary metadata and table counts match Sulekha.ttf', () => {
   assert.equal(font.names.fontFamily, 'Sulekha');
   assert.equal(font.head.unitsPerEm, 1024);
-  assert.equal(font.numGlyphs, 815);
+  assert.equal(font.numGlyphs, 806);
   assert.equal(font.cmap.cpToGid.size, 230);
   assert.equal(font.gsub.lookups.length, 50);
   assert.equal(font.gpos.lookups.length, 8);
@@ -33,8 +33,8 @@ test('Unicode 17.0 Malayalam coverage is 118/118 and total cmap matches 230 char
   assert.equal(font.cmap.cpToGid.has(0x25CC), false);
 });
 
-test('mlm2 GSUB DAG inversion decodes multi-hop ligatures cleanly without legacy mlym reversals or legacy ZWJ chillus', () => {
-  assert.ok(font.analysis.ligatures.length >= 420);
+test('mlm2 GSUB DAG inversion decodes multi-hop ligatures cleanly without legacy mlym reversals, legacy ZWJ chillus, or base-LA vertical stacks', () => {
+  assert.equal(font.analysis.ligatures.length, 416);
   assert.equal(font.analysis.legacyChillus.length, 0);
 
   const byName = new Map(font.analysis.ligatures.map((l) => [l.glyphName, l]));
@@ -44,19 +44,23 @@ test('mlm2 GSUB DAG inversion decodes multi-hop ligatures cleanly without legacy
   assert.equal(byName.get('k3th3th4r3').seq, '\u0D17\u0D4D\u0D26\u0D4D\u0D27\u0D4D\u0D30'); // ഗ്ദ്ധ്ര
   assert.equal(byName.get('m1p1l3').seq, '\u0D2E\u0D4D\u0D2A\u0D4D\u0D32');         // മ്പ്ല
   assert.equal(byName.get('r4').seq, '\u0D4D\u0D30'); // mlm2 order (VIRAMA + RA), never reversed RA + VIRAMA
+  assert.equal(byName.get('l3l3').seq, '\u0D32\u0D4D\u0D32'); // geminate ല്ല retained
+  for (const dropped of ['l3k1', 'l3k3', 'l3ch1', 'l3th1', 'l3th1u1', 'l3p1', 'l3p2', 'l3p3', 'l3m1']) {
+    assert.equal(byName.has(dropped), false, `Base-LA stack ${dropped} should be dropped`);
+  }
 });
 
-test('Joiner datasets cover all 38 subscripts, 47 curled & full LA forms, 8 LA ZWNJ overrides, inspection samples, and 130 RA rows', () => {
+test('Joiner datasets cover all 38 subscripts, 47 curled & full LA forms, inspection samples, and 122 RA rows', () => {
   assert.equal(data.summary.laBelowCount, 47);
   assert.equal(data.joiners.subscriptsAll.length, 38);
   assert.equal(data.joiners.laBelowAll.length, 47);
   assert.equal(data.joiners.laSubAll.length, 47);
-  assert.equal(data.joiners.laZwnj.length, 8);
+  assert.equal(data.joiners.laZwnj.length, 0);
   assert.equal(data.joiners.legacyChillus.length, 0);
   assert.equal(data.joiners.inspectionSamples.length, 13);
   assert.equal(data.joiners.abvmSamples.length, 10);
   assert.equal(data.fourWay.consonants.length, 38);
-  assert.equal(data.fourWay.conjuncts.length, 76);
+  assert.equal(data.fourWay.conjuncts.length, 68);
   assert.equal(data.fourWay.specials.length, 16);
   // Chillu rows omit invalid Way 4 (chillu + virama + ZWNJ + RA)
   const chilluRows = data.fourWay.specials.filter((r) => r.isChillu);

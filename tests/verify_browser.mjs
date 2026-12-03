@@ -272,7 +272,7 @@ async function main() {
     assert.equal(popCheck.btnText, 'Copied ✓');
     await cdp.screenshot('shot_1_characters_light.png');
 
-    // Switch to Ligatures tab -> verify 425 tiles and zero corner badges
+    // Switch to Ligatures tab -> verify 416 tiles and zero corner badges
     const conjCheck = await cdp.eval(`(() => {
       document.querySelector('[data-tab="conjuncts"]').click();
       return {
@@ -281,7 +281,7 @@ async function main() {
       };
     })()`);
     console.log('[PASS] Ligatures rendered:', conjCheck.tiles);
-    assert.ok(conjCheck.tiles >= 420);
+    assert.equal(conjCheck.tiles, 416);
     assert.equal(conjCheck.badges, 0);
 
     // Switch to Joiner forms -> verify default Subscripts/signs/marks view, then 4-Way RA matrix
@@ -309,8 +309,8 @@ async function main() {
       return { rows, btns };
     })()`);
     console.log('[PASS] 4-Way RA matrix rows:', matrixCheck.rows, 'buttons:', matrixCheck.btns);
-    assert.equal(matrixCheck.rows, 130);
-    assert.equal(matrixCheck.btns, 130 * 4 - 5, '5 chillu Way 4 cells are n/a');
+    assert.equal(matrixCheck.rows, 122);
+    assert.equal(matrixCheck.btns, 122 * 4 - 5, '5 chillu Way 4 cells are n/a');
     await sleep(100);
     await cdp.screenshot('shot_3_ra_matrix_dark.png');
 
@@ -330,7 +330,7 @@ async function main() {
       return { tiles, badges, truncated, hasGuides };
     })()`);
     console.log('[PASS] Glyphs SVG Atlas tiles:', glyphCheck.tiles);
-    assert.equal(glyphCheck.tiles, 815);
+    assert.equal(glyphCheck.tiles, 806);
     assert.equal(glyphCheck.badges, 0);
     assert.equal(glyphCheck.truncated, 0);
     assert.equal(glyphCheck.hasGuides, true, 'Glyphs atlas popover must draw true computed SVG guides');
