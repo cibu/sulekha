@@ -44,13 +44,14 @@
   <nav class="sticky-bar" aria-label="Specimen sections">
     <div class="sticky-inner">
       <div class="nav-tabs" role="tablist">
-        <button class="nav-tab" role="tab" data-tab="characters" aria-selected="true">Characters <span class="tab-count" data-count="characters"></span></button>
+        <button class="nav-tab" role="tab" data-tab="intro" aria-selected="true">Introduction</button>
+        <button class="nav-tab" role="tab" data-tab="characters" aria-selected="false">Characters <span class="tab-count" data-count="characters"></span></button>
         <button class="nav-tab" role="tab" data-tab="conjuncts" aria-selected="false">Ligatures <span class="tab-count" data-count="conjuncts"></span></button>
         <button class="nav-tab" role="tab" data-tab="fourway" aria-selected="false">Joiner forms</button>
         <button class="nav-tab" role="tab" data-tab="glyphs" aria-selected="false">Glyphs <span class="tab-count" data-count="glyphs"></span></button>
         <button class="nav-tab" role="tab" data-tab="sandbox" aria-selected="false">Text</button>
       </div>
-      <div class="search-wrap" id="search-wrap">
+      <div class="search-wrap is-inactive" id="search-wrap">
         <button id="search-toggle" type="button" class="search-toggle" aria-label="Search specimens" aria-expanded="false">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
         </button>
@@ -61,7 +62,8 @@
   </nav>
 
   <main class="main-content" id="main-content">
-    <section id="panel-characters" class="tab-panel" role="tabpanel"></section>
+    <section id="panel-intro" class="tab-panel" role="tabpanel"></section>
+    <section id="panel-characters" class="tab-panel" role="tabpanel" hidden></section>
     <section id="panel-conjuncts" class="tab-panel" role="tabpanel" hidden></section>
     <section id="panel-fourway" class="tab-panel" role="tabpanel" hidden></section>
     <section id="panel-glyphs" class="tab-panel" role="tabpanel" hidden></section>

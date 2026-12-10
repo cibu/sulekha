@@ -31,6 +31,10 @@
   };
 
   var TAB_ALIASES = {
+    intro: 'intro',
+    introduction: 'intro',
+    overview: 'intro',
+    principles: 'intro',
     characters: 'characters',
     conjuncts: 'conjuncts',
     ligatures: 'conjuncts',
@@ -42,12 +46,23 @@
   };
 
   var TAB_HASH_PREFIX = {
+    intro: 'intro',
     characters: 'characters',
     conjuncts: 'ligatures',
     fourway: 'joiners',
     glyphs: 'glyphs',
     sandbox: 'text'
   };
+
+  var INTRO_SECTIONS = [
+    { slug: 'unicode-coverage', short: 'Unicode 17.0', title: 'Complete Unicode 17.0 Malayalam coverage' },
+    { slug: 'minimal-stacking', short: 'Minimal stacking', title: 'Readable Lipi 22 conjuncts, minimal vertical stacking' },
+    { slug: 'vowel-ligatures', short: 'Vowel ligatures', title: 'Traditional ◌ു, ◌ൂ, and ◌ൃ vowel ligatures preserved' },
+    { slug: 'strict-unicode', short: 'Sequence inspection', title: 'Strict primary Unicode and live sequence inspection' },
+    { slug: 'four-way-ra', short: '4-way ര', title: 'Complete 4-way distinction for + ര [U+0D30]' },
+    { slug: 'joiner-grammar', short: 'Joiner grammar', title: 'Uniform joiner grammar for ല, വ/യ, chillus, and subscripts' },
+    { slug: 'craft', short: 'Craft & source', title: 'Optical spacing, clean outlines, and self-contained source' }
+  ];
 
   var CHAR_GROUP_SLUGS = {
     vowels: 'vowels',
@@ -119,6 +134,9 @@
     }
   }
 
+  INTRO_SECTIONS.forEach(function (sec) {
+    registerRoute('intro', sec.slug, {});
+  });
   Object.keys(CHAR_GROUP_SLUGS).forEach(function (rawId) {
     var slug = CHAR_GROUP_SLUGS[rawId];
     registerRoute('characters', slug, {}, rawId !== slug ? [rawId] : null);
@@ -187,7 +205,7 @@
     fontGen: 0,
     activeFontFace: null,
     liveFamily: 'SulekhaLive',
-    activeTab: 'characters',
+    activeTab: 'intro',
     searchQuery: '',
     joinerView: 'forms',
     glyphFilter: 'all',
@@ -213,6 +231,7 @@
   var elMain = document.getElementById('main-content');
 
   var panels = {
+    intro: document.getElementById('panel-intro'),
     characters: document.getElementById('panel-characters'),
     conjuncts: document.getElementById('panel-conjuncts'),
     fourway: document.getElementById('panel-fourway'),
@@ -481,7 +500,7 @@
     state.activeFontFace = face;
     state.liveFamily = familyName;
     document.documentElement.style.setProperty('--sulekha-live', '"' + familyName + '"');
-    document.body.classList.add('is-font-ready');
+    document.body.classList.add('is-font-ready', 'is-loaded');
 
     state.sourceLabel = sourceLabel;
     state.font = font;
@@ -518,6 +537,7 @@
       var buf = await resp.arrayBuffer();
       await applyFontBuffer(buf, url);
     } catch (err) {
+      document.body.classList.add('is-loaded');
       var isFileProto = window.location.protocol === 'file:';
       elIdentity.innerHTML =
         '<span class="id-err">Could not load ' + U.escapeHtml(url) + '</span>' +
@@ -976,6 +996,430 @@
       '<div id="waterfall-list" class="waterfall-list">' + waterfallHtml + '</div>';
   }
 
+  function renderIntroTab() {
+    var d = state.data;
+    var s = d.summary;
+    var html = [];
+
+    function specimenBtn(spec) {
+      var key = registerInspect({
+        seq: spec.seq,
+        note: spec.popNote || spec.caption || spec.label,
+        feature: spec.feature || '',
+        present: true
+      });
+      var badgeCls = spec.badgeTone ? (' is-' + spec.badgeTone) : '';
+      var badgeHtml = spec.badge
+        ? '<span class="intro-badge' + badgeCls + '">' + U.escapeHtml(spec.badge) + '</span>'
+        : '';
+      var seqLine = spec.seqLabel
+        ? '<span class="intro-card-seq">' + U.escapeHtml(spec.seqLabel) + '</span>'
+        : '';
+      var capLine = spec.caption
+        ? '<span class="intro-card-cap">' + U.escapeHtml(spec.caption) + '</span>'
+        : '';
+      var cardCls = 'intro-card' + (spec.tall ? ' is-tall' : '') + (spec.badgeTone === 'warn' ? ' is-warn' : '');
+      return (
+        '<button type="button" class="' + cardCls + '" data-inspect-id="' + key + '">' +
+          '<span class="intro-card-top">' +
+            '<span class="intro-card-label">' + U.escapeHtml(spec.label) + '</span>' +
+            badgeHtml +
+          '</span>' +
+          '<span class="intro-card-stage">' +
+            '<span class="specimen-text" lang="ml">' + U.escapeHtml(spec.seq) + '</span>' +
+          '</span>' +
+          seqLine +
+          capLine +
+        '</button>'
+      );
+    }
+
+    function openPrinciple(idx, leadHtml) {
+      var sec = INTRO_SECTIONS[idx];
+      var num = '0' + (idx + 1);
+      var anchorId = 'sec-intro-' + sec.slug;
+      var secHash = 'intro/' + sec.slug;
+      return (
+        '<article class="section-block intro-principle" id="' + U.escapeHtml(anchorId) + '">' +
+          '<div class="section-head">' +
+            '<h2 class="section-title"><span class="principle-num">' + num + '</span>' +
+              U.escapeHtml(sec.title) + sectionAnchorHtml(secHash, sec.title) +
+            '</h2>' +
+          '</div>' +
+          '<p class="principle-lead">' + leadHtml + '</p>'
+      );
+    }
+
+    function exploreRow(links) {
+      var items = links.map(function (ln) {
+        return '<a class="intro-explore-link" href="#' + U.escapeHtml(ln.hash) + '">' + U.escapeHtml(ln.label) + ' &rarr;</a>';
+      }).join('');
+      return '<div class="intro-explore">' + items + '</div></article>';
+    }
+
+    // ------------------------------------------------------------------
+    // Editorial Hero & Dynamic Metrics Strip
+    // ------------------------------------------------------------------
+    var tocLinks = INTRO_SECTIONS.map(function (sec, idx) {
+      return (
+        '<a class="intro-toc-link" href="#intro/' + U.escapeHtml(sec.slug) + '">' +
+        '<span class="toc-num">0' + (idx + 1) + '</span> ' + U.escapeHtml(sec.short) + '</a>'
+      );
+    }).join('');
+
+    html.push(
+      '<section class="intro-hero">' +
+        '<div class="intro-hero-main">' +
+          '<div class="intro-display" lang="ml" aria-hidden="true">സുലേഖ<span class="intro-display-sep">·</span>അക്ഷരശുദ്ധിയും വ്യക്തതയും</div>' +
+          '<p class="intro-lead">' +
+            '<strong>Sulekha</strong> is an open-source Malayalam typeface derived from ' +
+            '<a href="https://rachana.org.in/fonts.html#Lekha" target="_blank" rel="noopener">RIT-Lekha</a> ' +
+            '(designed by Rahul Radhakrishnan for the Rachana Institute of Typography). ' +
+            'It combines the 2022 Malayalam orthography reform (<strong>Lipi 22</strong>) and traditional ' +
+            '◌ു [U+0D41] / ◌ൂ [U+0D42] vowel ligatures with complete Unicode 17.0 block coverage, strict primary-encoding ' +
+            'inspection, and a uniform joiner grammar built directly into a single self-contained ' +
+            '<code>Sulekha.sfd</code> source.' +
+          '</p>' +
+          '<p class="intro-hint">Every Malayalam example below renders live from the loaded font file. Click any example to inspect its exact Unicode code points and copy it.</p>' +
+        '</div>' +
+        '<div class="intro-metrics">' +
+          '<a class="intro-metric" href="#characters/vowels">' +
+            '<span class="metric-val">' + s.mlPresent + '/' + s.mlTotal + '</span>' +
+            '<span class="metric-lbl">Unicode 17.0 Malayalam</span>' +
+          '</a>' +
+          '<a class="intro-metric" href="#ligatures/conjuncts">' +
+            '<span class="metric-val">' + s.ligatureCount + '</span>' +
+            '<span class="metric-lbl">Ligatures &amp; conjuncts</span>' +
+          '</a>' +
+          '<a class="intro-metric" href="#joiners/ra">' +
+            '<span class="metric-val">4-way</span>' +
+            '<span class="metric-lbl">Uniform + ര &amp; joiner rules</span>' +
+          '</a>' +
+          '<a class="intro-metric" href="#glyphs">' +
+            '<span class="metric-val">' + s.numGlyphs + '</span>' +
+            '<span class="metric-lbl">Glyphs · ' + s.gsubLookups + ' GSUB / ' + s.gposLookups + ' GPOS</span>' +
+          '</a>' +
+        '</div>' +
+        '<nav class="intro-toc" aria-label="Design principles">' + tocLinks + '</nav>' +
+      '</section>'
+    );
+
+    // ------------------------------------------------------------------
+    // 01. Complete Unicode 17.0 Malayalam Coverage
+    // ------------------------------------------------------------------
+    html.push(openPrinciple(
+      0,
+      'Every assigned character in the Unicode 17.0 Malayalam block (<code>U+0D00</code> to <code>U+0D7F</code>, ' +
+      '<strong>' + s.mlPresent + '/' + s.mlTotal + '</strong>) is drawn natively in Sulekha rather than falling back ' +
+      'to a mismatched system font. Modern text sits side by side with archaic alveolar letters, historical marks, ' +
+      'all nine atomic chillus, vocalic letters, traditional numerals, and fractions.'
+    ));
+    html.push('<div class="intro-card-grid">');
+    [
+      { label: 'Dot reph mark', badge: 'abvm', seq: '\u0D2D\u0D3E\u0D4E\u0D2F\u0D4D\u0D2F', seqLabel: 'ഭ + ◌ാ + ◌ൎ [0D4E] + യ്യ', caption: 'Centered above host via GPOS abvm', feature: 'abvm' },
+      { label: 'Archaic consonants', seq: '\u0D29 \u0D3A', seqLabel: 'ഩ [0D29] · ഺ [0D3A]', caption: 'Alveolar NNNA and TTTA drawn in matching stroke weight' },
+      { label: 'Archaic chillus', seq: '\u0D54 \u0D55 \u0D56', seqLabel: 'ൔ [0D54] · ൕ [0D55] · ൖ [0D56]', caption: 'Atomic chillus M, Y, and LLL alongside ൺ to ൿ' },
+      { label: 'Vocalic letters', seq: '\u0D0C \u0D60 \u0D61', seqLabel: 'ഌ [0D0C] · ൠ [0D60] · ൡ [0D61]', caption: 'Complete vocalic letters and below-base signs' },
+      { label: 'Traditional numerals', seq: '\u0D70 \u0D71 \u0D72', seqLabel: '൰ [0D70] · ൱ [0D71] · ൲ [0D72]', caption: 'Archaic signs for 10, 100, and 1000' },
+      { label: 'Traditional fractions', seq: '\u0D73 \u0D74 \u0D75', seqLabel: '൳ [0D73] · ൴ [0D74] · ൵ [0D75]', caption: 'Quarter, half, and three-quarters (plus ൘ to ൞)' }
+    ].forEach(function (ex) { html.push(specimenBtn(ex)); });
+    html.push('</div>');
+    html.push(exploreRow([
+      { hash: 'characters/vowels', label: 'Browse all ' + s.mlTotal + ' Malayalam characters' },
+      { hash: 'characters/chillus', label: 'Atomic chillus' },
+      { hash: 'characters/fractions', label: 'Fractions & numerals' }
+    ]));
+
+    // ------------------------------------------------------------------
+    // 02. Readable Lipi 22 Conjuncts, Minimal Vertical Stacking
+    // ------------------------------------------------------------------
+    html.push(openPrinciple(
+      1,
+      'Sulekha follows the 2022 Malayalam orthography reform (<strong>Lipi 22</strong>): it keeps the widely recognized ' +
+      'conjuncts while avoiding uncommon vertical stacking ligatures unless a form is in frequent everyday use. ' +
+      'For example, common geminate <code>ല്ല</code> ligates naturally, whereas uncommon base-<code>ല</code> clusters ' +
+      'render linearly with a clear chandrakkala ◌് [U+0D4D] by default and stack vertically only when requested with ' +
+      '<code>ZWJ [U+200D]</code>.'
+    ));
+    html.push('<div class="intro-card-grid">');
+    [
+      { label: 'Common conjuncts', badge: 'Default', badgeTone: 'teal', seq: '\u0D15\u0D4D\u0D37 \u0D7B\u0D4D\u0D31 \u0D2E\u0D4D\u0D2A', seqLabel: 'ക്ഷ · ൻ്റ · മ്പ', caption: 'Core Lipi 22 conjuncts ligate cleanly', feature: 'akhn' },
+      { label: 'Common geminate', badge: 'Default', badgeTone: 'teal', seq: '\u0D32\u0D4D\u0D32', seqLabel: 'ല + ◌് + ല', caption: 'Frequent double ല്ല retained as a ligature', feature: 'akhn' },
+      { label: 'Base-ല linear default', badge: 'Default', seq: '\u0D32\u0D4D\u0D15', seqLabel: 'ല + ◌് + ക', caption: 'Stays linear (ല് + ക) for clear body-size legibility' },
+      { label: 'Base-ല on-demand stack', badge: 'ZWJ', badgeTone: 'teal', seq: '\u0D32\u200D\u0D4D\u0D15', seqLabel: 'ല + ZWJ + ◌് + ക', caption: 'Vertical stack available whenever explicitly requested', feature: 'blwm' },
+      { label: 'Linear ല്പ default', badge: 'Default', seq: '\u0D32\u0D4D\u0D2A', seqLabel: 'ല + ◌് + പ', caption: 'Same minimal-stacking rule across ല്ഗ, ല്ച, ല്ത, ല്പ, ല്മ' },
+      { label: 'Stacked ല‍്പ on demand', badge: 'ZWJ', badgeTone: 'teal', seq: '\u0D32\u200D\u0D4D\u0D2A', seqLabel: 'ല + ZWJ + ◌് + പ', caption: 'Full untransformed subscript പ tucked below ല', feature: 'blwm' }
+    ].forEach(function (ex) { html.push(specimenBtn(ex)); });
+    html.push('</div>');
+    html.push(exploreRow([
+      { hash: 'ligatures/conjuncts', label: 'All 2- & 3-consonant conjuncts' },
+      { hash: 'ligatures/doubles', label: 'Double consonants' },
+      { hash: 'joiners/subscripts', label: 'All 38 on-demand subscripts' }
+    ]));
+
+    // ------------------------------------------------------------------
+    // 03. Traditional ◌ു, ◌ൂ, and ◌ൃ Vowel Ligatures Preserved
+    // ------------------------------------------------------------------
+    html.push(openPrinciple(
+      2,
+      'Unlike reformed-only fonts that detach every ◌ു [U+0D41] and ◌ൂ [U+0D42] sign, Sulekha preserves traditional ' +
+      'cursive vowel-sign ligatures by default across single consonants, conjuncts, and ◌്ര / ◌്ല clusters. ' +
+      'When teaching or illustrating standalone components, inserting <code>ZWNJ [U+200C]</code> cleanly detaches the vowel sign.'
+    ));
+    html.push('<div class="intro-card-grid">');
+    [
+      { label: 'Consonant + ◌ു', badge: 'Default', badgeTone: 'teal', seq: '\u0D15\u0D41', seqLabel: 'ക + ◌ു [0D41]', caption: 'Traditional joined loop form', feature: 'psts' },
+      { label: 'Detached ◌ു', badge: 'ZWNJ', seq: '\u0D15\u200C\u0D41', seqLabel: 'ക + ZWNJ + ◌ു', caption: 'Cleanly separated sign without spurious box', feature: 'calt' },
+      { label: 'Consonant + ◌ൂ', badge: 'Default', badgeTone: 'teal', seq: '\u0D15\u0D42', seqLabel: 'ക + ◌ൂ [0D42]', caption: 'Traditional long-vowel ligature', feature: 'psts' },
+      { label: 'Detached ◌ൂ', badge: 'ZWNJ', seq: '\u0D15\u200C\u0D42', seqLabel: 'ക + ZWNJ + ◌ൂ', caption: 'Explicit disconnected sign on demand', feature: 'calt' },
+      { label: 'Cluster + ◌ു / ◌ൂ', badge: 'psts', badgeTone: 'teal', seq: '\u0D15\u0D4D\u0D2F\u0D41 \u0D1B\u0D4D\u0D30\u0D41 \u0D2A\u0D4D\u0D32\u0D41', seqLabel: 'ക്യു · ഛ്രു · പ്ലു', caption: 'Post-base vowel ligatures across ◌്യ, ◌്ര, and ◌്ല', feature: 'psts' },
+      { label: 'Deep cluster + ◌ു', badge: 'psts', badgeTone: 'teal', seq: '\u0D15\u0D4D\u0D15\u0D4D\u0D30\u0D41 \u0D28\u0D4D\u0D30\u0D42 \u0D15\u0D43', seqLabel: 'ക്ക്രു · ന്രൂ · കൃ', caption: 'Preserved on stacked conjuncts and vocalic ◌ൃ', feature: 'psts' }
+    ].forEach(function (ex) { html.push(specimenBtn(ex)); });
+    html.push('</div>');
+    html.push(exploreRow([
+      { hash: 'ligatures/vowel-u', label: 'All ◌ു ligatures' },
+      { hash: 'ligatures/vowel-uu', label: 'All ◌ൂ ligatures' },
+      { hash: 'ligatures/vowel-r', label: 'Vocalic ◌ൃ ligatures' },
+      { hash: 'joiners/disconnected-signs', label: 'Disconnected signs' }
+    ]));
+
+    // ------------------------------------------------------------------
+    // 04. Strict Primary Unicode & Live Sequence Inspection
+    // ------------------------------------------------------------------
+    html.push(openPrinciple(
+      3,
+      'Visually identical legacy encodings and stray invisible joiners silently break search, sorting, and NLP corpora. ' +
+      'Sulekha accepts only primary Unicode sequences for chillus and <code>ൻ്റ</code>, and renders any non-participating ' +
+      '<code>ZWJ [U+200D]</code> (<code>+/J</code> box) or <code>ZWNJ [U+200C]</code> (<code>×/N</code> box) visibly so ' +
+      'hidden encoding defects stand out immediately while reading.'
+    ));
+
+    var inspectRows = [
+      {
+        rule: 'NTA conjunct (ൻ്റ)',
+        valid: { seq: '\u0D7B\u0D4D\u0D31', seqLabel: 'ൻ [0D7B] + ◌് + റ', desc: 'Primary Unicode sequence ligates cleanly', feature: 'akhn' },
+        invalid: { seq: '\u0D28\u0D4D\u0D31', seqLabel: 'ന [0D28] + ◌് + റ', desc: 'Legacy sequence stays unligated (ന് + റ)' }
+      },
+      {
+        rule: 'Atomic chillus',
+        valid: { seq: '\u0D7B', seqLabel: 'ൻ [0D7B]', desc: 'Atomic Unicode 5.1+ code point renders cleanly' },
+        invalid: { seq: '\u0D28\u0D4D\u200D', seqLabel: 'ന + ◌് + ZWJ [200D]', desc: 'Legacy ZWJ chillu does not ligate; shows +/J box', feature: 'calt' }
+      },
+      {
+        rule: 'ZWNJ participation',
+        valid: { seq: '\u0D15\u0D4D\u200C\u0D30', seqLabel: 'ക + ◌് + ZWNJ + ര', desc: 'ZWNJ breaks ക്ര ligature and disappears cleanly', feature: 'calt' },
+        invalid: { seq: '\u0D39\u0D4D\u200C\u0D39', seqLabel: 'ഹ + ◌് + ZWNJ + ഹ', desc: 'ഹ+ഹ never ligates; redundant ZWNJ shows ×/N box', feature: 'calt' }
+      },
+      {
+        rule: 'Stray word-final or sign ZWNJ',
+        valid: { seq: '\u0D06\u0D23\u0D4D', seqLabel: 'ആ + ണ + ◌്', desc: 'Plain word-final chandrakkala needs no ZWNJ' },
+        invalid: { seq: '\u0D06\u0D23\u0D4D\u200C', seqLabel: 'ആ + ണ + ◌് + ZWNJ', desc: 'Spurious trailing ZWNJ exposed as ×/N box', feature: 'calt' }
+      }
+    ];
+
+    function inspectCellBtn(item, isWarn) {
+      var key = registerInspect({
+        seq: item.seq,
+        note: item.desc,
+        feature: item.feature || '',
+        present: true
+      });
+      return (
+        '<button type="button" class="intro-cmp-btn' + (isWarn ? ' is-warn' : '') + '" data-inspect-id="' + key + '">' +
+          '<span class="specimen-text" lang="ml">' + U.escapeHtml(item.seq) + '</span>' +
+          '<span class="intro-cmp-meta">' +
+            '<span class="intro-cmp-seq">' + U.escapeHtml(item.seqLabel) + '</span>' +
+            '<span class="intro-cmp-desc">' + U.escapeHtml(item.desc) + '</span>' +
+          '</span>' +
+        '</button>'
+      );
+    }
+
+    html.push(
+      '<div class="matrix-table-wrap intro-cmp-wrap"><table class="intro-cmp-table">' +
+        '<thead><tr>' +
+          '<th class="col-rule">Rule</th>' +
+          '<th>Primary / valid sequence</th>' +
+          '<th>Non-primary or spurious joiner</th>' +
+        '</tr></thead>' +
+        '<tbody>' +
+        inspectRows.map(function (r) {
+          return (
+            '<tr>' +
+              '<th scope="row" class="intro-cmp-rule">' + U.escapeHtml(r.rule) + '</th>' +
+              '<td>' + inspectCellBtn(r.valid, false) + '</td>' +
+              '<td>' + inspectCellBtn(r.invalid, true) + '</td>' +
+            '</tr>'
+          );
+        }).join('') +
+        '</tbody>' +
+      '</table></div>'
+    );
+    html.push(exploreRow([
+      { hash: 'joiners/sequence-inspection', label: 'Sequence inspection (non-primary & spurious joiners)' }
+    ]));
+
+    // ------------------------------------------------------------------
+    // 05. Complete 4-Way Distinction for + ര [U+0D30]
+    // ------------------------------------------------------------------
+    html.push(openPrinciple(
+      4,
+      'Going beyond standard Unicode 17.0 shaping, Sulekha supports four distinct visual renderings of ' +
+      '<code>+ ര [U+0D30]</code> uniformly across all 38 consonants, all 68 ligated conjuncts (keeping conjuncts ' +
+      'intact instead of splitting them), unligated clusters, chillus, and horizontal <code>റ\u200Dറ\u0D4D\u0D30</code>.'
+    ));
+
+    var raDemoHosts = [
+      { base: '\u0D15', kind: 'Single consonant', isChillu: false },
+      { base: '\u0D15\u0D4D\u0D37', kind: 'Horizontal conjunct', isChillu: false },
+      { base: '\u0D7B\u0D4D\u0D31', kind: 'Stacked conjunct', isChillu: false },
+      { base: '\u0D7B', kind: 'Chillu', isChillu: true }
+    ];
+
+    function raDemoCell(base, way, isChillu) {
+      if (way === 4 && isChillu) {
+        return '<td class="matrix-cell is-empty" aria-label="Not applicable">·</td>';
+      }
+      var seq = '';
+      var note = '';
+      var feat = '';
+      if (way === 1) {
+        seq = isChillu ? (base + '\u0D30') : (base + '\u0D4D\u0D30');
+        note = isChillu ? 'Way 1 · Chillu + ര' : 'Way 1 · Connected / wrapped ◌്ര';
+        feat = isChillu ? '' : 'pref';
+      } else if (way === 2) {
+        seq = base + '\u200D\u0D4D\u0D30';
+        note = 'Way 2 · Full untransformed subscript ര (ZWJ)';
+        feat = 'blwm';
+      } else if (way === 3) {
+        seq = base + '\u200C\u0D4D\u0D30';
+        note = 'Way 3 · Wide disconnected pre-base ◌്ര (ZWNJ)';
+        feat = 'calt';
+      } else {
+        seq = base + '\u0D4D\u200C\u0D30';
+        note = 'Way 4 · Explicit chandrakkala + full ര (◌് + ZWNJ)';
+        feat = 'calt';
+      }
+      var key = registerInspect({ seq: seq, note: note, feature: feat, present: true });
+      return (
+        '<td class="matrix-cell">' +
+          '<button type="button" class="matrix-btn" data-inspect-id="' + key + '">' +
+            '<span class="specimen-text" lang="ml">' + U.escapeHtml(seq) + '</span>' +
+          '</button>' +
+        '</td>'
+      );
+    }
+
+    html.push(
+      '<div class="matrix-table-wrap"><table class="matrix-table intro-ra-table">' +
+        '<thead><tr>' +
+          '<th class="col-base">Base</th>' +
+          '<th>1. Connected <span class="th-sub">X + ◌് + ര (chillus: X + ര)</span></th>' +
+          '<th>2. Subscript <span class="th-sub">X + ZWJ + ◌് + ര</span></th>' +
+          '<th>3. Separate <span class="th-sub">X + ZWNJ + ◌് + ര</span></th>' +
+          '<th>4. Explicit <span class="th-sub">X + ◌് + ZWNJ + ര</span></th>' +
+        '</tr></thead>' +
+        '<tbody>' +
+        raDemoHosts.map(function (h) {
+          return (
+            '<tr>' +
+              '<th scope="row" class="matrix-row-label">' +
+                '<span class="row-base-glyph" lang="ml">' + U.escapeHtml(h.base) + '</span>' +
+                '<span class="intro-base-kind">' + U.escapeHtml(h.kind) + '</span>' +
+              '</th>' +
+              raDemoCell(h.base, 1, h.isChillu) +
+              raDemoCell(h.base, 2, h.isChillu) +
+              raDemoCell(h.base, 3, h.isChillu) +
+              raDemoCell(h.base, 4, h.isChillu) +
+            '</tr>'
+          );
+        }).join('') +
+        '</tbody>' +
+      '</table></div>'
+    );
+    html.push(exploreRow([
+      { hash: 'joiners/ra', label: 'Full 122-row ര in four forms matrix' },
+      { hash: 'joiners/ra-conjuncts', label: 'Ligated conjuncts + ര' }
+    ]));
+
+    // ------------------------------------------------------------------
+    // 06. Uniform Joiner Grammar for ല, വ/യ, Chillus & Subscripts
+    // ------------------------------------------------------------------
+    html.push(openPrinciple(
+      5,
+      'Instead of memorizing per-glyph exceptions, Sulekha applies one consistent joiner grammar across the entire script: ' +
+      '<strong><code>ZWJ [U+200D]</code> before ◌്</strong> stacks a full untransformed subscript beneath any base ' +
+      '(all 38 × 38 consonant pairs, plus pre-base vowel hoisting and 3-level stacks); ' +
+      '<strong><code>ZWNJ [U+200C]</code> before ◌്</strong> selects the curled or disconnected sign form; and ' +
+      '<strong>◌് + <code>ZWNJ</code></strong> forces an explicit visible chandrakkala.'
+    ));
+
+    html.push('<div class="intro-subhead">Unified ല [U+0D32] shaping (12 traditional ligatures, linear loanwords, curled or full subscript anywhere)</div>');
+    html.push('<div class="intro-card-grid">');
+    [
+      { label: 'Traditional 12 bases', badge: 'Default', badgeTone: 'teal', seq: '\u0D2A\u0D4D\u0D32', seqLabel: 'പ + ◌് + ല', caption: 'Curled ◌്ല ligature on ക ഗ ത പ ഫ ബ മ ല വ ശ സ ഹ', feature: 'akhn' },
+      { label: 'Loanword default', badge: 'Default', seq: '\u0D15\u0D1F\u0D4D\u0D32\u0D31\u0D4D\u0D31\u0D4D', seqLabel: 'കട്ലറ്റ് (ട + ◌് + ല)', caption: 'Other 26 consonants stay explicit by default' },
+      { label: 'Curled ◌്ല anywhere', badge: 'ZWNJ', badgeTone: 'teal', seq: '\u0D33\u200C\u0D4D\u0D32', seqLabel: 'ള + ZWNJ + ◌് + ല', caption: 'Below-base curled ◌്ല on all 38 consonants & 9 chillus', feature: 'calt' },
+      { label: 'Full subscript ല', badge: 'ZWJ', badgeTone: 'teal', seq: '\u0D33\u200D\u0D4D\u0D32', seqLabel: 'ള + ZWJ + ◌് + ല', caption: 'Untransformed subscript ല below any host', feature: 'blwm' },
+      { label: 'Chillu + ല default', badge: 'Default', badgeTone: 'teal', seq: '\u0D7B\u0D4D\u0D32', seqLabel: 'ൻ + ◌് + ല', caption: 'All 9 chillus place full subscript ല below by default', feature: 'blwm' },
+      { label: 'Explicit ◌് + ല', badge: '◌്+ZWNJ', seq: '\u0D24\u0D4D\u200C\u0D32', seqLabel: 'ത + ◌് + ZWNJ + ല', caption: 'Breaks even traditional ത്ല into explicit ത + ◌് + ല', feature: 'calt' }
+    ].forEach(function (ex) { html.push(specimenBtn(ex)); });
+    html.push('</div>');
+
+    html.push('<div class="intro-subhead">Uniform 3-way വ/യ split, chillu subscripts, vowel hoisting &amp; 3-level stacks</div>');
+    html.push('<div class="intro-card-grid">');
+    [
+      { label: 'Vertical ഴ്വ default', badge: 'Default', badgeTone: 'teal', seq: '\u0D34\u0D4D\u0D35', seqLabel: 'ഴ + ◌് + വ', caption: 'Traditional vertical conjunct (same 3-way on വ്വ, യ്യ)', feature: 'akhn' },
+      { label: 'Disconnected ◌്വ', badge: 'ZWNJ', seq: '\u0D34\u200C\u0D4D\u0D35', seqLabel: 'ഴ + ZWNJ + ◌് + വ', caption: 'Uniform post-base sign across all 38 consonants', feature: 'calt' },
+      { label: 'Subscript വ', badge: 'ZWJ', badgeTone: 'teal', seq: '\u0D34\u200D\u0D4D\u0D35', seqLabel: 'ഴ + ZWJ + ◌് + വ', caption: 'Full untransformed subscript below ഴ', feature: 'blwm' },
+      { label: 'Chillu subscripts', badge: 'blwm', badgeTone: 'teal', seq: '\u0D7D\u0D4D\u0D2E \u0D7B\u0D4D\u0D32', seqLabel: 'ൽ + ◌് + മ · ൻ + ◌് + ല', caption: 'Chillu + ◌് + C stacks beneath all 9 chillus (except ൻ്റ)', feature: 'blwm' },
+      { label: 'Pre-base vowel hoisting', badge: 'calt', badgeTone: 'teal', seq: '\u0D24\u200D\u0D4D\u0D2A\u0D46 \u0D33\u200C\u0D4D\u0D32\u0D46', seqLabel: 'ത‍്പെ · ള‌്ലെ', caption: '◌െ and ◌ൊ hoist cleanly around host + subscript', feature: 'calt' },
+      { label: '3-level mark stacks', badge: 'mkmk', badgeTone: 'teal', seq: '\u0D15\u200D\u0D4D\u0D30\u200D\u0D4D\u0D2F', seqLabel: 'ക + ZWJ+◌്+ര + ZWJ+◌്+യ', caption: 'Second subscript anchors cleanly below the first', feature: 'mkmk', tall: true }
+    ].forEach(function (ex) { html.push(specimenBtn(ex)); });
+    html.push('</div>');
+    html.push(exploreRow([
+      { hash: 'joiners/subscripts', label: 'All 38 consonant subscripts' },
+      { hash: 'joiners/curled-la', label: '47 curled ല forms' },
+      { hash: 'joiners/subscript-la', label: '47 full subscript ല forms' },
+      { hash: 'joiners/chillu-stacks', label: 'Hoisting & 3-level stacks' }
+    ]));
+
+    // ------------------------------------------------------------------
+    // 07. Optical Spacing, Clean Outlines & Self-Contained Source
+    // ------------------------------------------------------------------
+    html.push(openPrinciple(
+      6,
+      'All ' + s.gsubLookups + ' GSUB and ' + s.gposLookups + ' GPOS lookups live directly inside ' +
+      '<code>Sulekha.sfd</code> with no external patch scripts, so direct FontForge export reproduces the exact published ' +
+      'binary. Composite outlines are flattened and winding-verified (0 cutout defects across all ' + s.numGlyphs +
+      ' glyphs), and optical spacing lookups tighten ◌്ര beside stacked conjuncts and align above- and below-base marks.'
+    ));
+    html.push('<div class="intro-card-grid is-4">');
+    [
+      { label: 'Tightened ◌്ര distance', badge: 'dist', badgeTone: 'teal', seq: '\u0D7B\u0D4D\u0D31\u0D4D\u0D30', seqLabel: 'ൻ്റ + ◌് + ര', caption: 'Mandatory GPOS dist brings ◌്ര close to tall stacks', feature: 'dist' },
+      { label: 'Horizontal ററ + ◌്ര', badge: 'calt', badgeTone: 'teal', seq: '\u0D31\u200D\u0D31\u0D4D\u0D30', seqLabel: 'റ + ZWJ + റ + ◌് + ര', caption: 'Encloses old horizontal ററ inside connected ◌്ര', feature: 'calt' },
+      { label: 'Optical pair kerning', badge: 'kern', badgeTone: 'teal', seq: '\u0D15\u0D4D\u0D15\u0D4D\u0D2F \u0D15\u0D4D\u0D15\u0D4D\u0D35', seqLabel: 'ക്ക്യ · ക്ക്വ', caption: 'Tuned spacing after tall conjuncts before ◌്യ and ◌്വ', feature: 'kern' },
+      { label: 'Above-base mark anchors', badge: 'abvm', badgeTone: 'teal', seq: '\u0D38\u0D42\u0D4E\u0D2F\u0D4D\u0D2F\u0D7B', seqLabel: 'സൂൎയ്യൻ (◌ൎ on യ്യ)', caption: 'Consistent centering over both bases and conjuncts', feature: 'abvm' }
+    ].forEach(function (ex) { html.push(specimenBtn(ex)); });
+    html.push('</div>');
+
+    html.push(
+      '<div class="intro-colophon">' +
+        '<div><strong>Attribution &amp; license:</strong> Derived from ' +
+        '<a href="https://rachana.org.in/fonts.html#Lekha" target="_blank" rel="noopener">RIT-Lekha</a> ' +
+        '(Rachana Institute of Typography, Rahul Radhakrishnan) with archaic outlines adapted from RIT-Rachana. ' +
+        'Sulekha modifications by Cibu C. J. Released under the <strong>SIL Open Font License 1.1</strong>.</div>' +
+      '</div>'
+    );
+    html.push(exploreRow([
+      { hash: 'glyphs', label: 'Inspect all ' + s.numGlyphs + ' glyph outlines' },
+      { hash: 'joiners/rhrh-vowels', label: 'റ‍റ്ര with vowel signs' },
+      { hash: 'text', label: 'Type & test in Waterfall' }
+    ]));
+
+    panels.intro.innerHTML = html.join('');
+  }
+
   function renderActiveTab() {
     if (!state.data) return;
     Object.keys(panels).forEach(function (t) {
@@ -984,10 +1428,11 @@
     document.querySelectorAll('.nav-tab').forEach(function (btn) {
       btn.setAttribute('aria-selected', btn.dataset.tab === state.activeTab ? 'true' : 'false');
     });
-    elSearchWrap.classList.toggle('is-inactive', state.activeTab === 'sandbox');
+    elSearchWrap.classList.toggle('is-inactive', state.activeTab === 'sandbox' || state.activeTab === 'intro');
 
     if (!state.mountedTabs[state.activeTab]) {
-      if (state.activeTab === 'characters') renderCharactersTab();
+      if (state.activeTab === 'intro') renderIntroTab();
+      else if (state.activeTab === 'characters') renderCharactersTab();
       else if (state.activeTab === 'conjuncts') renderConjunctsTab();
       else if (state.activeTab === 'fourway') renderFourWayTab();
       else if (state.activeTab === 'glyphs') renderGlyphsTab();
@@ -1311,6 +1756,16 @@
       return;
     }
 
+    var sameHashLink = ev.target.closest('a.intro-toc-link[href^="#"]');
+    if (sameHashLink && window.location.hash === sameHashLink.getAttribute('href')) {
+      ev.preventDefault();
+      var sameRoute = parseHashRoute(sameHashLink.getAttribute('href'));
+      if (sameRoute && sameRoute.anchorId) {
+        scrollToSection(sameRoute.anchorId, { smooth: true, flash: true });
+      }
+      return;
+    }
+
     var jBtn = ev.target.closest('[data-joiner-view]');
     if (jBtn) {
       state.joinerView = jBtn.dataset.joinerView;
@@ -1464,7 +1919,7 @@
     if (h === lastHandledHash) return;
     lastHandledHash = h;
     if (!h) {
-      applyRoute({ tab: 'characters', anchorId: null }, { skipHashUpdate: true, scrollTop: true });
+      applyRoute({ tab: 'intro', anchorId: null }, { skipHashUpdate: true, scrollTop: true });
       return;
     }
     var route = parseHashRoute(h);

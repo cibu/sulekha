@@ -210,25 +210,79 @@ async function main() {
     );
     assert.equal(errors.length, 0, 'Unexpected console/runtime errors: ' + JSON.stringify(errors));
 
-    const boot = await cdp.eval(`({
+    // Default landing page: Introduction & design principles
+    const introBoot = await cdp.eval(`({
       identity: document.querySelector('#font-identity').textContent,
-      charTiles: document.querySelectorAll('#panel-characters .glyph-tile').length,
-      missingTiles: document.querySelectorAll('.glyph-tile.is-missing').length,
-      truncatedChars: [...document.querySelectorAll('#panel-characters .tile-anchor')].filter(e => e.scrollWidth > e.clientWidth + 1).length,
-      dottedSvgs: document.querySelectorAll('.svg-dotted-circle').length,
+      introSelected: document.querySelector('[data-tab="intro"]')?.getAttribute('aria-selected'),
+      principles: document.querySelectorAll('#panel-intro .intro-principle').length,
+      specCards: document.querySelectorAll('#panel-intro .intro-card').length,
+      cmpRows: document.querySelectorAll('#panel-intro .intro-cmp-table tbody tr').length,
+      raRows: document.querySelectorAll('#panel-intro .intro-ra-table tbody tr').length,
+      metricsText: document.querySelector('#panel-intro .intro-metrics')?.textContent || '',
       chromeH: Math.round(document.querySelector('.masthead').getBoundingClientRect().height + document.querySelector('.sticky-bar').getBoundingClientRect().height),
       cls: window.__clsTotal
     })`);
-    console.log('[INFO] Identity line:', boot.identity);
-    console.log('[INFO] Desktop chrome height:', boot.chromeH + 'px');
-    assert.ok(boot.identity.includes('5/5 checks'), `Expected 5/5 checks, got: ${boot.identity}`);
-    assert.ok(boot.identity.includes('sha256:'), 'Expected short SHA-256 in identity line');
+    console.log('[INFO] Identity line:', introBoot.identity);
+    console.log('[INFO] Desktop chrome height:', introBoot.chromeH + 'px');
+    console.log('[PASS] Introduction landing:', introBoot);
+    assert.ok(introBoot.identity.includes('5/5 checks'), `Expected 5/5 checks, got: ${introBoot.identity}`);
+    assert.ok(introBoot.identity.includes('sha256:'), 'Expected short SHA-256 in identity line');
+    assert.equal(introBoot.introSelected, 'true', 'Introduction must be default landing tab');
+    assert.equal(introBoot.principles, 7, 'Expected 7 design principles on Introduction page');
+    assert.ok(introBoot.specCards >= 30, `Expected >= 30 clickable example cards, got ${introBoot.specCards}`);
+    assert.equal(introBoot.cmpRows, 4, 'Expected 4 sequence-inspection contrast rows');
+    assert.equal(introBoot.raRows, 4, 'Expected 4 4-way RA demo rows');
+    assert.ok(introBoot.metricsText.includes('118/118') && introBoot.metricsText.includes('416') && introBoot.metricsText.includes('806'));
+    assert.ok(introBoot.chromeH <= 130, `Expected compact desktop chrome <= 130px, got ${introBoot.chromeH}`);
+    assert.ok(introBoot.cls < 0.01, `Expected near-zero CLS on Introduction boot, got ${introBoot.cls}`);
+    await cdp.screenshot('shot_0_intro_light.png');
+
+    // Click an interactive example card on Introduction -> verify inspector popover opens with Unicode sequence
+    const introPop = await cdp.eval(`(async () => {
+      const btn = [...document.querySelectorAll('#panel-intro .intro-card')].find(b => b.textContent.includes('Base-ല on-demand stack'));
+      btn.click();
+      await new Promise(r => setTimeout(r, 80));
+      const pop = document.querySelector('#inspector-popover');
+      const cp = pop.querySelector('.cp-grid')?.textContent.replace(/\\s+/g, ' ').trim();
+      const ok = pop.classList.contains('is-open');
+      document.querySelector('#pop-close').click();
+      return { ok, cp };
+    })()`);
+    assert.equal(introPop.ok, true, 'Intro example card must open inspector popover');
+    assert.ok(introPop.cp.includes('0D32') && introPop.cp.includes('200D') && introPop.cp.includes('0D4D') && introPop.cp.includes('0D15'),
+      `Expected ല+ZWJ+◌്+ക code points, got: ${introPop.cp}`);
+
+    // Deep-link inside Introduction (#intro/strict-unicode) + verify zero CLS + capture Light and Dark screenshots
+    await cdp.eval(`window.location.hash = '#intro/strict-unicode'`);
+    await sleep(220);
+    const introSubCheck = await cdp.eval(`(() => {
+      const el = document.getElementById('sec-intro-strict-unicode');
+      const sticky = document.querySelector('.sticky-bar').getBoundingClientRect().bottom;
+      return { top: Math.round(el.getBoundingClientRect().top), sticky: Math.round(sticky), cls: window.__clsTotal };
+    })()`);
+    assert.ok(introSubCheck.top >= introSubCheck.sticky - 2 && introSubCheck.top <= introSubCheck.sticky + 50);
+    assert.ok(introSubCheck.cls < 0.01, `Expected near-zero CLS on intro subsection jump, got ${introSubCheck.cls}`);
+    await cdp.screenshot('shot_0b_intro_strict_ra_light.png');
+
+    await cdp.eval(`document.querySelector('#btn-theme').click()`);
+    await sleep(100);
+    await cdp.screenshot('shot_0c_intro_strict_ra_dark.png');
+    await cdp.eval(`document.querySelector('#btn-theme').click()`);
+    await sleep(80);
+
+    // Switch to Characters tab -> verify 230 tiles, dotted-circle SVGs, and zero truncations
+    await cdp.eval(`document.querySelector('[data-tab="characters"]').click()`);
+    await sleep(100);
+    const boot = await cdp.eval(`({
+      charTiles: document.querySelectorAll('#panel-characters .glyph-tile').length,
+      missingTiles: document.querySelectorAll('.glyph-tile.is-missing').length,
+      truncatedChars: [...document.querySelectorAll('#panel-characters .tile-anchor')].filter(e => e.scrollWidth > e.clientWidth + 1).length,
+      dottedSvgs: document.querySelectorAll('.svg-dotted-circle').length
+    })`);
     assert.equal(boot.charTiles, 230, 'Characters tab must match its 230 count exactly');
     assert.equal(boot.missingTiles, 0, 'Expected 0 missing tiles');
     assert.equal(boot.truncatedChars, 0, 'Expected 0 truncated character anchors');
     assert.ok(boot.dottedSvgs >= 16, `Expected dotted-circle SVGs for combining marks, got ${boot.dottedSvgs}`);
-    assert.ok(boot.chromeH <= 130, `Expected compact desktop chrome <= 130px, got ${boot.chromeH}`);
-    assert.ok(boot.cls < 0.01, `Expected near-zero CLS, got ${boot.cls}`);
 
     // Click checks button -> verify full SHA-256 and 5 passing checks
     const checksPop = await cdp.eval(`(() => {
@@ -353,10 +407,23 @@ async function main() {
     assert.equal(sandboxOk.wfRows, 6);
     assert.equal(sandboxOk.wfText, 'ക്ഷ്ര ക‍്ര ക‌്ര ക്‌ര');
 
-    // Mobile 390x844: single-row sticky bar <= 50px + bottom-sheet popover
+    // Mobile 390x844: verify Introduction mobile layout + single-row sticky bar <= 50px + bottom-sheet popover
     await cdp.send('Emulation.setDeviceMetricsOverride', {
       width: 390, height: 844, deviceScaleFactor: 2, mobile: true,
     });
+    await cdp.eval(`(() => {
+      document.querySelector('[data-tab="intro"]').click();
+      window.scrollTo(0, 0);
+    })()`);
+    await sleep(140);
+    const introMobile = await cdp.eval(`({
+      sticky: Math.round(document.querySelector('.sticky-bar').getBoundingClientRect().height),
+      overflowX: document.documentElement.scrollWidth - window.innerWidth
+    })`);
+    assert.ok(introMobile.sticky <= 50, `Mobile sticky bar on intro must be <= 50px, got ${introMobile.sticky}`);
+    assert.ok(introMobile.overflowX <= 1, `Unexpected horizontal overflow on mobile intro: ${introMobile.overflowX}px`);
+    await cdp.screenshot('shot_0d_intro_mobile.png');
+
     await cdp.eval(`(() => {
       document.querySelector('[data-tab="characters"]').click();
     })()`);
@@ -384,10 +451,12 @@ async function main() {
     assert.equal(mobileRect.width, 390);
     await cdp.screenshot('shot_5_mobile_sheet.png');
 
-    // Subsection deep-linking: cold load, bare slug, RA matrix, search auto-clear, and anchor copy
+    // Subsection deep-linking: true cold load, bare slug, RA matrix, search auto-clear, and anchor copy
     await cdp.send('Emulation.setDeviceMetricsOverride', {
       width: 1360, height: 900, deviceScaleFactor: 2, mobile: false,
     });
+    await cdp.send('Page.navigate', { url: 'about:blank' });
+    await sleep(80);
     await cdp.send('Page.navigate', { url: url + '#joiners/sequence-inspection' });
     for (let i = 0; i < 40; i++) {
       const ready = await cdp.eval(`document.querySelector('#font-identity')?.textContent.includes('5/5 checks')`);

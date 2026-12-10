@@ -41,14 +41,17 @@ published `fonts/Sulekha.ttf` directly in the browser:
 *   Fetches `fonts/Sulekha.ttf` with cache-busting, parses its OpenType tables
     (`cmap`, `GSUB`, `GPOS`, `GDEF`, `glyf`, `hmtx`, `head`, `name`) in pure
     JavaScript, and renders that exact buffer through `FontFace`.
-*   Covers all `230` mapped characters (`118/118` Unicode 17.0 Malayalam plus
-    `112` Latin, digits, and symbols), all `416` dynamically discovered
-    conjuncts and ligatures, joiner forms (all `38` subscripts, `47` curled and
-    `47` full subscript `ല` forms across consonants and chillus, chillu
-    subscripts, strict sequence inspection samples, disconnected/standalone
-    signs, above-base mark samples, and the `122`-row 4-way `+ ര [U+0D30]`
-    matrix), a complete `0..805` `glyf` SVG glyph atlas with computed metrics,
-    and a live free-text waterfall.
+*   Opens on an **Introduction** page summarizing Sulekha's seven design
+    principles with clickable live Malayalam examples, and covers all `230`
+    mapped characters (`118/118` Unicode 17.0 Malayalam plus `112` Latin,
+    digits, and symbols), all `416` dynamically discovered conjuncts and
+    ligatures, joiner forms (all `38` subscripts, `47` curled and `47` full
+    subscript `ല` forms across consonants and chillus, chillu subscripts, strict
+    sequence inspection samples, disconnected/standalone signs, above-base mark
+    samples, and the `122`-row 4-way `+ ര [U+0D30]` matrix), a complete
+    `0..805` `glyf` SVG glyph atlas with computed metrics, and a live free-text
+    waterfall. Every subsection supports copyable `#` deep links (e.g.,
+    `#intro/strict-unicode`, `#joiners/sequence-inspection`).
 *   Includes an `Open local .ttf` picker (and `?font=<url>` query hook) for
     inspecting local builds before pushing.
 
