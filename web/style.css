@@ -483,6 +483,7 @@ body.is-font-ready .brand-ml {
 
 .section-block {
   margin-bottom: 28px;
+  scroll-margin-top: 64px;
   content-visibility: auto;
   contain-intrinsic-size: auto 320px;
 }
@@ -495,6 +496,7 @@ body.is-font-ready .brand-ml {
   padding-bottom: 6px;
   margin-bottom: 12px;
   border-bottom: 1px solid var(--line);
+  border-radius: 3px;
 }
 
 .section-title {
@@ -502,6 +504,87 @@ body.is-font-ready .brand-ml {
   font-size: 16px;
   font-weight: 700;
   color: var(--ink);
+}
+
+.section-anchor {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-left: 5px;
+  vertical-align: -1px;
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--mute);
+  text-decoration: none;
+  opacity: 0.34;
+  transition: opacity 120ms ease, color 120ms ease, background-color 120ms ease;
+}
+
+.section-head:hover .section-anchor,
+.matrix-group-row:hover .section-anchor,
+.section-anchor:hover,
+.section-anchor:focus-visible,
+.section-anchor.is-copied {
+  opacity: 1;
+}
+
+.section-anchor:hover,
+.section-anchor:focus-visible {
+  color: var(--teal);
+  background: var(--tint);
+}
+
+.section-anchor.is-copied {
+  color: var(--teal-d);
+  background: var(--teal-l);
+}
+
+.section-anchor::after {
+  content: 'Copied';
+  position: absolute;
+  left: calc(100% + 5px);
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 1px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--teal-border);
+  background: var(--teal-l);
+  color: var(--teal-d);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 400;
+  line-height: 1.35;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 120ms ease;
+}
+
+.section-anchor.is-copied::after {
+  opacity: 1;
+  visibility: visible;
+}
+
+@keyframes target-flash {
+  0% { background-color: var(--teal-l); }
+  100% { background-color: transparent; }
+}
+
+.section-head.is-target-flash {
+  animation: target-flash 1.4s ease-out;
+}
+
+@media (hover: none) {
+  .section-anchor {
+    opacity: 0.62;
+  }
 }
 
 .section-count {
@@ -759,6 +842,10 @@ body.is-font-ready .brand-ml {
   margin-top: 2px;
 }
 
+.matrix-group-row {
+  scroll-margin-top: 64px;
+}
+
 .matrix-group-row th {
   text-align: left;
   padding: 8px 12px;
@@ -769,9 +856,24 @@ body.is-font-ready .brand-ml {
   color: var(--ink);
 }
 
+.matrix-group-inner {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 .matrix-group-row th .section-count {
-  margin-left: 8px;
   font-weight: 400;
+}
+
+@keyframes matrix-target-flash {
+  0% { background-color: var(--teal-l); }
+  100% { background-color: var(--paper); }
+}
+
+.matrix-group-row.is-target-flash th {
+  animation: matrix-target-flash 1.4s ease-out;
 }
 
 .matrix-table tbody tr {

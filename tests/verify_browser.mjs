@@ -70,6 +70,9 @@ async function launchChrome(userDataDir) {
     '--disable-gpu',
     '--disable-dev-shm-usage',
     '--disable-background-networking',
+    '--no-proxy-server',
+    '--password-store=basic',
+    '--use-mock-keychain',
     '--no-first-run',
     'about:blank',
   ], { stdio: ['ignore', 'pipe', 'pipe'] });
@@ -380,6 +383,140 @@ async function main() {
     assert.equal(mobileRect.left, 0);
     assert.equal(mobileRect.width, 390);
     await cdp.screenshot('shot_5_mobile_sheet.png');
+
+    // Subsection deep-linking: cold load, bare slug, RA matrix, search auto-clear, and anchor copy
+    await cdp.send('Emulation.setDeviceMetricsOverride', {
+      width: 1360, height: 900, deviceScaleFactor: 2, mobile: false,
+    });
+    await cdp.send('Page.navigate', { url: url + '#joiners/sequence-inspection' });
+    for (let i = 0; i < 40; i++) {
+      const ready = await cdp.eval(`document.querySelector('#font-identity')?.textContent.includes('5/5 checks')`);
+      if (ready) break;
+      await sleep(150);
+    }
+    await sleep(220);
+
+    const coldDeepLink = await cdp.eval(`(() => {
+      const el = document.getElementById('sec-joiners-sequence-inspection');
+      const sticky = document.querySelector('.sticky-bar');
+      const stickyBottom = sticky ? sticky.getBoundingClientRect().bottom : 0;
+      const top = el ? el.getBoundingClientRect().top : -999;
+      return {
+        tabSelected: document.querySelector('[data-tab="fourway"]')?.getAttribute('aria-selected'),
+        formsActive: document.querySelector('[data-joiner-view="forms"]')?.classList.contains('is-active'),
+        exists: !!el,
+        title: el?.querySelector('.section-title')?.textContent || '',
+        stickyBottom: Math.round(stickyBottom),
+        top: Math.round(top),
+        scrollY: Math.round(window.scrollY),
+        cls: window.__clsTotal
+      };
+    })()`);
+    console.log('[PASS] Cold deep-link #joiners/sequence-inspection:', coldDeepLink);
+    assert.equal(coldDeepLink.tabSelected, 'true');
+    assert.equal(coldDeepLink.formsActive, true);
+    assert.equal(coldDeepLink.exists, true);
+    assert.ok(coldDeepLink.title.includes('Sequence inspection'), `Unexpected section title: ${coldDeepLink.title}`);
+    assert.ok(
+      coldDeepLink.top >= coldDeepLink.stickyBottom - 2 && coldDeepLink.top <= coldDeepLink.stickyBottom + 50,
+      `Expected heading directly below sticky bar (${coldDeepLink.stickyBottom}px), got ${coldDeepLink.top}px`
+    );
+    assert.ok(coldDeepLink.cls < 0.01, `Expected near-zero CLS on deep-link cold load, got ${coldDeepLink.cls}`);
+    await cdp.screenshot('shot_6_subsection_link.png');
+
+    // Click # anchor -> verify zero width shift, copied feedback, and URL hash
+    const anchorClick = await cdp.eval(`(async () => {
+      const a = document.querySelector('#sec-joiners-sequence-inspection a.section-anchor');
+      const wBefore = a.getBoundingClientRect().width;
+      a.click();
+      await new Promise(r => setTimeout(r, 60));
+      const wAfter = a.getBoundingClientRect().width;
+      return {
+        hash: window.location.hash,
+        copied: a.classList.contains('is-copied'),
+        glyph: a.querySelector('.anchor-glyph')?.textContent,
+        wDiff: Math.abs(wAfter - wBefore)
+      };
+    })()`);
+    assert.equal(anchorClick.hash, '#joiners/sequence-inspection');
+    assert.equal(anchorClick.copied, true);
+    assert.equal(anchorClick.glyph, '✓');
+    assert.ok(anchorClick.wDiff < 0.5, `Section anchor width shifted by ${anchorClick.wDiff}px`);
+
+    // Hashchange routes across tabs, matrix sub-view, glyphs filter, bare slug, bare tab alias, and search clear
+    const routeChecks = await cdp.eval(`(async () => {
+      const wait = (ms) => new Promise(r => setTimeout(r, ms));
+      const stickyH = () => Math.round(document.querySelector('.sticky-bar').getBoundingClientRect().bottom);
+
+      // 1. Bare tab alias #conjuncts must open Ligatures tab top (not jump to #ligatures/conjuncts)
+      window.location.hash = '#conjuncts';
+      await wait(160);
+      const bareTab = {
+        tab: document.querySelector('[data-tab="conjuncts"]').getAttribute('aria-selected'),
+        scrollY: Math.round(window.scrollY)
+      };
+
+      // 2. Explicit #ligatures/vowel-u jumps down to vowel-u
+      window.location.hash = '#ligatures/vowel-u';
+      await wait(180);
+      const ligSub = {
+        top: Math.round(document.getElementById('sec-ligatures-vowel-u').getBoundingClientRect().top),
+        sticky: stickyH()
+      };
+
+      // 3. Joiners RA matrix group #joiners/ra-conjuncts switches view to 'ra' and scrolls to Ligated conjuncts
+      window.location.hash = '#joiners/ra-conjuncts';
+      await wait(220);
+      const raGrp = {
+        raActive: document.querySelector('[data-joiner-view="ra"]').classList.contains('is-active'),
+        top: Math.round(document.getElementById('sec-joiners-ra-conjuncts').getBoundingClientRect().top),
+        sticky: stickyH()
+      };
+
+      // 4. Glyphs role filter #glyphs/contextual
+      window.location.hash = '#glyphs/contextual';
+      await wait(160);
+      const glyphRole = {
+        tab: document.querySelector('[data-tab="glyphs"]').getAttribute('aria-selected'),
+        pillActive: document.querySelector('[data-glyph-filter="contextual"]').classList.contains('is-active'),
+        tiles: document.querySelectorAll('#panel-glyphs .glyph-tile').length
+      };
+
+      // 5. Characters subsection #characters/chillus + active search auto-clear on bare slug #sequence-inspection
+      const inp = document.querySelector('#search-input');
+      inp.value = 'ZZZZ_NO_MATCH';
+      inp.dispatchEvent(new Event('input', { bubbles: true }));
+      await wait(180);
+      window.location.hash = '#sequence-inspection';
+      await wait(220);
+      const bareSlugAfterSearch = {
+        searchVal: inp.value,
+        tab: document.querySelector('[data-tab="fourway"]').getAttribute('aria-selected'),
+        formsActive: document.querySelector('[data-joiner-view="forms"]').classList.contains('is-active'),
+        exists: !!document.getElementById('sec-joiners-sequence-inspection'),
+        top: Math.round(document.getElementById('sec-joiners-sequence-inspection').getBoundingClientRect().top),
+        sticky: stickyH()
+      };
+
+      return { bareTab, ligSub, raGrp, glyphRole, bareSlugAfterSearch };
+    })()`);
+    console.log('[PASS] Deep-link route matrix:', routeChecks);
+    assert.equal(routeChecks.bareTab.tab, 'true');
+    assert.equal(routeChecks.bareTab.scrollY, 0, 'Bare #conjuncts must stay at top of Ligatures tab');
+    assert.ok(routeChecks.ligSub.top >= routeChecks.ligSub.sticky - 2 && routeChecks.ligSub.top <= routeChecks.ligSub.sticky + 50);
+    assert.equal(routeChecks.raGrp.raActive, true);
+    assert.ok(routeChecks.raGrp.top >= routeChecks.raGrp.sticky - 2 && routeChecks.raGrp.top <= routeChecks.raGrp.sticky + 50);
+    assert.equal(routeChecks.glyphRole.tab, 'true');
+    assert.equal(routeChecks.glyphRole.pillActive, true);
+    assert.ok(routeChecks.glyphRole.tiles > 0 && routeChecks.glyphRole.tiles < 806);
+    assert.equal(routeChecks.bareSlugAfterSearch.searchVal, '');
+    assert.equal(routeChecks.bareSlugAfterSearch.tab, 'true');
+    assert.equal(routeChecks.bareSlugAfterSearch.formsActive, true);
+    assert.equal(routeChecks.bareSlugAfterSearch.exists, true);
+    assert.ok(
+      routeChecks.bareSlugAfterSearch.top >= routeChecks.bareSlugAfterSearch.sticky - 2 &&
+      routeChecks.bareSlugAfterSearch.top <= routeChecks.bareSlugAfterSearch.sticky + 50
+    );
 
     // Graceful file:// banner (no uncaught JS exceptions)
     const preFileErrors = cdp.events.filter((e) => e.method === 'Runtime.exceptionThrown').length;

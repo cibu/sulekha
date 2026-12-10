@@ -41,6 +41,138 @@
     text: 'sandbox'
   };
 
+  var TAB_HASH_PREFIX = {
+    characters: 'characters',
+    conjuncts: 'ligatures',
+    fourway: 'joiners',
+    glyphs: 'glyphs',
+    sandbox: 'text'
+  };
+
+  var CHAR_GROUP_SLUGS = {
+    vowels: 'vowels',
+    consonants: 'consonants',
+    chillus: 'chillus',
+    vowel_signs: 'vowel-signs',
+    viramas: 'viramas',
+    marks_other: 'marks',
+    numerals: 'numerals',
+    fractions: 'fractions',
+    latin: 'latin'
+  };
+
+  var LIG_SECTION_SLUGS = {
+    doubles: 'doubles',
+    conjuncts: 'conjuncts',
+    la_ligs: 'la-ligatures',
+    ra_ligs: 'ra-ligatures',
+    vowel_u: 'vowel-u',
+    vowel_uu: 'vowel-uu',
+    vowel_r: 'vowel-r',
+    other_ligs: 'other'
+  };
+
+  var JOINER_SECTIONS = [
+    { slug: 'subscripts', key: 'subscriptsAll', title: 'Subscript consonants (ക + ZWJ + ◌് + C)', gridClass: 'is-lig' },
+    { slug: 'curled-la', key: 'laBelowAll', title: 'Below-base curled ല (X + ZWNJ + ◌് + ല)', gridClass: 'is-lig' },
+    { slug: 'subscript-la', key: 'laSubAll', title: 'Full subscript ല (X + ZWJ + ◌് + ല)', gridClass: 'is-lig' },
+    { slug: 'chillu-stacks', key: 'zwjCases', title: 'Chillu subscripts, vowel hoisting & 3-level stacks', gridClass: 'is-tall-grid' },
+    { slug: 'legacy-chillus', key: 'legacyChillus', title: 'Legacy ZWJ chillus', gridClass: 'is-lig' },
+    { slug: 'sequence-inspection', key: 'inspectionSamples', title: 'Sequence inspection (non-primary & spurious joiners)', gridClass: 'is-lig' },
+    { slug: 'horizontal-la', key: 'laZwnj', title: 'Horizontal ല (ZWNJ)', gridClass: 'is-lig' },
+    { slug: 'rhrh-vowels', key: 'rhrhVowels', title: 'റ\u200Dറ്ര with vowel signs', gridClass: 'is-lig' },
+    { slug: 'disconnected-signs', key: 'disconnectedAndStandalone', title: 'ZWNJ disconnected & standalone signs', gridClass: 'is-lig' },
+    { slug: 'above-base-marks', key: 'abvmSamples', title: 'Above-base marks (sample hosts)', gridClass: 'is-lig' }
+  ];
+
+  var RA_GROUPS = [
+    { slug: 'ra-consonants', key: 'consonants', title: 'Consonants' },
+    { slug: 'ra-conjuncts', key: 'conjuncts', title: 'Ligated conjuncts' },
+    { slug: 'ra-clusters', key: 'specials', title: 'Clusters, chillus & റ\u200Dറ' }
+  ];
+
+  var GLYPH_ROLES = ['all', 'mapped', 'ligature', 'contextual', 'component', 'orphan'];
+
+  // Unified deep-link route table: supports both "#<tab>/<slug>" and bare "#<slug>".
+  var SECTION_ROUTES = Object.create(null);
+  function registerRoute(tab, slug, spec, aliases) {
+    var canonicalHash = TAB_HASH_PREFIX[tab] + '/' + slug;
+    var rec = {
+      tab: tab,
+      slug: slug,
+      canonicalHash: canonicalHash,
+      anchorId: Object.prototype.hasOwnProperty.call(spec, 'anchorId')
+        ? spec.anchorId
+        : ('sec-' + TAB_HASH_PREFIX[tab] + '-' + slug),
+      joinerView: spec.joinerView || null,
+      glyphFilter: spec.glyphFilter || null
+    };
+    SECTION_ROUTES[canonicalHash] = rec;
+    SECTION_ROUTES[tab + '/' + slug] = rec;
+    if (!TAB_ALIASES[slug] && !SECTION_ROUTES[slug]) SECTION_ROUTES[slug] = rec;
+    if (aliases) {
+      aliases.forEach(function (al) {
+        SECTION_ROUTES[TAB_HASH_PREFIX[tab] + '/' + al] = rec;
+        SECTION_ROUTES[tab + '/' + al] = rec;
+        if (!TAB_ALIASES[al] && !SECTION_ROUTES[al]) SECTION_ROUTES[al] = rec;
+      });
+    }
+  }
+
+  Object.keys(CHAR_GROUP_SLUGS).forEach(function (rawId) {
+    var slug = CHAR_GROUP_SLUGS[rawId];
+    registerRoute('characters', slug, {}, rawId !== slug ? [rawId] : null);
+  });
+  Object.keys(LIG_SECTION_SLUGS).forEach(function (rawId) {
+    var slug = LIG_SECTION_SLUGS[rawId];
+    registerRoute('conjuncts', slug, {}, rawId !== slug ? [rawId] : null);
+  });
+  JOINER_SECTIONS.forEach(function (sec) {
+    registerRoute('fourway', sec.slug, { joinerView: 'forms' });
+  });
+  registerRoute('fourway', 'ra', { joinerView: 'ra', anchorId: null }, ['fourway-ra', 'ra-matrix']);
+  RA_GROUPS.forEach(function (grp) {
+    registerRoute('fourway', grp.slug, { joinerView: 'ra' });
+  });
+  GLYPH_ROLES.forEach(function (role) {
+    registerRoute('glyphs', role, { glyphFilter: role, anchorId: null });
+  });
+
+  function parseHashRoute(rawHash) {
+    var cleaned = (rawHash || '').replace(/^#/, '').trim().toLowerCase();
+    if (!cleaned) return null;
+    try { cleaned = decodeURIComponent(cleaned); } catch (_e) {}
+    cleaned = cleaned.replace(/^\/+|\/+$/g, '');
+    if (!cleaned) return null;
+
+    if (SECTION_ROUTES[cleaned]) return SECTION_ROUTES[cleaned];
+
+    var slash = cleaned.indexOf('/');
+    if (slash !== -1) {
+      var tabPart = cleaned.slice(0, slash);
+      var subPart = cleaned.slice(slash + 1).replace(/^sec-/, '');
+      var canonTab = TAB_ALIASES[tabPart];
+      if (canonTab) {
+        var key = TAB_HASH_PREFIX[canonTab] + '/' + subPart;
+        if (SECTION_ROUTES[key]) return SECTION_ROUTES[key];
+        var hyphenSub = subPart.replace(/_/g, '-');
+        var key2 = TAB_HASH_PREFIX[canonTab] + '/' + hyphenSub;
+        if (SECTION_ROUTES[key2]) return SECTION_ROUTES[key2];
+        return { tab: canonTab, canonicalHash: TAB_HASH_PREFIX[canonTab], anchorId: null };
+      }
+      if (SECTION_ROUTES[subPart]) return SECTION_ROUTES[subPart];
+    }
+
+    if (TAB_ALIASES[cleaned]) {
+      return { tab: TAB_ALIASES[cleaned], canonicalHash: cleaned, anchorId: null };
+    }
+    var stripped = cleaned.replace(/^sec-/, '');
+    if (SECTION_ROUTES[stripped]) return SECTION_ROUTES[stripped];
+    var hyphenBare = stripped.replace(/_/g, '-');
+    if (SECTION_ROUTES[hyphenBare]) return SECTION_ROUTES[hyphenBare];
+    return null;
+  }
+
   var SUN_SVG =
     '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
     '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>';
@@ -65,7 +197,8 @@
     activeInspectKey: null,
     activeAnchorEl: null,
     sandboxText: '',
-    probeSummary: null
+    probeSummary: null,
+    pendingAnchorId: null
   };
 
   var elIdentity = document.getElementById('font-identity');
@@ -118,6 +251,63 @@
   function otTagHtml(tag) {
     if (!tag || !OT_TIPS[tag]) return '';
     return '<span class="ot-tag" tabindex="0" data-tip="' + U.escapeHtml(OT_TIPS[tag]) + '">' + U.escapeHtml(tag) + '</span>';
+  }
+
+  function sectionAnchorHtml(canonicalHash, title) {
+    return (
+      '<a class="section-anchor" href="#' + U.escapeHtml(canonicalHash) +
+      '" data-section-hash="' + U.escapeHtml(canonicalHash) +
+      '" aria-label="Copy link to ' + U.escapeHtml(title) +
+      '" title="Copy link to section"><span class="anchor-glyph" aria-hidden="true">#</span></a>'
+    );
+  }
+
+  function scrollToSection(anchorId, opts) {
+    if (!anchorId) return false;
+    opts = opts || {};
+    var el = document.getElementById(anchorId);
+    if (!el) return false;
+
+    function getOffset() {
+      var sticky = document.querySelector('.sticky-bar');
+      return (sticky ? sticky.getBoundingClientRect().height : 46) + 14;
+    }
+
+    function align(smooth) {
+      var liveEl = document.getElementById(anchorId);
+      if (!liveEl) return;
+      var top = window.scrollY + liveEl.getBoundingClientRect().top - getOffset();
+      window.scrollTo({ top: Math.max(0, Math.round(top)), behavior: smooth ? 'smooth' : 'auto' });
+    }
+
+    align(!!opts.smooth);
+    // Re-align across a few frames while content-visibility: auto blocks above
+    // the target resolve from intrinsic height to rendered height.
+    if (!opts.smooth) {
+      var pass = 0;
+      function settle() {
+        pass++;
+        var liveEl = document.getElementById(anchorId);
+        if (!liveEl) return;
+        var delta = liveEl.getBoundingClientRect().top - getOffset();
+        if (Math.abs(delta) > 3) {
+          window.scrollBy(0, Math.round(delta));
+        }
+        if (pass < 4) {
+          requestAnimationFrame(settle);
+        }
+      }
+      requestAnimationFrame(settle);
+    }
+
+    if (opts.flash) {
+      var flashTarget = el.querySelector('.section-head') || el;
+      flashTarget.classList.remove('is-target-flash');
+      void flashTarget.offsetWidth;
+      flashTarget.classList.add('is-target-flash');
+      setTimeout(function () { flashTarget.classList.remove('is-target-flash'); }, 1500);
+    }
+    return true;
   }
 
   function registerInspect(rec) {
@@ -309,6 +499,11 @@
     renderIdentityLine();
     updateTabCounts();
     renderActiveTab();
+    if (state.pendingAnchorId) {
+      var targetId = state.pendingAnchorId;
+      state.pendingAnchorId = null;
+      scrollToSection(targetId, { smooth: false, flash: true });
+    }
   }
 
   async function fetchAndLoadFont(url) {
@@ -478,9 +673,13 @@
       var countHtml = incomplete
         ? '<span class="section-count is-err">' + grpPresent + ' / ' + filtered.length + '</span>'
         : '<span class="section-count">' + filtered.length + '</span>';
-      mlParts.push('<div class="section-block">');
+      var slug = CHAR_GROUP_SLUGS[grp.id] || grp.id;
+      var anchorId = 'sec-characters-' + slug;
+      var secHash = 'characters/' + slug;
+      mlParts.push('<div class="section-block" id="' + U.escapeHtml(anchorId) + '">');
       mlParts.push(
-        '<div class="section-head"><h2 class="section-title">' + U.escapeHtml(grp.title) + '</h2>' +
+        '<div class="section-head"><h2 class="section-title">' + U.escapeHtml(grp.title) +
+        sectionAnchorHtml(secHash, grp.title) + '</h2>' +
         countHtml + '</div>'
       );
       mlParts.push('<div class="tile-grid">');
@@ -503,9 +702,10 @@
 
     var filteredNonMl = d.nonMalayalamItems.filter(function (it) { return matchesSearch(it, q); });
     if (!q || filteredNonMl.length > 0) {
-      html.push('<div class="section-block">');
+      html.push('<div class="section-block" id="sec-characters-latin">');
       html.push(
-        '<div class="section-head"><h2 class="section-title">Latin, digits &amp; symbols</h2>' +
+        '<div class="section-head"><h2 class="section-title">Latin, digits &amp; symbols' +
+        sectionAnchorHtml('characters/latin', 'Latin, digits & symbols') + '</h2>' +
         '<span class="section-count">' + filteredNonMl.length + '</span></div>'
       );
       html.push('<div class="tile-grid">');
@@ -529,9 +729,13 @@
     d.conjunctSections.forEach(function (sec) {
       var filtered = sec.items.filter(function (it) { return matchesSearch(it, q); });
       if (q && filtered.length === 0) return;
-      html.push('<div class="section-block">');
+      var slug = LIG_SECTION_SLUGS[sec.id] || sec.id;
+      var anchorId = 'sec-ligatures-' + slug;
+      var secHash = 'ligatures/' + slug;
+      html.push('<div class="section-block" id="' + U.escapeHtml(anchorId) + '">');
       html.push(
-        '<div class="section-head"><h2 class="section-title">' + U.escapeHtml(sec.title) + '</h2>' +
+        '<div class="section-head"><h2 class="section-title">' + U.escapeHtml(sec.title) +
+        sectionAnchorHtml(secHash, sec.title) + '</h2>' +
         '<span class="section-count">' + filtered.length + '</span></div>'
       );
       html.push('<div class="tile-grid is-lig">');
@@ -577,13 +781,16 @@
     );
   }
 
-  function renderJoinerSection(title, items, q, gridClass) {
+  function renderJoinerSection(slug, title, items, q, gridClass) {
     if (!items || items.length === 0) return '';
     var filtered = items.filter(function (it) { return matchesSearch(it, q); });
     if (q && filtered.length === 0) return '';
-    var parts = ['<div class="section-block">'];
+    var anchorId = 'sec-joiners-' + slug;
+    var secHash = 'joiners/' + slug;
+    var parts = ['<div class="section-block" id="' + U.escapeHtml(anchorId) + '">'];
     parts.push(
-      '<div class="section-head"><h2 class="section-title">' + U.escapeHtml(title) + '</h2>' +
+      '<div class="section-head"><h2 class="section-title">' + U.escapeHtml(title) +
+      sectionAnchorHtml(secHash, title) + '</h2>' +
       '<span class="section-count">' + filtered.length + '</span></div>'
     );
     parts.push('<div class="tile-grid ' + (gridClass || 'is-lig') + '">');
@@ -608,18 +815,9 @@
 
     if (state.joinerView === 'forms') {
       var j = d.joiners;
-      var body = [
-        renderJoinerSection('Subscript consonants (ക + ZWJ + ◌് + C)', j.subscriptsAll, q, 'is-lig'),
-        renderJoinerSection('Below-base curled ല (X + ZWNJ + ◌് + ല)', j.laBelowAll, q, 'is-lig'),
-        renderJoinerSection('Full subscript ല (X + ZWJ + ◌് + ല)', j.laSubAll, q, 'is-lig'),
-        renderJoinerSection('Chillu subscripts, vowel hoisting & 3-level stacks', j.zwjCases, q, 'is-tall-grid'),
-        renderJoinerSection('Legacy ZWJ chillus', j.legacyChillus, q, 'is-lig'),
-        renderJoinerSection('Sequence inspection (non-primary & spurious joiners)', j.inspectionSamples, q, 'is-lig'),
-        renderJoinerSection('Horizontal ല (ZWNJ)', j.laZwnj, q, 'is-lig'),
-        renderJoinerSection('റ‍റ്ര with vowel signs', j.rhrhVowels, q, 'is-lig'),
-        renderJoinerSection('ZWNJ disconnected & standalone signs', j.disconnectedAndStandalone, q, 'is-lig'),
-        renderJoinerSection('Above-base marks (sample hosts)', j.abvmSamples, q, 'is-lig')
-      ].join('');
+      var body = JOINER_SECTIONS.map(function (sec) {
+        return renderJoinerSection(sec.slug, sec.title, j[sec.key], q, sec.gridClass);
+      }).join('');
       if (!body) {
         html.push('<div class="empty-state">No joiner forms match "' + U.escapeHtml(q) + '".</div>');
       } else {
@@ -631,20 +829,22 @@
         if (matchesSearch({ seq: row.baseSeq, label: row.label }, q)) return true;
         return row.cells.some(function (c) { return c && matchesSearch(c, q); });
       }
-      var groups = [
-        { title: 'Consonants', rows: d.fourWay.consonants.filter(rowMatches) },
-        { title: 'Ligated conjuncts', rows: d.fourWay.conjuncts.filter(rowMatches) },
-        { title: 'Clusters, chillus & റ‍റ', rows: d.fourWay.specials.filter(rowMatches) }
-      ].filter(function (g) { return g.rows.length > 0; });
+      var groups = RA_GROUPS.map(function (g) {
+        return { slug: g.slug, title: g.title, rows: d.fourWay[g.key].filter(rowMatches) };
+      }).filter(function (g) { return g.rows.length > 0; });
 
       if (groups.length === 0) {
         html.push('<div class="empty-state">No rows match "' + U.escapeHtml(q) + '".</div>');
       } else {
         var tbodyParts = groups.map(function (g) {
+          var anchorId = 'sec-joiners-' + g.slug;
+          var secHash = 'joiners/' + g.slug;
           return (
-            '<tr class="matrix-group-row"><th colspan="5">' +
-            '<span>' + U.escapeHtml(g.title) + '</span>' +
+            '<tr class="matrix-group-row" id="' + U.escapeHtml(anchorId) + '"><th colspan="5">' +
+            '<div class="matrix-group-inner">' +
+            '<span>' + U.escapeHtml(g.title) + sectionAnchorHtml(secHash, 'ര in four forms: ' + g.title) + '</span>' +
             '<span class="section-count">' + g.rows.length + '</span>' +
+            '</div>' +
             '</th></tr>' +
             g.rows.map(renderFourWayRowHtml).join('')
           );
@@ -1023,22 +1223,99 @@
     });
   }
 
+  var lastHandledHash = null;
+  function setUrlHash(hash, push) {
+    var target = '#' + hash;
+    lastHandledHash = target;
+    if (window.location.hash === target) return;
+    try {
+      if (push) history.pushState(null, '', target);
+      else history.replaceState(null, '', target);
+    } catch (_e) {}
+  }
+
+  function applyRoute(route, opts) {
+    if (!route || !panels[route.tab]) return;
+    opts = opts || {};
+    closePopover(false);
+    state.activeTab = route.tab;
+
+    if (route.joinerView && state.joinerView !== route.joinerView) {
+      state.joinerView = route.joinerView;
+      state.mountedTabs.fourway = false;
+    }
+    if (route.glyphFilter && state.glyphFilter !== route.glyphFilter) {
+      state.glyphFilter = route.glyphFilter;
+      state.mountedTabs.glyphs = false;
+    }
+
+    if (!opts.skipHashUpdate && route.canonicalHash) {
+      setUrlHash(route.canonicalHash, !!opts.push);
+    }
+
+    if (!state.data) {
+      state.pendingAnchorId = route.anchorId || null;
+      return;
+    }
+
+    renderActiveTab();
+
+    if (route.anchorId) {
+      // If active search filtered out the linked subsection, clear search so it appears.
+      if (!document.getElementById(route.anchorId) && state.searchQuery) {
+        elSearch.value = '';
+        elSearchClear.classList.remove('is-visible');
+        state.searchQuery = '';
+        state.mountedTabs = Object.create(null);
+        renderActiveTab();
+      }
+      scrollToSection(route.anchorId, { smooth: !!opts.smooth, flash: opts.flash !== false });
+    } else if (opts.scrollTop) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }
+
   function switchTab(tabId) {
     var canonical = TAB_ALIASES[tabId];
     if (!canonical || !panels[canonical]) return;
+    var hash = TAB_HASH_PREFIX[canonical] || canonical;
+    if (canonical === 'fourway' && state.joinerView === 'ra') hash = 'joiners/ra';
+    else if (canonical === 'glyphs' && state.glyphFilter !== 'all') hash = 'glyphs/' + state.glyphFilter;
     closePopover(false);
     state.activeTab = canonical;
-    if (window.location.hash !== '#' + canonical) {
-      try { history.replaceState(null, '', '#' + canonical); } catch (_e) {}
-    }
+    setUrlHash(hash, false);
     renderActiveTab();
   }
 
   elMain.addEventListener('click', function (ev) {
+    var secLink = ev.target.closest('a.section-anchor[data-section-hash]');
+    if (secLink) {
+      ev.preventDefault();
+      var secHash = secLink.dataset.sectionHash;
+      var route = parseHashRoute(secHash);
+      setUrlHash(secHash, true);
+      if (route && route.anchorId) {
+        scrollToSection(route.anchorId, { smooth: true, flash: true });
+      }
+      var fullUrl = window.location.origin + window.location.pathname + window.location.search + '#' + secHash;
+      copyText(fullUrl).then(function () {
+        var glyph = secLink.querySelector('.anchor-glyph');
+        if (glyph) glyph.textContent = '✓';
+        secLink.classList.add('is-copied');
+        clearTimeout(secLink._copyTimer);
+        secLink._copyTimer = setTimeout(function () {
+          if (glyph) glyph.textContent = '#';
+          secLink.classList.remove('is-copied');
+        }, 1400);
+      });
+      return;
+    }
+
     var jBtn = ev.target.closest('[data-joiner-view]');
     if (jBtn) {
       state.joinerView = jBtn.dataset.joinerView;
       state.mountedTabs.fourway = false;
+      setUrlHash(state.joinerView === 'ra' ? 'joiners/ra' : 'joiners', false);
       closePopover(false);
       renderActiveTab();
       return;
@@ -1047,6 +1324,7 @@
     if (gBtn) {
       state.glyphFilter = gBtn.dataset.glyphFilter;
       state.mountedTabs.glyphs = false;
+      setUrlHash(state.glyphFilter === 'all' ? 'glyphs' : ('glyphs/' + state.glyphFilter), false);
       closePopover(false);
       renderActiveTab();
       return;
@@ -1181,10 +1459,30 @@
     reader.readAsArrayBuffer(file);
   });
 
+  function handleLocationHash() {
+    var h = window.location.hash;
+    if (h === lastHandledHash) return;
+    lastHandledHash = h;
+    if (!h) {
+      applyRoute({ tab: 'characters', anchorId: null }, { skipHashUpdate: true, scrollTop: true });
+      return;
+    }
+    var route = parseHashRoute(h);
+    if (route) {
+      applyRoute(route, { skipHashUpdate: true, smooth: false, flash: true, scrollTop: !route.anchorId });
+    }
+  }
+
+  window.addEventListener('hashchange', handleLocationHash);
+  window.addEventListener('popstate', handleLocationHash);
+
   // Boot
   syncThemeButton();
-  var initHash = (window.location.hash || '').replace(/^#/, '').toLowerCase();
-  if (TAB_ALIASES[initHash]) state.activeTab = TAB_ALIASES[initHash];
+  lastHandledHash = window.location.hash;
+  var initRoute = parseHashRoute(window.location.hash);
+  if (initRoute) {
+    applyRoute(initRoute, { skipHashUpdate: true });
+  }
 
   var urlParams = new URLSearchParams(window.location.search || '');
   var customFontUrl = urlParams.get('font');
