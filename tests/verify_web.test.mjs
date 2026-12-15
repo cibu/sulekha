@@ -18,19 +18,20 @@ const data = Spec.build(font);
 test('SFNT binary metadata and table counts match Sulekha.ttf', () => {
   assert.equal(font.names.fontFamily, 'Sulekha');
   assert.equal(font.head.unitsPerEm, 1024);
-  assert.equal(font.numGlyphs, 806);
-  assert.equal(font.cmap.cpToGid.size, 230);
+  assert.equal(font.numGlyphs, 807);
+  assert.equal(font.cmap.cpToGid.size, 231);
   assert.equal(font.gsub.lookups.length, 50);
   assert.equal(font.gpos.lookups.length, 8);
   assert.match(font.sha256, /^[0-9a-f]{64}$/);
   assert.ok(font.head.modified.endsWith('Z'));
 });
 
-test('Unicode 17.0 Malayalam coverage is 118/118 and total cmap matches 230 characters', () => {
+test('Unicode 17.0 Malayalam coverage is 118/118 and total cmap matches 231 characters (incl. U+25CC)', () => {
   assert.equal(data.summary.mlTotal, 118);
   assert.equal(data.summary.mlPresent, 118);
-  assert.equal(data.summary.mlPresent + data.nonMalayalamItems.length, 230);
-  assert.equal(font.cmap.cpToGid.has(0x25CC), false);
+  assert.equal(data.summary.mlPresent + data.nonMalayalamItems.length, 231);
+  assert.equal(font.cmap.cpToGid.has(0x25CC), true);
+  assert.equal(U.shortName(0x25CC), 'DOTTED CIRCLE');
 });
 
 test('mlm2 GSUB DAG inversion decodes multi-hop ligatures cleanly without legacy mlym reversals, legacy ZWJ chillus, or base-LA vertical stacks', () => {
@@ -57,7 +58,7 @@ test('Joiner datasets cover all 38 subscripts, 47 curled & full LA forms, inspec
   assert.equal(data.joiners.laSubAll.length, 47);
   assert.equal(data.joiners.laZwnj.length, 0);
   assert.equal(data.joiners.legacyChillus.length, 0);
-  assert.equal(data.joiners.inspectionSamples.length, 13);
+  assert.equal(data.joiners.inspectionSamples.length, 14);
   assert.equal(data.joiners.abvmSamples.length, 10);
   assert.equal(data.fourWay.consonants.length, 38);
   assert.equal(data.fourWay.conjuncts.length, 68);
@@ -101,6 +102,24 @@ test('glyf composite flattener matches header bboxes, u1.alt has no false live p
     assert.ok(Math.abs(maxX - gl.bbox.xMax) <= 8, `gid ${gid} maxX mismatch`);
     assert.ok(Math.abs(minY - gl.bbox.yMin) <= 8, `gid ${gid} minY mismatch`);
     assert.ok(Math.abs(maxY - gl.bbox.yMax) <= 8, `gid ${gid} maxY mismatch`);
+  }
+});
+
+test('Derived editions Sulekha2022.ttf and Sulekha1971.ttf parse cleanly with zero orphans', () => {
+  for (const [file, family, expectedLigs] of [
+    ['Sulekha2022.ttf', 'Sulekha 2022', 171],
+    ['Sulekha1971.ttf', 'Sulekha 1971', 71],
+  ]) {
+    const vb = fs.readFileSync(path.join(ROOT, 'fonts', file));
+    const vab = vb.buffer.slice(vb.byteOffset, vb.byteOffset + vb.byteLength);
+    const vf = SFNT.parse(vab);
+    const vd = Spec.build(vf);
+    assert.equal(vf.names.fontFamily, family);
+    assert.equal(vf.cmap.cpToGid.size, 231);
+    assert.equal(vd.summary.mlPresent, 118);
+    assert.equal(vf.cmap.cpToGid.has(0x25CC), true);
+    assert.equal(vd.glyphRoleCounts.orphan, 0, `${file} has orphan glyphs`);
+    assert.equal(vf.analysis.ligatures.length, expectedLigs, `${file} ligature count changed`);
   }
 });
 

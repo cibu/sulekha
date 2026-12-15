@@ -28,8 +28,13 @@
         <h1 class="brand-title">Sulekha</h1>
         <span class="brand-ml" lang="ml">സുലേഖ</span>
       </div>
+      <div class="edition-switch" id="edition-switch" role="group" aria-label="Font edition">
+        <button type="button" class="edition-btn is-active" data-edition="base" aria-pressed="true">Sulekha</button>
+        <button type="button" class="edition-btn" data-edition="2022" aria-pressed="false" title="Detached ◌ു and ◌ൂ handle signs">2022</button>
+        <button type="button" class="edition-btn" data-edition="1971" aria-pressed="false" title="Detached ◌ു, ◌ൂ, ◌ൃ, and ◌്ര signs">1971</button>
+      </div>
       <div class="masthead-actions">
-        <span class="dl-links"><span class="dl-prefix">Download </span><a href="fonts/Sulekha.ttf" download>TTF</a> · <a href="fonts/Sulekha.woff2" download>WOFF2</a></span>
+        <span class="dl-links"><span class="dl-prefix">Download </span><a id="dl-ttf" href="fonts/Sulekha.ttf" download>TTF</a> · <a id="dl-woff2" href="fonts/Sulekha.woff2" download>WOFF2</a></span>
         <button id="btn-theme" type="button" class="btn-theme" aria-label="Switch to Dark theme"></button>
       </div>
       <div id="font-identity" class="font-identity" aria-live="polite">

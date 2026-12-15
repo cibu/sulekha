@@ -76,7 +76,7 @@
     var viewY = -Math.ceil(asc + upem * 0.08);
     var viewH = Math.ceil(asc + desc + upem * 0.16);
 
-    // Draw combining marks over a vector dotted circle (U+25CC is absent from cmap)
+    // Draw combining marks over a vector dotted circle for isolated outline previews
     var dottedCircle = '';
     if (opts.dottedCircle) {
       var cx = Math.round(upem * 0.28);
@@ -442,7 +442,8 @@
       { seq: '\u0D15\u200D\u0D15', note: 'Spurious ZWJ between consonants ക + ZWJ + ക (+/J box)' },
       { seq: '\u0D15\u200C\u0D15', note: 'Spurious ZWNJ between consonants ക + ZWNJ + ക (×/N box)' },
       { seq: '\u0D39\u0D4D\u200C\u0D39', note: 'Spurious ZWNJ on non-ligating ഹ + ◌് + ZWNJ + ഹ (×/N box)' },
-      { seq: '\u0D15\u200C\u0D3E', note: 'Spurious ZWNJ before non-ligating ◌ാ' }
+      { seq: '\u0D15\u200C\u0D3E', note: 'Spurious ZWNJ before non-ligating ◌ാ' },
+      { seq: '\u0D02\u0D30\u0D02', note: 'Dangling anusvara ംരം renders with dotted circle ◌ [U+25CC]' }
     ].map(function (x) {
       return { seq: x.seq, note: x.note, present: seqHasAllCmap(x.seq, cpToGid) };
     });

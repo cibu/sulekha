@@ -22,7 +22,7 @@ OS2Version: 4
 OS2_WeightWidthSlopeOnly: 0
 OS2_UseTypoMetrics: 1
 CreationTime: 1743312362
-ModificationTime: 1796314535
+ModificationTime: 1797313929
 PfmFamily: 81
 TTFWeight: 400
 TTFWidth: 5
@@ -100,7 +100,7 @@ Lookup: 6 0 0 "calt_sub_vowel_clean" { "calt_sub_vowel_clean contextual 0"  "cal
 Lookup: 6 0 0 "calt_subscripts" { "calt_subscripts contextual 0"  "calt_subscripts contextual 1"  "calt_subscripts contextual 2"  "calt_subscripts contextual 3"  "calt_subscripts contextual 4"  "calt_subscripts contextual 5"  "calt_subscripts contextual 6"  "calt_subscripts contextual 7"  "calt_subscripts contextual 8"  "calt_subscripts contextual 9"  "calt_subscripts contextual 10"  "calt_subscripts contextual 11"  "calt_subscripts contextual 12"  "calt_subscripts contextual 13"  "calt_subscripts contextual 14"  "calt_subscripts contextual 15"  "calt_subscripts contextual 16"  "calt_subscripts contextual 17"  "calt_subscripts contextual 18"  "calt_subscripts contextual 19"  "calt_subscripts contextual 20"  "calt_subscripts contextual 21"  "calt_subscripts contextual 22"  "calt_subscripts contextual 23"  "calt_subscripts contextual 24"  "calt_subscripts contextual 25"  "calt_subscripts contextual 26"  "calt_subscripts contextual 27"  } ['calt' ('mlym' <'dflt' > 'mlm2' <'dflt' > 'MAL ' <'dflt' > 'DFLT' <'dflt' > ) ]
 Lookup: 6 0 0 "calt_subscripts_lvl2" { "calt_subscripts_lvl2 contextual 0"  "calt_subscripts_lvl2 contextual 1"  "calt_subscripts_lvl2 contextual 2"  "calt_subscripts_lvl2 contextual 3"  "calt_subscripts_lvl2 contextual 4"  "calt_subscripts_lvl2 contextual 5"  "calt_subscripts_lvl2 contextual 6"  "calt_subscripts_lvl2 contextual 7"  "calt_subscripts_lvl2 contextual 8"  } ['calt' ('mlym' <'dflt' > 'mlm2' <'dflt' > 'MAL ' <'dflt' > 'DFLT' <'dflt' > ) ]
 Lookup: 6 0 0 "calt_disc_signs" { "calt_disc_signs contextual 0"  "calt_disc_signs contextual 1"  "calt_disc_signs contextual 2"  "calt_disc_signs contextual 3"  "calt_disc_signs contextual 4"  } ['calt' ('mlym' <'dflt' > 'mlm2' <'dflt' > 'MAL ' <'dflt' > 'DFLT' <'dflt' > ) ]
-Lookup: 6 0 0 "calt_standalone_zwj" { "calt_standalone_zwj contextual 0"  "calt_standalone_zwj contextual 1"  } ['calt' ('mlym' <'dflt' > 'mlm2' <'dflt' > 'MAL ' <'dflt' > 'DFLT' <'dflt' > ) ]
+Lookup: 6 0 0 "calt_standalone_zwj" { "calt_standalone_zwj contextual 3"  "calt_standalone_zwj contextual 2"  "calt_standalone_zwj contextual 0"  "calt_standalone_zwj contextual 1"  } ['calt' ('mlym' <'dflt' > 'mlm2' <'dflt' > 'MAL ' <'dflt' > 'DFLT' <'dflt' > ) ]
 Lookup: 6 0 0 "calt_standalone_bare" { "calt_standalone_bare contextual 0"  "calt_standalone_bare contextual 1"  "calt_standalone_bare contextual 2"  } ['calt' ('mlym' <'dflt' > 'mlm2' <'dflt' > 'MAL ' <'dflt' > 'DFLT' <'dflt' > ) ]
 Lookup: 1 0 0 "to_u_alt" { "to_u_alt subtable"  } []
 Lookup: 6 0 0 "calt_u_guard" { "calt_u_guard contextual 0"  "calt_u_guard contextual 1"  "calt_u_guard contextual 2"  } ['calt' ('mlym' <'dflt' > 'mlm2' <'dflt' > 'MAL ' <'dflt' > 'DFLT' <'dflt' > ) ]
@@ -140,6 +140,22 @@ KernClass2: 2 2 "kern_i_signs subtable"
  4 n1rh
  5 i1 i2
  0 {} 0 {} 0 {} 150 {}
+ChainSub2: coverage "calt_standalone_zwj contextual 3" 0 0 0 1
+ 1 1 1
+  Coverage: 3 ZWJ
+  BCoverage: 7 uni25CC
+  FCoverage: 15 y2 v2 y2u1 y2u2
+ 1
+  SeqLookup: 0 "to_null"
+EndFPST
+ChainSub2: coverage "calt_standalone_zwj contextual 2" 0 0 0 1
+ 1 2 0
+  Coverage: 3 ZWJ
+  BCoverage: 7 uni25CC
+  BCoverage: 2 r4
+ 1
+  SeqLookup: 0 "to_null"
+EndFPST
 ChainSub2: coverage "calt_consume_valid_zwnj contextual 150" 0 0 0 1
  1 2 3
   Coverage: 4 ZWNJ
@@ -3224,7 +3240,7 @@ Grid
 EndSplineSet
 TeXData: 1 0 0 314572 157286 104857 566231 1048576 104857 783286 444596 497025 792723 393216 433062 380633 303038 157286 324010 404750 52429 2506097 1059062 262144
 AnchorClass2: "ABOVE_MARKS" "abvm_marks subtable" "U_MARKS" "blwm_u_marks subtable" "SUB_ANCHOR" "blwm_subscripts subtable" "SUB_ANCHOR_1" "mkmk_subscripts subtable" "Anchor-0""" 
-BeginChars: 1168 805
+BeginChars: 1169 806
 
 StartChar: .notdef
 Encoding: 194 -1 0
@@ -8851,6 +8867,7 @@ VWidth: 1000
 GlyphClass: 2
 Flags: W
 LayerCount: 2
+Substitution2: "to_null subtable" nullmark
 Substitution2: "to_r3_sub subtable" r3.sub
 Substitution2: "calt_vis_joiners subtable" zwj.vis
 EndChar
@@ -20179,7 +20196,7 @@ Encoding: 794 -1 674
 Width: 701
 VWidth: 0
 GlyphClass: 3
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR" 344 -396 basechar 0
 AnchorPoint: "U_MARKS" 450 -250 basechar 0
 AnchorPoint: "ABOVE_MARKS" 344 610 basechar 0
@@ -24753,7 +24770,7 @@ Encoding: 1088 -1 764
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -389 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -24813,7 +24830,7 @@ Encoding: 1090 -1 765
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -388 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -24867,7 +24884,7 @@ Encoding: 1092 -1 766
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -388 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -24920,7 +24937,7 @@ Encoding: 1094 -1 767
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -388 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -24976,7 +24993,7 @@ Encoding: 1096 -1 768
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -389 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -25037,7 +25054,7 @@ Encoding: 1098 -1 769
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -388 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -25078,7 +25095,7 @@ Encoding: 1100 -1 770
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -392 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -25134,7 +25151,7 @@ Encoding: 1102 -1 771
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -391 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -25208,7 +25225,7 @@ Encoding: 1104 -1 772
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -390 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -25287,7 +25304,7 @@ Encoding: 1106 -1 773
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -387 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -25362,7 +25379,7 @@ Encoding: 1108 -1 774
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -389 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -25406,7 +25423,7 @@ Encoding: 1110 -1 775
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -389 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -25435,7 +25452,7 @@ Encoding: 1112 -1 776
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -387 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -25494,7 +25511,7 @@ Encoding: 1114 -1 777
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -389 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -25559,7 +25576,7 @@ Encoding: 1116 -1 778
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -389 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -25615,7 +25632,7 @@ Encoding: 1118 -1 779
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -390 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -25679,7 +25696,7 @@ Encoding: 1120 -1 780
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -388 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -25714,7 +25731,7 @@ Encoding: 1122 -1 781
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -392 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -25762,7 +25779,7 @@ Encoding: 1124 -1 782
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -387 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -25808,7 +25825,7 @@ Encoding: 1126 -1 783
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -388 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -25850,7 +25867,7 @@ Encoding: 1128 -1 784
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -391 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -25913,7 +25930,7 @@ Encoding: 1130 -1 785
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -388 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -25950,7 +25967,7 @@ Encoding: 1132 -1 786
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -388 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -25993,7 +26010,7 @@ Encoding: 1134 -1 787
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -389 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -26047,7 +26064,7 @@ Encoding: 1136 -1 788
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -393 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -26100,7 +26117,7 @@ Encoding: 1138 -1 789
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -388 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -26139,7 +26156,7 @@ Encoding: 1140 -1 790
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -390 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -26192,7 +26209,7 @@ Encoding: 1142 -1 791
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -392 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -26232,7 +26249,7 @@ Encoding: 1144 -1 792
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -385 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -26266,7 +26283,7 @@ Encoding: 1146 -1 793
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -388 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -26303,7 +26320,7 @@ Encoding: 1148 -1 794
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -479 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -26358,7 +26375,7 @@ Encoding: 1150 -1 795
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -400 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -26405,7 +26422,7 @@ Encoding: 1152 -1 796
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -388 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -26445,7 +26462,7 @@ Encoding: 1154 -1 797
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -392 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -26490,7 +26507,7 @@ Encoding: 1156 -1 798
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -388 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -26550,7 +26567,7 @@ Encoding: 1158 -1 799
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -388 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -26601,7 +26618,7 @@ Encoding: 1160 -1 800
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -385 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -26647,7 +26664,7 @@ Encoding: 1162 -1 801
 Width: 0
 VWidth: 0
 GlyphClass: 4
-Flags: HW
+Flags: W
 AnchorPoint: "SUB_ANCHOR_1" 0 0 mark 0
 AnchorPoint: "SUB_ANCHOR_1" 0 -487 basemark 0
 AnchorPoint: "SUB_ANCHOR" 0 0 mark 0
@@ -27056,6 +27073,129 @@ SplineSet
  164 54 l 0,132,-1
  124 54 l 0,133,-1
  124 256 l 0,124,-1
+EndSplineSet
+EndChar
+
+StartChar: uni25CC
+Encoding: 1168 9676 805
+Width: 590
+VWidth: 0
+GlyphClass: 2
+Flags: HW
+AnchorPoint: "U_MARKS" 415 60 basechar 0
+AnchorPoint: "SUB_ANCHOR" 295 -45 basechar 0
+AnchorPoint: "ABOVE_MARKS" 295 565 basechar 0
+LayerCount: 2
+Fore
+SplineSet
+520 160 m 128,-1,1
+ 520 146 520 146 510 136 c 128,-1,2
+ 500 126 500 126 486 126 c 128,-1,3
+ 472 126 472 126 461 136 c 0,4,5
+ 451 146 451 146 452 160 c 0,6,7
+ 452 174 452 174 461 184 c 0,8,9
+ 471 194 471 194 486 194 c 0,10,11
+ 500 194 500 194 510 184 c 128,-1,0
+ 520 174 520 174 520 160 c 128,-1,1
+439 79 m 128,-1,13
+ 439 65 439 65 429 55 c 128,-1,14
+ 419 45 419 45 405 45 c 128,-1,15
+ 391 45 391 45 381 55 c 128,-1,16
+ 371 65 371 65 371 79 c 128,-1,17
+ 371 93 371 93 381 104 c 0,18,19
+ 391 114 391 114 405 113 c 0,20,21
+ 419 113 419 113 429 104 c 0,22,12
+ 439 93 439 93 439 79 c 128,-1,13
+329 50 m 128,-1,24
+ 329 36 329 36 319 26 c 128,-1,25
+ 309 16 309 16 295 16 c 128,-1,26
+ 281 16 281 16 271 26 c 128,-1,27
+ 261 36 261 36 261 50 c 128,-1,28
+ 261 64 261 64 271 74 c 128,-1,29
+ 281 84 281 84 295 84 c 128,-1,30
+ 309 84 309 84 319 74 c 128,-1,23
+ 329 64 329 64 329 50 c 128,-1,24
+219 79 m 128,-1,32
+ 219 65 219 65 209 55 c 128,-1,33
+ 199 45 199 45 185 45 c 128,-1,34
+ 171 45 171 45 161 55 c 128,-1,35
+ 151 65 151 65 151 79 c 128,-1,36
+ 151 93 151 93 161 104 c 0,37,38
+ 171 114 171 114 185 113 c 0,39,40
+ 199 113 199 113 209 104 c 0,41,31
+ 219 93 219 93 219 79 c 128,-1,32
+138 160 m 128,-1,43
+ 138 146 138 146 129 136 c 0,44,45
+ 119 126 119 126 104 126 c 0,46,47
+ 90 126 90 126 80 136 c 128,-1,48
+ 70 146 70 146 70 160 c 128,-1,49
+ 70 174 70 174 80 184 c 128,-1,50
+ 90 194 90 194 104 194 c 128,-1,51
+ 118 194 118 194 129 184 c 0,52,42
+ 138 174 138 174 138 160 c 128,-1,43
+109 270 m 128,-1,54
+ 109 256 109 256 99 246 c 128,-1,55
+ 89 236 89 236 75 236 c 128,-1,56
+ 61 236 61 236 51 246 c 128,-1,57
+ 41 256 41 256 41 270 c 128,-1,58
+ 41 284 41 284 51 294 c 128,-1,59
+ 61 304 61 304 75 304 c 128,-1,60
+ 89 304 89 304 99 294 c 128,-1,53
+ 109 284 109 284 109 270 c 128,-1,54
+138 380 m 128,-1,62
+ 138 366 138 366 129 356 c 0,63,64
+ 119 346 119 346 104 346 c 0,65,66
+ 90 346 90 346 80 356 c 128,-1,67
+ 70 366 70 366 70 380 c 128,-1,68
+ 70 394 70 394 80 404 c 128,-1,69
+ 90 414 90 414 104 414 c 128,-1,70
+ 118 414 118 414 129 404 c 0,71,61
+ 138 394 138 394 138 380 c 128,-1,62
+219 461 m 128,-1,73
+ 219 447 219 447 209 436 c 0,74,75
+ 199 426 199 426 185 427 c 0,76,77
+ 171 427 171 427 161 436 c 0,78,79
+ 151 446 151 446 151 461 c 0,80,81
+ 151 475 151 475 161 485 c 128,-1,82
+ 171 495 171 495 185 495 c 128,-1,83
+ 199 495 199 495 209 485 c 128,-1,72
+ 219 475 219 475 219 461 c 128,-1,73
+329 490 m 128,-1,85
+ 329 476 329 476 319 466 c 128,-1,86
+ 309 456 309 456 295 456 c 128,-1,87
+ 281 456 281 456 271 466 c 128,-1,88
+ 261 476 261 476 261 490 c 128,-1,89
+ 261 504 261 504 271 514 c 128,-1,90
+ 281 524 281 524 295 524 c 128,-1,91
+ 309 524 309 524 319 514 c 128,-1,84
+ 329 504 329 504 329 490 c 128,-1,85
+439 461 m 128,-1,93
+ 439 447 439 447 429 436 c 0,94,95
+ 419 426 419 426 405 427 c 0,96,97
+ 391 427 391 427 381 436 c 0,98,99
+ 371 446 371 446 371 461 c 0,100,101
+ 371 475 371 475 381 485 c 128,-1,102
+ 391 495 391 495 405 495 c 128,-1,103
+ 419 495 419 495 429 485 c 128,-1,92
+ 439 475 439 475 439 461 c 128,-1,93
+520 380 m 128,-1,105
+ 520 366 520 366 510 356 c 128,-1,106
+ 500 346 500 346 486 346 c 128,-1,107
+ 472 346 472 346 461 356 c 0,108,109
+ 451 366 451 366 452 380 c 0,110,111
+ 452 394 452 394 461 404 c 0,112,113
+ 471 414 471 414 486 414 c 0,114,115
+ 500 414 500 414 510 404 c 128,-1,104
+ 520 394 520 394 520 380 c 128,-1,105
+549 270 m 128,-1,117
+ 549 256 549 256 539 246 c 128,-1,118
+ 529 236 529 236 515 236 c 128,-1,119
+ 501 236 501 236 491 246 c 128,-1,120
+ 481 256 481 256 481 270 c 128,-1,121
+ 481 284 481 284 491 294 c 128,-1,122
+ 501 304 501 304 515 304 c 128,-1,123
+ 529 304 529 304 539 294 c 128,-1,116
+ 549 284 549 284 549 270 c 128,-1,117
 EndSplineSet
 EndChar
 EndChars

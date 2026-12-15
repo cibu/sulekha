@@ -232,7 +232,7 @@ async function main() {
     assert.ok(introBoot.specCards >= 30, `Expected >= 30 clickable example cards, got ${introBoot.specCards}`);
     assert.equal(introBoot.cmpRows, 4, 'Expected 4 sequence-inspection contrast rows');
     assert.equal(introBoot.raRows, 4, 'Expected 4 4-way RA demo rows');
-    assert.ok(introBoot.metricsText.includes('118/118') && introBoot.metricsText.includes('416') && introBoot.metricsText.includes('806'));
+    assert.ok(introBoot.metricsText.includes('118/118') && introBoot.metricsText.includes('416') && introBoot.metricsText.includes('807'));
     assert.ok(introBoot.chromeH <= 130, `Expected compact desktop chrome <= 130px, got ${introBoot.chromeH}`);
     assert.ok(introBoot.cls < 0.01, `Expected near-zero CLS on Introduction boot, got ${introBoot.cls}`);
     await cdp.screenshot('shot_0_intro_light.png');
@@ -270,7 +270,28 @@ async function main() {
     await cdp.eval(`document.querySelector('#btn-theme').click()`);
     await sleep(80);
 
-    // Switch to Characters tab -> verify 230 tiles, dotted-circle SVGs, and zero truncations
+    // Switch editions (2022 and 1971) and verify 5/5 checks and dynamic download links
+    for (const [ed, stem, expectedLigs] of [['2022', 'Sulekha2022', '171'], ['1971', 'Sulekha1971', '71'], ['base', 'Sulekha', '416']]) {
+      await cdp.eval(`document.querySelector('.edition-btn[data-edition="${ed}"]').click()`);
+      for (let i = 0; i < 40; i++) {
+        const ok = await cdp.eval(`document.querySelector('#font-identity')?.textContent.includes('fonts/${stem}.ttf') && document.querySelector('#font-identity')?.textContent.includes('5/5 checks')`);
+        if (ok) break;
+        await sleep(100);
+      }
+      const edState = await cdp.eval(`({
+        id: document.querySelector('#font-identity').textContent,
+        ttf: document.querySelector('#dl-ttf').getAttribute('href'),
+        woff2: document.querySelector('#dl-woff2').getAttribute('href'),
+        ligs: document.querySelector('[data-count="conjuncts"]').textContent
+      })`);
+      assert.ok(edState.id.includes(`fonts/${stem}.ttf`) && edState.id.includes('5/5 checks'), `Edition ${ed} failed: ${edState.id}`);
+      assert.equal(edState.ttf, `fonts/${stem}.ttf`);
+      assert.equal(edState.woff2, `fonts/${stem}.woff2`);
+      assert.equal(edState.ligs, expectedLigs);
+    }
+    console.log('[PASS] Edition switcher (Sulekha / 2022 / 1971) passes 5/5 checks on all three');
+
+    // Switch to Characters tab -> verify 231 tiles, dotted-circle SVGs, and zero truncations
     await cdp.eval(`document.querySelector('[data-tab="characters"]').click()`);
     await sleep(100);
     const boot = await cdp.eval(`({
@@ -279,7 +300,7 @@ async function main() {
       truncatedChars: [...document.querySelectorAll('#panel-characters .tile-anchor')].filter(e => e.scrollWidth > e.clientWidth + 1).length,
       dottedSvgs: document.querySelectorAll('.svg-dotted-circle').length
     })`);
-    assert.equal(boot.charTiles, 230, 'Characters tab must match its 230 count exactly');
+    assert.equal(boot.charTiles, 231, 'Characters tab must match its 231 count exactly');
     assert.equal(boot.missingTiles, 0, 'Expected 0 missing tiles');
     assert.equal(boot.truncatedChars, 0, 'Expected 0 truncated character anchors');
     assert.ok(boot.dottedSvgs >= 16, `Expected dotted-circle SVGs for combining marks, got ${boot.dottedSvgs}`);
@@ -387,7 +408,7 @@ async function main() {
       return { tiles, badges, truncated, hasGuides };
     })()`);
     console.log('[PASS] Glyphs SVG Atlas tiles:', glyphCheck.tiles);
-    assert.equal(glyphCheck.tiles, 806);
+    assert.equal(glyphCheck.tiles, 807);
     assert.equal(glyphCheck.badges, 0);
     assert.equal(glyphCheck.truncated, 0);
     assert.equal(glyphCheck.hasGuides, true, 'Glyphs atlas popover must draw true computed SVG guides');
@@ -593,11 +614,15 @@ async function main() {
       width: 1280, height: 800, deviceScaleFactor: 1, mobile: false,
     });
     await cdp.send('Page.navigate', { url: 'file://' + path.join(ROOT, 'index.html') });
-    await sleep(400);
-    const fileState = await cdp.eval(`({
-      bannerVisible: !document.querySelector('#notice-banner').hidden,
-      hasOpenBtn: !!document.querySelector('#notice-banner [data-action="pick-local"]')
-    })`);
+    let fileState = { bannerVisible: false, hasOpenBtn: false };
+    for (let i = 0; i < 30; i++) {
+      await sleep(100);
+      fileState = await cdp.eval(`({
+        bannerVisible: !!(document.querySelector('#notice-banner') && !document.querySelector('#notice-banner').hidden),
+        hasOpenBtn: !!document.querySelector('#notice-banner [data-action="pick-local"]')
+      })`);
+      if (fileState.bannerVisible && fileState.hasOpenBtn) break;
+    }
     const postFileErrors = cdp.events.filter((e) => e.method === 'Runtime.exceptionThrown').length;
     assert.equal(postFileErrors, preFileErrors, 'Uncaught exception on file:// load');
     assert.equal(fileState.bannerVisible, true);

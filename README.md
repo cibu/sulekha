@@ -19,15 +19,16 @@ no external Python patches or network fetches are required.
 | :-------------------- | :-------------------------------------------------- |
 | `index.html` + `web/` | Live dynamic OpenType font guide & verifier web app |
 :                       : (GitHub Pages: https://cibu.github.io/sulekha/)     :
-| `Sulekha.sfd`         | Self-contained FontForge spline-font source (`805`  |
+| `Sulekha.sfd`         | Self-contained FontForge spline-font source (`806`  |
 :                       : glyphs, `50` GSUB and `8` GPOS lookups, OFL 1.1)    :
-| `build.sh`            | Thin offline wrapper exporting `fonts/Sulekha.ttf`  |
-:                       : via FontForge and compressing `fonts/Sulekha.woff2` :
+| `derive_variants.py`  | Derives `Sulekha 2022` and `Sulekha 1971` directly  |
+:                       : from `Sulekha.sfd` and prunes unused ligatures      :
+| `build.sh`            | Offline wrapper exporting `Sulekha`, `Sulekha2022`, |
+:                       : and `Sulekha1971` (`.ttf` and `.woff2`)             :
 | `conjuncts.py`        | Generates Malayalam conjunct × `{, ◌്ര}` × `{◌ു,    |
 :                       : ◌ൂ}` shaping test strings                           :
-| `fonts/Sulekha.ttf`   | Compiled OpenType TrueType font                     |
-| `fonts/Sulekha.woff2` | WOFF2 web font for browsers (used by Mozhi 2 /      |
-:                       : Varamozhi)                                          :
+| `fonts/Sulekha*.{ttf,woff2}` | Compiled TrueType & WOFF2 binaries for        |
+:                              : `Sulekha`, `Sulekha 2022`, and `Sulekha 1971` :
 | `tests/`              | Font shaping, `.ttf`/`.woff2` parity, & web parser  |
 :                       : verification suite                                  :
 | `LICENSE.txt`         | SIL Open Font License 1.1                           |
@@ -42,14 +43,15 @@ published `fonts/Sulekha.ttf` directly in the browser:
     (`cmap`, `GSUB`, `GPOS`, `GDEF`, `glyf`, `hmtx`, `head`, `name`) in pure
     JavaScript, and renders that exact buffer through `FontFace`.
 *   Opens on an **Introduction** page summarizing Sulekha's seven design
-    principles with clickable live Malayalam examples, and covers all `230`
-    mapped characters (`118/118` Unicode 17.0 Malayalam plus `112` Latin,
-    digits, and symbols), all `416` dynamically discovered conjuncts and
-    ligatures, joiner forms (all `38` subscripts, `47` curled and `47` full
+    principles with clickable live Malayalam examples, includes an inline
+    edition switcher (`Sulekha`, `2022`, `1971`), and covers all `231`
+    mapped characters (`118/118` Unicode 17.0 Malayalam plus `113` Latin,
+    digits, and symbols including `◌ [U+25CC]`), all `416` dynamically
+    discovered conjuncts and ligatures (in base Sulekha), joiner forms (all `38` subscripts, `47` curled and `47` full
     subscript `ല` forms across consonants and chillus, chillu subscripts, strict
     sequence inspection samples, disconnected/standalone signs, above-base mark
     samples, and the `122`-row 4-way `+ ര [U+0D30]` matrix), a complete
-    `0..805` `glyf` SVG glyph atlas with computed metrics, and a live free-text
+    `0..806` `glyf` SVG glyph atlas with computed metrics, and a live free-text
     waterfall. Every subsection supports copyable `#` deep links (e.g.,
     `#intro/strict-unicode`, `#joiners/sequence-inspection`).
 *   Includes an `Open local .ttf` picker (and `?font=<url>` query hook) for
@@ -79,6 +81,21 @@ published `fonts/Sulekha.ttf` directly in the browser:
         vertical dotted box (`+` over `J` in `zwj.vis` for `ZWJ`, `×` over `N`
         in `zwnj.vis` for `ZWNJ`), turning Sulekha into a live sequence-inspection
         font.
+    *   Includes a native dotted circle (`◌ [U+25CC]`, `uni25CC`) with `abvm`
+        and `blwm` anchors so dangling combining marks (such as an initial
+        anusvara `◌ം` in `ംരം`) render visibly with `◌`, while valid standalone
+        `ZWJ [U+200D]` sign sequences remain free of spurious joiner boxes.
+*   **Derived script-reform editions (`Sulekha 2022` & `Sulekha 1971`)**:
+    `Sulekha.sfd` remains the sole manually edited glyph source; `build.sh`
+    runs `derive_variants.py` to generate two additional editions:
+    *   **Sulekha 2022** (`fonts/Sulekha2022.{ttf,woff2}`): writes `◌ു [U+0D41]`
+        and `◌ൂ [U+0D42]` with the detached handle signs everywhere while
+        keeping `◌ൃ [U+0D43]`, wrapped `◌്ര`, `◌്ല`, conjuncts, and joiner
+        rules unchanged (`542` glyphs, `171` ligatures).
+    *   **Sulekha 1971** (`fonts/Sulekha1971.{ttf,woff2}`): also detaches
+        vocalic `◌ൃ [U+0D43]` and rakar (`◌് [U+0D4D] + ര [U+0D30]`, via
+        `r4.disc`) while keeping Lipi 22 conjuncts, below-base `◌്ല`, and
+        explicit `ZWJ` subscripts intact (`417` glyphs, `71` ligatures).
 *   **Lipi 22 orthography + standard `mlm2` shaping**: `68` ligated conjuncts
     (avoiding uncommon vertical stacking ligatures such as base-`ല` stacks,
     keeping only common geminate `ല്ല`), `mlm2` `pref` pre-base `◌്ര`
@@ -151,8 +168,8 @@ from the FontForge GUI (**File → Generate Fonts**, TrueType with *OpenType*,
 ./build.sh
 ```
 
-Pass `./build.sh --install` to also copy `fonts/Sulekha.ttf` into
-`~/.local/share/fonts/Sulekha.ttf` and refresh Fontconfig (`fc-cache -f`).
+Pass `./build.sh --install` to also copy all three `.ttf` files into
+`~/.local/share/fonts/` and refresh Fontconfig (`fc-cache -f`).
 
 ## Verification
 

@@ -14,6 +14,11 @@
   var Spec = window.SulekhaSpecimens;
 
   var DEFAULT_FONT_URL = 'fonts/Sulekha.ttf';
+  var EDITIONS = {
+    base: { id: 'base', ttf: 'fonts/Sulekha.ttf', woff2: 'fonts/Sulekha.woff2', label: 'Sulekha' },
+    '2022': { id: '2022', ttf: 'fonts/Sulekha2022.ttf', woff2: 'fonts/Sulekha2022.woff2', label: 'Sulekha 2022' },
+    '1971': { id: '1971', ttf: 'fonts/Sulekha1971.ttf', woff2: 'fonts/Sulekha1971.woff2', label: 'Sulekha 1971' }
+  };
 
   var OT_TIPS = {
     akhn: 'Akhand ligatures (akhn): combines consonant clusters into single conjunct glyphs, e.g. ക + ◌് + ഷ -> ക്ഷ.',
@@ -229,6 +234,9 @@
   var elFileInput = document.getElementById('file-font-input');
   var elPopover = document.getElementById('inspector-popover');
   var elMain = document.getElementById('main-content');
+  var elEditionSwitch = document.getElementById('edition-switch');
+  var elDlTtf = document.getElementById('dl-ttf');
+  var elDlWoff2 = document.getElementById('dl-woff2');
 
   var panels = {
     intro: document.getElementById('panel-intro'),
@@ -424,15 +432,18 @@
       }
       results.push({
         name: 'Advance-width parity (hmtx)',
-        ok: checked === paritySamples.length && matched === checked,
-        detail: matched + '/' + paritySamples.length + ' forms (max ' + (worstPct * 100).toFixed(1) + '% diff)'
+        ok: checked >= 4 && matched === checked,
+        detail: matched + '/' + checked + ' single-glyph forms (max ' + (worstPct * 100).toFixed(1) + '% diff)'
       });
     } catch (err1) {
       results.push({ name: 'Advance-width parity (hmtx)', ok: false, detail: err1.message || 'error' });
     }
 
-    // 4. Balanced 4-way RA check (1 of 5 checks): 4 distinct forms on ക and ക്ഷ
+    // 4. Balanced RA check (1 of 5 checks): 4 distinct forms when wrapped RA exists,
+    // 3 distinct forms in detached-rakar editions (plain and ZWNJ share r4.disc).
     try {
+      var hasWrappedRa = data.ligSeqToRec.has('\u0D15\u0D4D\u0D30');
+      var expectedWays = hasWrappedRa ? 4 : 3;
       var ka4 = ['\u0D15\u0D4D\u0D30', '\u0D15\u200D\u0D4D\u0D30', '\u0D15\u200C\u0D4D\u0D30', '\u0D15\u0D4D\u200C\u0D30']
         .map(function (s) { return renderCanvasSig(ctx, s, family).hash; });
       var ksha4 = ['\u0D15\u0D4D\u0D37\u0D4D\u0D30', '\u0D15\u0D4D\u0D37\u200D\u0D4D\u0D30', '\u0D15\u0D4D\u0D37\u200C\u0D4D\u0D30', '\u0D15\u0D4D\u0D37\u0D4D\u200C\u0D30']
@@ -440,9 +451,9 @@
       var nKa = new Set(ka4).size;
       var nKsha = new Set(ksha4).size;
       results.push({
-        name: '4-way ര [U+0D30] shaping',
-        ok: nKa === 4 && nKsha === 4,
-        detail: 'ക ' + nKa + '/4 distinct · ക്ഷ ' + nKsha + '/4 distinct'
+        name: expectedWays + '-way ര [U+0D30] shaping',
+        ok: nKa === expectedWays && nKsha === expectedWays,
+        detail: 'ക ' + nKa + '/' + expectedWays + ' distinct · ക്ഷ ' + nKsha + '/' + expectedWays + ' distinct'
       });
     } catch (err2) {
       results.push({ name: '4-way ര [U+0D30] shaping', ok: false, detail: err2.message || 'error' });
@@ -491,15 +502,25 @@
 
     state.fontGen += 1;
     var familyName = 'SulekhaLive_' + state.fontGen;
+    var inlineFamily = 'SulekhaInline_' + state.fontGen;
     var face = new FontFace(familyName, buf);
-    await face.load();
+    var inlineFace = new FontFace(inlineFamily, buf, {
+      unicodeRange: 'U+0D00-0D7F, U+200C-200D, U+25CC'
+    });
+    await Promise.all([face.load(), inlineFace.load()]);
     if (state.activeFontFace) {
       try { document.fonts.delete(state.activeFontFace); } catch (_e) {}
     }
+    if (state.activeInlineFace) {
+      try { document.fonts.delete(state.activeInlineFace); } catch (_e) {}
+    }
     document.fonts.add(face);
+    document.fonts.add(inlineFace);
     state.activeFontFace = face;
+    state.activeInlineFace = inlineFace;
     state.liveFamily = familyName;
     document.documentElement.style.setProperty('--sulekha-live', '"' + familyName + '"');
+    document.documentElement.style.setProperty('--sulekha-inline', '"' + inlineFamily + '"');
     document.body.classList.add('is-font-ready', 'is-loaded');
 
     state.sourceLabel = sourceLabel;
@@ -1067,6 +1088,10 @@
       );
     }).join('');
 
+    function ms(s) {
+      return '<bdi class="ml-sign" lang="ml">' + s + '</bdi>';
+    }
+
     html.push(
       '<section class="intro-hero">' +
         '<div class="intro-hero-main">' +
@@ -1076,9 +1101,10 @@
             '<a href="https://rachana.org.in/fonts.html#Lekha" target="_blank" rel="noopener">RIT-Lekha</a> ' +
             '(designed by Rahul Radhakrishnan for the Rachana Institute of Typography). ' +
             'It combines the 2022 Malayalam orthography reform (<strong>Lipi 22</strong>) and traditional ' +
-            '◌ു [U+0D41] / ◌ൂ [U+0D42] vowel ligatures with complete Unicode 17.0 block coverage, strict primary-encoding ' +
+            ms('\u0D41') + ' [U+0D41] / ' + ms('\u0D42') + ' [U+0D42] vowel ligatures with complete Unicode 17.0 block coverage, strict primary-encoding ' +
             'inspection, and a uniform joiner grammar built directly into a single self-contained ' +
-            '<code>Sulekha.sfd</code> source.' +
+            '<code>Sulekha.sfd</code> source, with derived <strong>Sulekha 2022</strong> (detached ' + ms('\u0D41') + '/' + ms('\u0D42') + ' handles) ' +
+            'and <strong>Sulekha 1971</strong> (detached ' + ms('\u0D41') + ', ' + ms('\u0D42') + ', ' + ms('\u0D43') + ', and ' + ms('\u0D4D\u0D30') + ') editions built from that same source.' +
           '</p>' +
           '<p class="intro-hint">Every Malayalam example below renders live from the loaded font file. Click any example to inspect its exact Unicode code points and copy it.</p>' +
         '</div>' +
@@ -1092,7 +1118,7 @@
             '<span class="metric-lbl">Ligatures &amp; conjuncts</span>' +
           '</a>' +
           '<a class="intro-metric" href="#joiners/ra">' +
-            '<span class="metric-val">4-way</span>' +
+            '<span class="metric-val">' + (d.ligSeqToRec.has('\u0D15\u0D4D\u0D30') ? '4-way' : '3-way') + '</span>' +
             '<span class="metric-lbl">Uniform + ര &amp; joiner rules</span>' +
           '</a>' +
           '<a class="intro-metric" href="#glyphs">' +
@@ -1895,6 +1921,48 @@
     elSearch.focus();
   });
 
+  function syncEditionUi(editionId) {
+    if (elEditionSwitch) {
+      elEditionSwitch.querySelectorAll('.edition-btn').forEach(function (btn) {
+        var active = btn.dataset.edition === editionId;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+    var ed = EDITIONS[editionId] || EDITIONS.base;
+    if (elDlTtf) elDlTtf.setAttribute('href', ed.ttf);
+    if (elDlWoff2) elDlWoff2.setAttribute('href', ed.woff2);
+  }
+
+  function detectEditionId(fontUrl) {
+    if (!fontUrl) return 'base';
+    var clean = String(fontUrl).split('?')[0];
+    if (clean === EDITIONS['2022'].ttf) return '2022';
+    if (clean === EDITIONS['1971'].ttf) return '1971';
+    if (clean === EDITIONS.base.ttf) return 'base';
+    return null;
+  }
+
+  if (elEditionSwitch) {
+    elEditionSwitch.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('.edition-btn[data-edition]');
+      if (!btn) return;
+      var ed = EDITIONS[btn.dataset.edition];
+      if (!ed) return;
+      syncEditionUi(ed.id);
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        var params = new URLSearchParams(window.location.search || '');
+        params.delete('edition');
+        if (ed.id === 'base') params.delete('font');
+        else params.set('font', ed.ttf);
+        var qs = params.toString();
+        var nextUrl = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
+        try { window.history.replaceState(null, '', nextUrl); } catch (_e) {}
+      }
+      fetchAndLoadFont(ed.ttf);
+    });
+  }
+
   elBtnTheme.addEventListener('click', toggleTheme);
 
   elFileInput.addEventListener('change', function () {
@@ -1941,5 +2009,11 @@
 
   var urlParams = new URLSearchParams(window.location.search || '');
   var customFontUrl = urlParams.get('font');
-  fetchAndLoadFont(customFontUrl || DEFAULT_FONT_URL);
+  var editionParam = urlParams.get('edition');
+  if (!customFontUrl && editionParam && EDITIONS[editionParam]) {
+    customFontUrl = EDITIONS[editionParam].ttf;
+  }
+  var initialUrl = customFontUrl || DEFAULT_FONT_URL;
+  syncEditionUi(detectEditionId(initialUrl));
+  fetchAndLoadFont(initialUrl);
 })();

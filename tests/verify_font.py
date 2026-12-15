@@ -17,11 +17,11 @@ V = "\u0d4d"
 RA = "\u0d30"
 
 
-def shape_batch(strings, with_pos=False):
-    cmd = ["hb-shape", "--no-clusters"]
+def shape_batch(strings, with_pos=False, font_path=None):
+    cmd = ["hb-shape", "--script=Mlym", "--no-clusters"]
     if not with_pos:
         cmd.append("--no-positions")
-    cmd.append(TTF)
+    cmd.append(font_path or TTF)
     res = subprocess.run(
         cmd, input="\n".join(strings) + "\n", text=True, capture_output=True, check=True
     )
@@ -308,7 +308,93 @@ def main():
         "and spurious ZWJ/ZWNJ boxes"
     )
 
-    # 7. Public-repo hygiene check (zero external CDN URLs or internal terms)
+    # 7. Dotted circle U+25CC & derived variants (Sulekha 2022, Sulekha 1971)
+    assert 0x25CC in cmap and cmap[0x25CC] == "uni25CC", "Missing U+25CC uni25CC in Sulekha cmap"
+    dc_q = ["\u0d02\u0d30\u0d02", "\u00a0\u0d02", ZWJ + V + RA, ZWJ + V + ya, ZWJ + V + va, ZWJ + V + la, V + RA, V + ZWNJ + RA]
+    dc_g = shape_batch(dc_q)
+    assert dc_g[0] == ["uni25CC", "anusvara", "r3", "anusvara"], f"Dangling anusvara missing dotted circle: {dc_g[0]}"
+    assert dc_g[1] == ["space", "anusvara"], f"NBSP+anusvara unexpectedly got dotted circle: {dc_g[1]}"
+    assert dc_g[2] == ["r4", "uni25CC", "nullmark"], f"Standalone ZWJ+V+RA failed: {dc_g[2]}"
+    assert dc_g[3] == ["uni25CC", "nullmark", "y2"], f"Standalone ZWJ+V+YA failed: {dc_g[3]}"
+    assert dc_g[4] == ["uni25CC", "nullmark", "v2"], f"Standalone ZWJ+V+VA failed: {dc_g[4]}"
+    assert dc_g[5] == ["uni25CC", "l4"], f"Standalone ZWJ+V+LA failed: {dc_g[5]}"
+    assert dc_g[6] == ["r4", "uni25CC"], f"Standalone V+RA failed: {dc_g[6]}"
+    assert dc_g[7] == ["uni25CC", "xx", "nullmark", "r3"], f"Standalone V+ZWNJ+RA failed: {dc_g[7]}"
+
+    all_pairs = [a + V + b for a in consonants for b in consonants]
+    all_base_ligs = [(s, g[0]) for s, g in zip(all_pairs, shape_batch(all_pairs)) if len(g) == 1 and g[0] != ".notdef"]
+    for extra in ["ഗ്ദ്ധ", "ൻ്റ", "മ്പ്ല"]:
+        g = shape_batch([extra])[0]
+        if len(g) == 1 and g[0] != ".notdef":
+            all_base_ligs.append((extra, g[0]))
+    all_hosts = consonants + [s for s, _ in all_base_ligs]
+    base_r = shape_batch([h + "\u0d43" for h in all_hosts])
+
+    for stem, family, detach_r_ra in [
+        ("Sulekha2022", "Sulekha 2022", False),
+        ("Sulekha1971", "Sulekha 1971", True),
+    ]:
+        v_ttf = os.path.join(ROOT, "fonts", f"{stem}.ttf")
+        v_woff = os.path.join(ROOT, "fonts", f"{stem}.woff2")
+        assert os.path.exists(v_ttf) and os.path.exists(v_woff), f"Missing derived variant {stem}"
+        vt = TTFont(v_ttf)
+        vw = TTFont(v_woff)
+        assert vt.getGlyphOrder() == vw.getGlyphOrder(), f"{stem} TTF/WOFF2 glyph order diverged"
+        assert vt.getBestCmap() == vw.getBestCmap(), f"{stem} TTF/WOFF2 cmap diverged"
+        assert vt["name"].getDebugName(1) == family, f"{stem} family name mismatch"
+        assert vt["name"].getDebugName(6) == stem, f"{stem} PostScript name mismatch"
+        vcm = vt.getBestCmap()
+        assert 0x25CC in vcm and all(cp in vcm for cp in assigned), f"{stem} missing Malayalam or U+25CC"
+        v_win = vt["OS/2"].usWinDescent
+        v_glyf = vt["glyf"]
+        for g in vt.getGlyphOrder():
+            if g != ".notdef" and v_glyf[g].numberOfContours != 0:
+                assert v_glyf[g].yMin >= -v_win, f"{stem} {g} yMin={v_glyf[g].yMin} < -{v_win}"
+
+        # Detached u/uu across all consonants, conjuncts, and post-base y2
+        for vch, vg in [("\u0d41", "u1"), ("\u0d42", "u2")]:
+            for c, got in zip(consonants, shape_batch([c + vch for c in consonants], font_path=v_ttf)):
+                assert len(got) == 2 and got[1] == vg, f"{stem} {c}+U+{ord(vch):04X} -> {got}"
+            for (s, _), got in zip(all_base_ligs, shape_batch([s + vch for s, _ in all_base_ligs], font_path=v_ttf)):
+                assert got[-1] == vg, f"{stem} {s}+U+{ord(vch):04X} -> {got}"
+        assert shape_batch(["ക" + V + ya + "\u0d41", "ന" + V + ya + "\u0d42"], font_path=v_ttf) == [
+            ["k1", "y2", "u1"], ["n1", "y2", "u2"]
+        ], f"{stem} did not detach y2+u1/u2"
+
+        # Conjunct preservation & vocalic r / rakar rules
+        for (s, lg), got in zip(all_base_ligs, shape_batch([s for s, _ in all_base_ligs], font_path=v_ttf)):
+            if detach_r_ra and s.endswith(V + RA):
+                assert got[0] == "r4.disc" and len(got) >= 2, f"{stem} did not detach RA on {s}: {got}"
+            else:
+                assert got == [lg], f"{stem} lost conjunct {s}: {got} vs {[lg]}"
+
+        vr = shape_batch([h + "\u0d43" for h in all_hosts], font_path=v_ttf)
+        for h, gb_, gv_ in zip(all_hosts, base_r, vr):
+            if detach_r_ra:
+                assert gv_[-1] == "r1", f"{stem} did not detach vocalic r on {h}: {gv_}"
+            else:
+                assert gv_ == gb_, f"{stem} changed vocalic r on {h}: {gv_} vs {gb_}"
+
+        if detach_r_ra:
+            for q, got in zip(cq, shape_batch(cq, font_path=v_ttf)):
+                assert "r4" not in got, f"{stem} leaked raw r4 on {q!r}: {got}"
+            assert shape_batch(["ക" + ZWJ + V + RA, "ൻ" + V + RA], font_path=v_ttf) == [
+                ["nullmark", "k1", "r3.sub"], ["nullmark", "n1cil", "r3.sub"]
+            ], f"{stem} broke subscript RA"
+
+        # Dotted circle, valid joiners, and spurious joiner boxes
+        assert shape_batch(["\u0d02\u0d30\u0d02"], font_path=v_ttf)[0] == ["uni25CC", "anusvara", "r3", "anusvara"]
+        for s, got in zip(valid_joiner_clean, shape_batch(valid_joiner_clean, font_path=v_ttf)):
+            assert "zwj.vis" not in got and "zwnj.vis" not in got, f"{stem} false box on {s!r}: {got}"
+        for s, got in zip(spurious_zwj, shape_batch(spurious_zwj, font_path=v_ttf)):
+            assert "zwj.vis" in got, f"{stem} missed zwj.vis on {s!r}: {got}"
+        for s, got in zip(spurious_zwnj, shape_batch(spurious_zwnj, font_path=v_ttf)):
+            assert "zwnj.vis" in got, f"{stem} missed zwnj.vis on {s!r}: {got}"
+        print(f"[PASS] {family}: {len(vt.getGlyphOrder())} glyphs, {len(vcm)} cmap, all reform & joiner checks passed")
+
+    print("[PASS] Dotted circle U+25CC on dangling marks & standalone ZWJ sign hygiene")
+
+    # 8. Public-repo hygiene check (zero external CDN URLs or internal terms)
     bad_re = re.compile(
         r"fonts\.googleapis\.com|fonts\.gstatic\.com|cdn\.jsdelivr\.net|unpkg\.com|"
         r"glinux|citc|piper|critique|cl/[0-9]|experimental/users|corp\.google|antigravity|jetski",

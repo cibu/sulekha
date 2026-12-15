@@ -199,7 +199,8 @@
     0x2022: ['BULLET', 'BULLET', 'Po'],
     0x2026: ['ELLIPSIS', 'HORIZONTAL ELLIPSIS', 'Po'],
     0x20A8: ['RUPEE', 'RUPEE SIGN', 'Sc'],
-    0x20B9: ['INR', 'INDIAN RUPEE SIGN', 'Sc']
+    0x20B9: ['INR', 'INDIAN RUPEE SIGN', 'Sc'],
+    0x25CC: ['DOTTED CIRCLE', 'DOTTED CIRCLE', 'So']
   };
 
   var MALAYALAM_LIST = [];
